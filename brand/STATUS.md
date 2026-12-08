@@ -6,7 +6,7 @@ Track: C · app · Started: 2026-12-08
 |---|---|---|---|
 | 1 Brief & sources | ✅ | 2026-12-08 | Gate passed by Gabriel in chat |
 | 2 Strategy & name | ✅ | 2026-12-08 | Gate passed by Gabriel in chat |
-| 3 Identity | 🟡 | | Logo kit and colours built; waiting for review |
+| 3 Identity | 🟡 | | Logo kit approved; voice and graphic device next |
 | 4 Design system | ⬜ | | |
 | 5 Screens & assets | ⬜ | | |
 | 6 Audit | ⬜ | | |
@@ -23,5 +23,6 @@ Track: C · app · Started: 2026-12-08
 | Stage 2 gate (idea and name) | Gabriel | 2026-12-08 | Claude Code chat |
 | Logo direction: circular ladybug from above, four spots (A1) (decisions/0002-logo.md) | Gabriel | 2026-12-08 | Claude Code chat |
 | Colours: ladybug red + ink on cream · Lettering: Google Sans (phone default in the app) | Gabriel | 2026-12-08 | Claude Code chat |
+| Logo kit (01 Brand/logo/, JOA_Stage3_LogoKit_03.png) | Gabriel | 2026-12-08 | Claude Code chat |
 
 ## Open items
