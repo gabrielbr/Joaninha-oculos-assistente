@@ -8,7 +8,7 @@ Planned:
 - "Meus remédios" (medicines read from a typed prescription, a dose log and reminders).
 - Reading bills aloud, and copying their Pix and boleto codes.
 
-**Releases.** Push a tag `v<versionName>+<versionCode>` (e.g. `v0.1.0+1`). `.github/workflows/release.yml` builds the signed arm64 APK and publishes it with `SHA256SUMS.txt`. The app checks the latest release on each launch and offers the update. It installs it only when the checksum and the signing key match.
+**Releases.** Set `release-version.txt` to `v<versionName>+<versionCode>` (e.g. `v0.1.1+2`; the number after `+` must go up) and push to `main`. Pushing that tag also works. `.github/workflows/release.yml` builds the signed arm64 APK and publishes it with `SHA256SUMS.txt`. The app checks the latest release on each launch and offers the update. It installs it only when the checksum and the signing key match.
 
 Differences from upstream so far:
 - Package `br.gabriel.joaninha`, app name "Joaninha".
