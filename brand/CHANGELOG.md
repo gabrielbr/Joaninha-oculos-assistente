@@ -1,6 +1,12 @@
 # Changelog
 
 ## Unreleased
+- App v0.1.7: **Contas**. She holds a boleto or a Pix code up to the glasses and hears:
+  - who it is for, how much, and when it is due;
+  - anything that looks different;
+  - a reminder to have the family check before paying.
+
+  She can ask to be reminded the day before and on the due date. Joaninha never pays anything. The family can see and delete saved bills in Família → Contas salvas.
 - App v0.1.6: **Meus remédios**. She can:
   - ask "Que remédio é este?" with a box;
   - read her prescription and confirm each medicine and its times by voice;

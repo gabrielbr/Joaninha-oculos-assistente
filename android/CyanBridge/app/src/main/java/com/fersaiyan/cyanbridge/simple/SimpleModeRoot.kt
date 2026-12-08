@@ -139,15 +139,18 @@ private fun SimpleHome(dashboard: GlassesDashboardUiState) {
 
     SpokenStatusChanges(connected, dashboard.batteryPercent, online, ::say)
     // Reminders survive app updates and clock changes; set them again whenever her home opens.
-    LaunchedEffect(Unit) { com.fersaiyan.cyanbridge.simple.medicines.MedicineReminders.schedule(context) }
+    LaunchedEffect(Unit) {
+        com.fersaiyan.cyanbridge.simple.medicines.MedicineReminders.schedule(context)
+        com.fersaiyan.cyanbridge.simple.bills.BillReminders.schedule(context)
+    }
     val phase by JoaninhaActivity.phase.collectAsState()
-    var medicinesOpen by rememberSaveable { mutableStateOf(false) }
-    BackHandler(enabled = medicinesOpen) { medicinesOpen = false }
+    var screen by rememberSaveable { mutableStateOf(Screen.HOME) }
+    BackHandler(enabled = screen != Screen.HOME) { screen = Screen.HOME }
 
-    /** Meus remédios needs the glasses, the internet and the family's Gemini key. */
+    /** Meus remédios and Contas need the glasses, the internet and the family's Gemini key. */
     fun medicineAction(run: (Context) -> Unit) {
         when {
-            MedicineFlow.busy -> Unit
+            VoiceSteps.busy -> Unit
             !connected -> say(SimpleTexts.GLASSES_OFF)
             !online -> say(SimpleTexts.NO_INTERNET_TRY_LATER)
             !GeminiSetup.isConfigured(context) -> SimpleModeGate.sayNotReady(context)
@@ -166,7 +169,19 @@ private fun SimpleHome(dashboard: GlassesDashboardUiState) {
             if (!MedicineFlow.busy) MedicineFlow.sayList(context)
         },
         HomeAction(SimpleTexts.BACK, Icons.AutoMirrored.Filled.ArrowBack, main = false, MaterialShapes.Sunny.toShape()) {
-            medicinesOpen = false
+            screen = Screen.HOME
+        },
+    )
+
+    val billActions = listOf(
+        HomeAction(SimpleTexts.READ_BILL, Icons.Filled.Receipt, main = true, MaterialShapes.Cookie9Sided.toShape()) {
+            medicineAction(com.fersaiyan.cyanbridge.simple.bills.BillFlow::readBill)
+        },
+        HomeAction(SimpleTexts.HEAR_MY_BILLS, Icons.Filled.RecordVoiceOver, main = false, MaterialShapes.Clover4Leaf.toShape()) {
+            if (!VoiceSteps.busy) com.fersaiyan.cyanbridge.simple.bills.BillFlow.sayList(context)
+        },
+        HomeAction(SimpleTexts.BACK, Icons.AutoMirrored.Filled.ArrowBack, main = false, MaterialShapes.Sunny.toShape()) {
+            screen = Screen.HOME
         },
     )
 
@@ -182,10 +197,10 @@ private fun SimpleHome(dashboard: GlassesDashboardUiState) {
             }
         },
         HomeAction(SimpleTexts.MEDICINES, Icons.Filled.Medication, main = false, MaterialShapes.Pill.toShape()) {
-            medicinesOpen = true
+            screen = Screen.MEDICINES
         },
         HomeAction(SimpleTexts.BILLS, Icons.Filled.Receipt, main = false, MaterialShapes.Clover4Leaf.toShape()) {
-            say(SimpleTexts.COMING_SOON)
+            screen = Screen.BILLS
         },
         HomeAction(SimpleTexts.TALK_TO_GEMINI, Icons.Filled.Mic, main = false, MaterialShapes.Sunny.toShape()) {
             questions.external.launchPhoneAssistant()
@@ -204,7 +219,11 @@ private fun SimpleHome(dashboard: GlassesDashboardUiState) {
             } else BoxWithConstraints(modifier = Modifier.weight(1f).fillMaxWidth()) {
                 // Unfolded Fold or tablet: a 2 x 2 grid. A phone or the Fold's cover screen: one column.
                 val columns = if (maxWidth >= 600.dp) 2 else 1
-                val actions = if (medicinesOpen) medicineActions else homeActions
+                val actions = when (screen) {
+                    Screen.MEDICINES -> medicineActions
+                    Screen.BILLS -> billActions
+                    else -> homeActions
+                }
                 Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                     actions.chunked(columns).forEach { row ->
                         Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -220,6 +239,13 @@ private fun SimpleHome(dashboard: GlassesDashboardUiState) {
             ) { Text(SimpleTexts.FAMILY, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 20.sp) }
         }
     }
+}
+
+/** Which buttons her home shows; a String so it survives rotation and the Fold unfolding. */
+private object Screen {
+    const val HOME = "home"
+    const val MEDICINES = "medicines"
+    const val BILLS = "bills"
 }
 
 private class HomeAction(
@@ -369,6 +395,8 @@ internal object SimpleTexts {
     const val WHAT_IS_HERE = "O que tem aqui?"
     const val MEDICINES = "Meus remédios"
     const val BILLS = "Contas"
+    const val READ_BILL = "Ler uma conta"
+    const val HEAR_MY_BILLS = "Ouvir minhas contas"
     const val TALK_TO_GEMINI = "Falar com o Gemini"
     const val FAMILY = "Família"
 

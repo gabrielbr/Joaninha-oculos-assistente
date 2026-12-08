@@ -8,6 +8,8 @@ import com.fersaiyan.cyanbridge.ai.questions.GlassesQuestions
 import com.fersaiyan.cyanbridge.shared.prefs.AppPrefs
 import com.fersaiyan.cyanbridge.shared.prefs.get
 import com.fersaiyan.cyanbridge.shared.prefs.set
+import com.fersaiyan.cyanbridge.simple.bills.BillReminders
+import com.fersaiyan.cyanbridge.simple.bills.BillStore
 import com.fersaiyan.cyanbridge.simple.medicines.MedicineReminders
 import com.fersaiyan.cyanbridge.simple.medicines.MedicineStore
 import com.fersaiyan.cyanbridge.ui.dialog.ExpressiveDialogs
@@ -57,6 +59,7 @@ internal object FamilyArea {
             keyLabel to { geminiKey(activity) },
             Texts.GEMINI_MODEL to { geminiModel(activity) },
             Texts.MEDICINES to { medicines(activity) },
+            Texts.BILLS to { bills(activity) },
             Texts.VOICE_SPEED to { voiceSpeed(activity) },
             Texts.UPDATE to {
                 (activity as? ComponentActivity)?.let { owner ->
@@ -107,6 +110,39 @@ internal object FamilyArea {
                         confirm = ExpressiveDialogs.Action(Texts.REMOVE) {
                             MedicineStore.remove(activity, m.id)
                             MedicineReminders.schedule(activity)
+                        },
+                    )
+                }
+            },
+            dismiss = ExpressiveDialogs.Action(Texts.CLOSE),
+        )
+    }
+
+    /** Bills she asked to be reminded of; the family can remove one (paid, or read wrong). */
+    private fun bills(activity: Activity) {
+        val list = BillStore.all(activity).sortedBy { it.due }
+        if (list.isEmpty()) {
+            ExpressiveDialogs.alert(activity, title = Texts.BILLS, message = Texts.NO_BILLS, confirm = ExpressiveDialogs.Action(Texts.OK))
+            return
+        }
+        ExpressiveDialogs.list(
+            activity = activity,
+            title = Texts.BILLS,
+            items = list.map { b ->
+                b.payee + " · " + (b.amountCents?.let { "R$ %d,%02d".format(it / 100, it % 100) } ?: Texts.NO_AMOUNT) +
+                    " · " + "%02d/%02d/%d".format(b.due.dayOfMonth, b.due.monthValue, b.due.year)
+            },
+            onSelect = { index ->
+                val b = list[index]
+                activity.window.decorView.post {
+                    ExpressiveDialogs.alert(
+                        activity = activity,
+                        title = Texts.removeTitle(b.payee),
+                        message = Texts.REMOVE_BILL_MESSAGE,
+                        dismiss = ExpressiveDialogs.Action(Texts.CANCEL),
+                        confirm = ExpressiveDialogs.Action(Texts.REMOVE) {
+                            BillStore.remove(activity, b.id)
+                            BillReminders.schedule(activity)
                         },
                     )
                 }
@@ -206,6 +242,10 @@ internal object FamilyArea {
         const val MEDICINES = "Remédios salvos"
         const val NO_MEDICINES = "Nenhum remédio salvo ainda. Ela salva os remédios em Meus remédios, Ler uma receita."
         const val NO_TIMES = "sem lembrete"
+        const val BILLS = "Contas salvas"
+        const val NO_BILLS = "Nenhuma conta salva. Ela salva em Contas, Ler uma conta, quando pede um lembrete."
+        const val NO_AMOUNT = "sem valor"
+        const val REMOVE_BILL_MESSAGE = "A conta sai da lista dela e os lembretes dela param."
         const val REMOVE = "Apagar"
         const val REMOVE_MESSAGE = "O remédio sai da lista dela e os lembretes dele param."
         fun removeTitle(name: String) = "Apagar $name?"
