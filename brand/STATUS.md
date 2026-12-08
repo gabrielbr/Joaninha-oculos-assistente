@@ -5,8 +5,8 @@ Track: C · app · Started: 2026-12-08
 | Stage | Gate | Date | Notes |
 |---|---|---|---|
 | 1 Brief & sources | ✅ | 2026-12-08 | Gate passed by Gabriel in chat |
-| 2 Strategy & name | 🟡 | | |
-| 3 Identity | ⬜ | | |
+| 2 Strategy & name | ✅ | 2026-12-08 | Gate passed by Gabriel in chat |
+| 3 Identity | 🟡 | | |
 | 4 Design system | ⬜ | | |
 | 5 Screens & assets | ⬜ | | |
 | 6 Audit | ⬜ | | |
@@ -20,5 +20,6 @@ Track: C · app · Started: 2026-12-08
 | Stage 1 gate (brief, PRODUCT.md, sources) | Gabriel | 2026-12-08 | Claude Code chat |
 | One idea, tagline, positioning, personality, never-implies | Gabriel | 2026-12-08 | Claude Code chat |
 | Name: Joaninha (decisions/0001-name.md) | Gabriel | 2026-12-08 | Claude Code chat |
+| Stage 2 gate (idea and name) | Gabriel | 2026-12-08 | Claude Code chat |
 
 ## Open items
