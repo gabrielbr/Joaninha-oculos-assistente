@@ -68,6 +68,13 @@ object MedicineReminders {
         setExact(context, at, fireIntent(context, CODE_REPEAT, slot, attempt))
     }
 
+    /** "Já tomei", from the notification or from her home: the reminder stops repeating. */
+    internal fun markTaken(context: Context) {
+        cancelRepeat(context)
+        context.getSystemService(NotificationManager::class.java).cancel(NOTIFICATION_ID)
+        context.stopService(Intent(context, MedicineReminderService::class.java))
+    }
+
     internal fun cancelRepeat(context: Context) {
         context.getSystemService(AlarmManager::class.java).cancel(fireIntent(context, CODE_REPEAT, "", 0))
     }
@@ -148,11 +155,7 @@ class MedicineAlarmReceiver : BroadcastReceiver() {
                 runCatching { context.startForegroundService(service) }
                     .onFailure { Log.w("JoaninhaReminders", "Could not start the reminder voice", it) }
             }
-            MedicineReminders.ACTION_TAKEN -> {
-                MedicineReminders.cancelRepeat(context)
-                context.getSystemService(NotificationManager::class.java).cancel(MedicineReminders.NOTIFICATION_ID)
-                context.stopService(Intent(context, MedicineReminderService::class.java))
-            }
+            MedicineReminders.ACTION_TAKEN -> MedicineReminders.markTaken(context)
             else -> MedicineReminders.schedule(context) // boot, clock or time zone change, app update
         }
     }

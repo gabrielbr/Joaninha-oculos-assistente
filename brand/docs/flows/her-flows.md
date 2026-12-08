@@ -1,6 +1,6 @@
-# Her flows, as built in v0.1.9
+# Her flows, as built in v0.1.10
 
-Mapped from the code (`app/.../simple/`). The setup flow is in [setup.md](setup.md). Findings are in [the flow review](../../audits/2026-12-08-v0.1.9-user-flows-review.md).
+Mapped from the code (`app/.../simple/`). The setup flow is in [setup.md](setup.md). Findings are in [the v0.1.9 flow review](../../audits/2026-12-08-v0.1.9-user-flows-review.md); v0.1.10 fixed the ones marked below ([audit](../../audits/2026-12-08-v0.1.10-her-flows.md)).
 
 **Actor:** her, an older woman with low vision who uses the HeyCyan glasses and her Samsung A15.
 **Context:** at home, often alone, sometimes interrupted. She reads poorly and depends on hearing. Every flow is spoken; the screen backs it up.
@@ -9,7 +9,9 @@ Mapped from the code (`app/.../simple/`). The setup flow is in [setup.md](setup.
 
 ```mermaid
 flowchart TD
-  open([Opens Joaninha]) --> home[Home: status card + 4 buttons]
+  open([Opens Joaninha]) --> rem{A reminder not answered yet?}
+  rem -- yes --> card[Reminder card, see §5]
+  rem -- no --> home[Home: status card + 4 buttons]
   home -- taps status card --> sayStatus[Status read aloud] --> home
   home -- taps an action --> busy{Conversation running?}
   busy -- yes --> ignored[Nothing happens] --> home
@@ -25,12 +27,14 @@ flowchart TD
 ```
 \* The key check applies to Meus remédios and Contas. "O que tem aqui?" does not check it.
 
+Meus remédios and Contas open their own buttons under a title with the name of the place, said aloud when she enters (v0.1.10).
+
 ## 1. "O que tem aqui?"
 | # | State | She | Joaninha | Notes |
 |---|---|---|---|---|
 | 1 | Home | Taps the red button | Gate (§0); the four dots replace the buttons | |
-| 2 | Thinking | Waits | Takes a photo from the glasses, asks Gemini | No spoken "photo taken" |
-| 3 | Speaking | Listens | Reads the answer; the dots say "Respondendo" | No way to stop it |
+| 2 | Thinking | Waits | Takes a photo from the glasses, asks Gemini | |
+| 3 | Speaking | Listens | Reads the answer; the dots say "Respondendo" | **Parar** under the dots stops it (v0.1.10) |
 | 4 | Done | | The buttons come back | Ends where it started |
 
 ## 2. Meus remédios → "Ler uma receita"
@@ -55,7 +59,7 @@ flowchart TD
   nextQ{More items?} -- yes --> item
   nextQ -- no --> done([Says: terminei a receita])
 ```
-With 4 medicines this conversation runs for several minutes. It has no pause, stop or "repete".
+After the photo she hears "Foto tirada. Já pode abaixar." With 4 medicines this conversation runs for several minutes. Since v0.1.10 each item starts with "Remédio 2 de 4", shown under the dots too, and **Parar** under the dots ends the conversation ("Tudo bem, parei."); medicines already confirmed stay saved. There is still no "repete".
 
 ## 3. Meus remédios → "Que remédio é este?" and "Ouvir minha lista"
 - **Que remédio é este:** "segure a caixa…", then the photo, then Gemini compares the box with her list and answers. There is one answer and no follow-up.
@@ -86,9 +90,12 @@ flowchart TD
   alarm([Alarm time]) --> speak[Phone and glasses speak the reminder]
   speak --> notif[Notification: Hora do remédio, action Já tomei]
   notif -- taps the small Já tomei action --> stop([Reminder stops])
-  notif -- taps the notification body --> app[Opens her home] --> noBtn[No Já tomei on screen]
+  notif -- taps the notification body --> app[Opens her home] --> card[Reminder card: the text, red Já tomei, Ouvir de novo, Agora não]
+  card -- Já tomei --> stop
+  card -- Ouvir de novo --> card
+  card -- Agora não --> hidden[Home buttons; the card comes back at the next repeat]
   notif -- nothing --> repeat{Fewer than 3 repeats?}
   repeat -- yes, every 10 min --> speak
   repeat -- no --> quiet([Stops; the notification stays])
 ```
-Bills follow the same flow with "Já paguei", at 9:00 the day before and on the due day.
+Bills follow the same flow with "Já paguei", at 9:00 the day before and on the due day. The card appears whenever a Joaninha reminder is still in the notification shade, however she opens the app; a medicine comes before a bill.

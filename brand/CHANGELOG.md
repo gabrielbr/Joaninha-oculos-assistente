@@ -1,6 +1,13 @@
 # Changelog
 
 ## Unreleased
+- App v0.1.10: **easier moments for her**, from the review of her flows.
+  - When a medicine or bill reminder is waiting, her home shows it in large letters, with a red **Já tomei** (or **Já paguei**), **Ouvir de novo** and **Agora não**. Before, the only "Já tomei" was a small button in the notification.
+  - While Joaninha reads an answer or talks her through a prescription, a **Parar** button sits under the dots. She hears "Tudo bem, parei." and her buttons come back.
+  - Reading a prescription, each medicine starts with "Remédio 2 de 4", also shown on screen.
+  - After each photo from the glasses she hears "Foto tirada. Já pode abaixar."
+  - Meus remédios and Contas show their name at the top and say it when she opens them.
+  - Setup step 7 (her voice) now looks like the other steps, with the three phrases she will really say.
 - App v0.1.9: **a calmer full app behind Família.** It now uses the Joaninha colours and name throughout, and it is less cluttered:
   - no Pro or paid features, and no power-user settings (AI provider, memory privacy, transcripts, debug logs);
   - on the glasses screen, no moving drawing at the top, one red button at most, and the assistant controls folded into one row;

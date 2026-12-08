@@ -12,8 +12,11 @@ Tapping **Meus remédios** on her home opens four big buttons:
 | **Ouvir minha lista** | Joaninha says every saved medicine and its times. |
 | **Voltar** | Back to the home screen. |
 
+## While she waits
+After each photo she hears "Foto tirada. Já pode abaixar." Reading a prescription with more than one medicine, each one starts with "Remédio 2 de 4", also shown under the dots. **Parar** under the dots ends the conversation at any time; what she already confirmed stays saved (v0.1.10).
+
 ## Reminders
-At each time, the phone sounds and Joaninha says: "Hora do remédio: Losartana 50 mg. Na receita está escrito: … Quando tomar, toque em Já tomei no telefone." Speech goes through the glasses when they are the phone's audio device. If she doesn't tap **Já tomei** on the notification, it repeats every 10 minutes, at most 3 times. Alarms are set again after a restart, a clock change or an app update.
+At each time, the phone sounds and Joaninha says: "Hora do remédio: Losartana 50 mg. Na receita está escrito: … Quando tomar, toque em Já tomei no telefone." Speech goes through the glasses when they are the phone's audio device. While the reminder is showing, her home shows it too, large, with a red **Já tomei**, **Ouvir de novo** and **Agora não** (v0.1.10). If she doesn't tap **Já tomei** on the notification or on her home, it repeats every 10 minutes, at most 3 times. Alarms are set again after a restart, a clock change or an app update.
 
 ## Safety rules
 - Nothing is saved unless she says "sim". Anything unclear counts as no.

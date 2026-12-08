@@ -62,6 +62,15 @@ object BillReminders {
         Log.i(TAG, "Next bill reminder at $next")
     }
 
+    /** "Já paguei", from the notification or from her home: the bill leaves her list. */
+    internal fun markPaid(context: Context, id: String) {
+        BillStore.all(context).firstOrNull { it.id == id }?.let {
+            context.getSystemService(NotificationManager::class.java).cancel(notificationId(it))
+        }
+        BillStore.remove(context, id)
+        schedule(context)
+    }
+
     internal fun notificationId(bill: Bill) = 0x4A4F0000 + (bill.id.hashCode() and 0xFFFF)
 
     internal fun ensureChannel(context: Context) {
@@ -90,6 +99,8 @@ object BillReminders {
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setContentIntent(openApp(context))
             .addAction(0, "Já paguei", paid)
+            // Her home reads this to show the reminder with a big "Já paguei".
+            .addExtras(android.os.Bundle().apply { putString(EXTRA_BILL, bill.id) })
             .build()
     }
 
@@ -107,14 +118,7 @@ class BillAlarmReceiver : BroadcastReceiver() {
                 runCatching { context.startForegroundService(Intent(context, BillReminderService::class.java)) }
                     .onFailure { Log.w("JoaninhaBills", "Could not start the bill reminder voice", it) }
             }
-            BillReminders.ACTION_PAID -> {
-                val id = intent.getStringExtra(BillReminders.EXTRA_BILL) ?: return
-                BillStore.all(context).firstOrNull { it.id == id }?.let {
-                    context.getSystemService(NotificationManager::class.java).cancel(BillReminders.notificationId(it))
-                }
-                BillStore.remove(context, id)
-                BillReminders.schedule(context)
-            }
+            BillReminders.ACTION_PAID -> BillReminders.markPaid(context, intent.getStringExtra(BillReminders.EXTRA_BILL) ?: return)
             else -> BillReminders.schedule(context)
         }
     }

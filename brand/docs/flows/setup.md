@@ -38,7 +38,7 @@ flowchart TD
 | 4 | Lembretes e avisos: a row per permission, each with why | Continuar | Permitir (per row) | Each row shows "Pronto" when granted; refreshed when coming back from Settings |
 | 5 | Chave do Gemini: paste field | Verificar e salvar | Depois | Checking (spinner text), Ready (model named), bad key, offline. Input is kept on error |
 | 6 | PIN da família: 4+ digits | Salvar o PIN | — | Too short: inline message. Already set: "PIN já criado", Continuar |
-| 7 | A voz dela: the existing enrollment (3 phrases) in Joaninha colours | Concordar e gravar / Continuar | Depois | Its own states (listening, too short, clipped, done) |
+| 7 | A voz dela: since v0.1.10 in the same frame as the other steps. Three phrases she will really say ("Joaninha, o que tem aqui na minha frente?"…), a done row per phrase, results in words | Permitir o microfone / Concordar e gravar / Gravar a frase / Parar de gravar / Continuar | Pular por agora | Listening, conferindo, too short, too loud, sounded different, didn't record, done |
 | 8 | Entregar: what's ready and what's missing, in plain words | Entregar para ela | Voltar | Missing key: "Remédios e Contas vão pedir a família" |
 
 **Rules applied**

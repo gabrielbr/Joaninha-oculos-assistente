@@ -41,13 +41,17 @@ object MedicineFlow {
             return say(context, if (unclear > 0) Texts.PRESCRIPTION_ALL_UNCLEAR else Texts.PRESCRIPTION_UNREADABLE)
         }
         say(context, Texts.found(clear.size))
-        for (item in clear) {
+        for ((index, item) in clear.withIndex()) {
+            // "Remédio 2 de 4": shown under the dots and said first, so she knows how much is left.
+            val position = if (clear.size > 1) Texts.position(index + 1, clear.size) else null
+            VoiceSteps.progress(position)
+            val lead = position?.let { "$it. " }.orEmpty()
             val saved = MedicineStore.all(context)
             if (saved.any { it.name.equals(item.name, ignoreCase = true) && it.strength == item.strength }) {
-                say(context, Texts.alreadySaved(Medicines.spokenName(item.name, item.strength)))
+                say(context, lead + Texts.alreadySaved(Medicines.spokenName(item.name, item.strength)))
                 continue
             }
-            if (!confirm(context, Medicines.spokenItem(item) + " " + Texts.IS_IT_RIGHT)) {
+            if (!confirm(context, lead + Medicines.spokenItem(item) + " " + Texts.IS_IT_RIGHT)) {
                 say(context, Texts.NOT_SAVED)
                 continue
             }
@@ -56,6 +60,7 @@ object MedicineFlow {
             MedicineReminders.schedule(context)
             say(context, if (times.isEmpty()) Texts.SAVED_NO_TIMES else Texts.saved(Medicines.spokenTimes(medicine.times)))
         }
+        VoiceSteps.progress(null)
         if (unclear > 0) say(context, Texts.someUnclear(unclear))
         say(context, Texts.DONE_PRESCRIPTION)
     }
@@ -109,6 +114,7 @@ object MedicineFlow {
         const val SAVED_NO_TIMES = "Salvei esse remédio, mas sem lembrete. Peça para a família colocar os horários."
         const val DONE_PRESCRIPTION = "Terminei a receita."
         fun found(n: Int) = if (n == 1) "Achei 1 remédio na receita." else "Achei $n remédios na receita. Vou falar um de cada vez."
+        fun position(n: Int, total: Int) = "Remédio $n de $total"
         fun alreadySaved(name: String) = "$name já está na sua lista."
         fun whatTimes(name: String) = "Que horas você toma $name?"
         fun remindAt(times: String) = "Vou te lembrar $times. Está certo?"

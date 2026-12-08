@@ -7,6 +7,9 @@ Ideas and planned work. When something ships, move it into the docs.
 - v0.1.7 · Contas: see [contas.md](contas.md).
 - v0.1.8 · First-time setup: see [flows/setup.md](flows/setup.md).
 - v0.1.9 · The full app behind Família, decluttered: see [family-app.md](family-app.md).
+- v0.1.10 · Her flows, from the v0.1.9 flow review: reminder card on her home, Parar, "Remédio 2 de 4", the photo cue, step 7 in the setup frame, titles on Meus remédios and Contas. See [flows/her-flows.md](flows/her-flows.md).
 
 ## Next
+- v0.1.11 (from the v0.1.9 reviews): "Ouvir de novo" after an answer; say why when a bill ends without a reminder; reset the family PIN with the phone's lock; polish (duplicate Voltar on step 8, step 1 header, red Voltar links in setup, the Fold circles, dark-mode yellow, icon shapes, card outlines, "System default").
+- Parar for "O que tem aqui?" while it is still thinking: today Parar shows only while the answer is read, because a photo question already sent cannot be called back.
 - Meus remédios follow-ups: an optional family check of a scanned prescription (declined for v0.1.6, see decision 0003); letting her say "Já tomei" aloud instead of tapping (the same for "Já paguei").

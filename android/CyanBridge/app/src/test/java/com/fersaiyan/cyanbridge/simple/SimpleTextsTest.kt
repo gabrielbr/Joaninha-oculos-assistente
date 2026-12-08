@@ -34,7 +34,8 @@ class SimpleTextsTest {
             "processando", "carregando", "inicializando", "modelo", "urgente", "perigo", "golpe", "fraude", "cuidado")
         val phrases = listOf(SimpleTexts::class.java, com.fersaiyan.cyanbridge.simple.medicines.MedicineFlow.Texts::class.java,
             com.fersaiyan.cyanbridge.simple.bills.BillFlow.Texts::class.java, VoiceSteps::class.java,
-            com.fersaiyan.cyanbridge.simple.bills.Bills::class.java, com.fersaiyan.cyanbridge.simple.setup.SetupTexts::class.java)
+            com.fersaiyan.cyanbridge.simple.bills.Bills::class.java, com.fersaiyan.cyanbridge.simple.setup.SetupTexts::class.java,
+            PendingReminders::class.java)
             .flatMap { it.declaredFields.toList() }
             .filter { it.type == String::class.java && java.lang.reflect.Modifier.isStatic(it.modifiers) }
             .onEach { it.isAccessible = true }
@@ -46,5 +47,13 @@ class SimpleTextsTest {
             val words = Regex("[\\p{L}]+").findAll(phrase.lowercase()).map { it.value }.joinToString(" ", " ", " ")
             banned.forEach { assertFalse("Banned word '$it' in: $phrase", " $it " in words) }
         }
+    }
+
+    /** v0.1.10: she hears where she is in a prescription, and how a reminder ends. */
+    @Test
+    fun progressAndReminderPhrases() {
+        assertTrue(com.fersaiyan.cyanbridge.simple.medicines.MedicineFlow.Texts.position(2, 4) == "Remédio 2 de 4")
+        assertTrue(VoiceSteps.STOP.startsWith("Parar"))
+        assertTrue(PendingReminders.TAKEN == "Já tomei" && PendingReminders.PAID == "Já paguei")
     }
 }

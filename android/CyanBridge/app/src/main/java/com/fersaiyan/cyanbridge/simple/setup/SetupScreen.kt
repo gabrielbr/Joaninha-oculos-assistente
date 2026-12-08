@@ -54,7 +54,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.fersaiyan.cyanbridge.R
 import com.fersaiyan.cyanbridge.shared.ui.onboarding.VoiceEnrollmentPhase
-import com.fersaiyan.cyanbridge.shared.ui.onboarding.VoiceEnrollmentScreen
+import com.fersaiyan.cyanbridge.shared.ui.onboarding.VoiceEnrollmentMessage
+import com.fersaiyan.cyanbridge.shared.ui.onboarding.VoiceEnrollmentUiState
 import com.fersaiyan.cyanbridge.simple.JoaninhaTheme
 import com.fersaiyan.cyanbridge.simple.LocalJoaninhaExtras
 import com.fersaiyan.cyanbridge.ui.voiceprofile.VoiceEnrollmentViewModel
@@ -111,21 +112,9 @@ internal data class SetupState(
 internal fun SetupScreen(step: Int, state: SetupState, enrollment: VoiceEnrollmentViewModel, actions: SetupActions) {
     JoaninhaTheme {
         if (step == SetupState.VOICE_STEP) {
-            // Her voice profile: the shared enrollment screen, in Joaninha colours.
+            // Her voice profile, in the same frame as every other step (the recording is shared).
             val voice by enrollment.state.collectAsState()
-            val level by enrollment.level.collectAsState()
-            VoiceEnrollmentScreen(
-                state = voice,
-                level = level,
-                stepIndex = step,
-                stepCount = SetupState.STEPS,
-                onRequestMicrophone = actions::allowMicrophoneForVoice,
-                onRecord = actions::record,
-                onCancelRecording = actions::cancelRecording,
-                onSelectPhrase = actions::selectPhrase,
-                onBack = actions::back,
-                onNext = actions::next,
-            )
+            HerVoice(voice, actions)
             return@JoaninhaTheme
         }
         val voiceDone = state.herVoice || enrollment.state.collectAsState().value.phase == VoiceEnrollmentPhase.DONE
@@ -296,6 +285,68 @@ private fun Pin(state: SetupState, actions: SetupActions) {
             )
         }
     }
+}
+
+/**
+ * Step 7: the family helps her say three short phrases. One red action that changes with the
+ * moment (allow the microphone, record, stop), "Pular por agora" beside it, and the result in words.
+ */
+@Composable
+private fun HerVoice(voice: VoiceEnrollmentUiState, actions: SetupActions) {
+    val done = voice.phase == VoiceEnrollmentPhase.DONE
+    val listening = voice.phase == VoiceEnrollmentPhase.LISTENING
+    val main = when {
+        done -> SetupTexts.CONTINUE to actions::next
+        listening -> SetupTexts.VOICE_STOP to actions::cancelRecording
+        voice.phase == VoiceEnrollmentPhase.CHECKING -> SetupTexts.VOICE_CHECKING to {}
+        !voice.micGranted -> SetupTexts.VOICE_ALLOW_MIC to actions::allowMicrophoneForVoice
+        !voice.consentGiven -> SetupTexts.VOICE_AGREE_RECORD to actions::record
+        else -> SetupTexts.VOICE_RECORD to actions::record
+    }
+    StepFrame(
+        step = SetupState.VOICE_STEP,
+        title = SetupTexts.HER_VOICE,
+        body = SetupTexts.HER_VOICE_BODY,
+        main = main,
+        other = if (done || listening) null else SetupTexts.VOICE_SKIP to actions::next,
+        onBack = actions::back,
+    ) {
+        if (!done) {
+            val phrases = SetupTexts.VOICE_PHRASES
+            Surface(shape = MaterialTheme.shapes.extraLarge, color = MaterialTheme.colorScheme.surfaceContainerHigh, modifier = Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(SetupTexts.phraseOf(voice.currentIndex + 1, voice.phraseCount), fontSize = 18.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(
+                        "“" + phrases[voice.currentIndex.coerceIn(phrases.indices)] + "”",
+                        fontSize = 26.sp, lineHeight = 34.sp, fontWeight = FontWeight.SemiBold,
+                    )
+                }
+            }
+            repeat(voice.phraseCount) { index ->
+                if (index in voice.completed) StatusRow(SetupTexts.phraseOf(index + 1, voice.phraseCount), SetupTexts.READY, true)
+            }
+        }
+        voice.message?.let { message ->
+            Text(
+                voiceMessage(message),
+                fontSize = 20.sp, lineHeight = 28.sp,
+                fontWeight = if (message.isError) FontWeight.SemiBold else FontWeight.Normal,
+                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+            )
+        }
+        if (done && voice.message == null) Text(SetupTexts.HER_VOICE_DONE, fontSize = 20.sp)
+        if (!done) Text(SetupTexts.HER_VOICE_PRIVACY, fontSize = 18.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
+private fun voiceMessage(message: VoiceEnrollmentMessage): String = when (message) {
+    VoiceEnrollmentMessage.NO_SPEECH -> SetupTexts.VOICE_NO_SPEECH
+    VoiceEnrollmentMessage.TOO_SHORT -> SetupTexts.VOICE_TOO_SHORT
+    VoiceEnrollmentMessage.CLIPPED -> SetupTexts.VOICE_CLIPPED
+    VoiceEnrollmentMessage.INCONSISTENT -> SetupTexts.VOICE_INCONSISTENT
+    VoiceEnrollmentMessage.ERROR -> SetupTexts.VOICE_DIDNT_RECORD
+    VoiceEnrollmentMessage.DONE_READY -> SetupTexts.HER_VOICE_DONE
+    VoiceEnrollmentMessage.DONE_MODEL_PENDING -> SetupTexts.HER_VOICE_PENDING
 }
 
 @Composable

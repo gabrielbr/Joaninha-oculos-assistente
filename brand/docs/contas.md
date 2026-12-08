@@ -33,7 +33,7 @@ Joaninha says "Uma coisa diferente: …" for at most three of these:
 It describes what it sees. It never says a bill is or isn't a scam, and it never uses alarm words.
 
 ## Reminders
-If she says "sim", the bill is saved and Joaninha speaks a reminder at 9 in the morning, the day before and on the due date. Each bill gets its own notification with **Já paguei**, which takes it off her list. Bills past their due date are dropped automatically.
+If she says "sim", the bill is saved and Joaninha speaks a reminder at 9 in the morning, the day before and on the due date. Each bill gets its own notification with **Já paguei**, which takes it off her list. While it shows, her home shows it too, with a red **Já paguei**, **Ouvir de novo** and **Agora não** (v0.1.10). Bills past their due date are dropped automatically.
 
 ## For the family
 Família → **Contas salvas** lists every saved bill with its amount and date. Tap one to delete it.

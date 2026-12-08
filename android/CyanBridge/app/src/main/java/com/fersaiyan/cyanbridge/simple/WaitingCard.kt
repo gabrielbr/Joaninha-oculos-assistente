@@ -8,12 +8,17 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -29,6 +34,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.fersaiyan.cyanbridge.shared.ui.theme.LocalReducedMotion
@@ -39,9 +45,12 @@ import com.fersaiyan.cyanbridge.simple.JoaninhaActivity.Phase
  * The brand's graphic device: the ladybug's four spots show what Joaninha is doing while she waits
  * (brand/01 Brand/device). Always with the big word; spoken cues come from the question pipeline.
  * With Android animations off, every state is a still frame.
+ *
+ * [progress] ("Remédio 2 de 4") sits under the dots while a list is read. [onStop] adds a calm
+ * "Parar" button: she can always end a conversation without waiting for it.
  */
 @Composable
-internal fun WaitingCard(phase: Phase, modifier: Modifier = Modifier) {
+internal fun WaitingCard(phase: Phase, modifier: Modifier = Modifier, progress: String? = null, onStop: (() -> Unit)? = null) {
     LaunchedEffect(phase) {
         while (true) {
             delay(500)
@@ -71,6 +80,28 @@ internal fun WaitingCard(phase: Phase, modifier: Modifier = Modifier) {
                 modifier = Modifier.semantics { contentDescription = word },
             )
             Dots(phase, Modifier.clearAndSetSemantics { })
+            if (progress != null) {
+                Text(
+                    text = progress,
+                    style = MaterialTheme.typography.headlineMediumEmphasized.copy(fontSize = 26.sp, lineHeight = 32.sp),
+                    color = MaterialTheme.colorScheme.onSurface,
+                    textAlign = TextAlign.Center,
+                )
+            }
+            if (onStop != null) {
+                Button(
+                    onClick = onStop,
+                    shapes = ButtonDefaults.shapes(),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                        contentColor = MaterialTheme.colorScheme.onSurface,
+                    ),
+                    border = BorderStroke(2.dp, MaterialTheme.colorScheme.outline),
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 72.dp),
+                ) {
+                    Text(VoiceSteps.STOP, style = MaterialTheme.typography.displaySmallEmphasized.copy(fontSize = 30.sp, lineHeight = 34.sp))
+                }
+            }
         }
     }
 }

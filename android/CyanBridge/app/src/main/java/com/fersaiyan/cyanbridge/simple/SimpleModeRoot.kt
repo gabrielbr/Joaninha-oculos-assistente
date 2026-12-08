@@ -23,6 +23,8 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -144,6 +146,9 @@ private fun SimpleHome(dashboard: GlassesDashboardUiState) {
         com.fersaiyan.cyanbridge.simple.bills.BillReminders.schedule(context)
     }
     val phase by JoaninhaActivity.phase.collectAsState()
+    val progress by VoiceSteps.progress.collectAsState()
+    val reminder = rememberPendingReminder(context)
+    var dismissedReminder by rememberSaveable { mutableStateOf<String?>(null) }
     var screen by rememberSaveable { mutableStateOf(Screen.HOME) }
     BackHandler(enabled = screen != Screen.HOME) { screen = Screen.HOME }
 
@@ -198,9 +203,11 @@ private fun SimpleHome(dashboard: GlassesDashboardUiState) {
         },
         HomeAction(SimpleTexts.MEDICINES, Icons.Filled.Medication, main = false, MaterialShapes.Pill.toShape()) {
             screen = Screen.MEDICINES
+            say(SimpleTexts.MEDICINES)
         },
         HomeAction(SimpleTexts.BILLS, Icons.Filled.Receipt, main = false, MaterialShapes.Clover4Leaf.toShape()) {
             screen = Screen.BILLS
+            say(SimpleTexts.BILLS)
         },
         HomeAction(SimpleTexts.TALK_TO_GEMINI, Icons.Filled.Mic, main = false, MaterialShapes.Sunny.toShape()) {
             questions.external.launchPhoneAssistant()
@@ -215,7 +222,25 @@ private fun SimpleHome(dashboard: GlassesDashboardUiState) {
             StatusCard(status, ok = connected && online) { say(status) }
             if (phase != JoaninhaActivity.Phase.IDLE) {
                 // While Joaninha listens, thinks or speaks, the dots replace the buttons (brand device).
-                WaitingCard(phase, Modifier.weight(1f).fillMaxWidth())
+                // "Parar" shows for her own conversations and while an answer is read.
+                val canStop = VoiceSteps.busy || phase == JoaninhaActivity.Phase.SPEAKING
+                WaitingCard(
+                    phase, Modifier.weight(1f).fillMaxWidth(), progress,
+                    onStop = if (canStop) ({ VoiceSteps.stop(context) }) else null,
+                )
+            } else if (reminder != null && reminder.key != dismissedReminder) {
+                // A reminder she has not answered is the one thing on her home until she does.
+                Box(Modifier.weight(1f).fillMaxWidth()) { ReminderCard(
+                    reminder,
+                    onDone = {
+                        dismissedReminder = reminder.key
+                        PendingReminders.done(context, reminder)
+                        say(if (reminder.kind == PendingReminders.Kind.MEDICINE) PendingReminders.SAY_TAKEN else PendingReminders.SAY_PAID)
+                    },
+                    onHearAgain = { say(reminder.text) },
+                    onNotNow = { dismissedReminder = reminder.key },
+                    modifier = Modifier.fillMaxWidth(),
+                ) }
             } else BoxWithConstraints(modifier = Modifier.weight(1f).fillMaxWidth()) {
                 // Unfolded Fold or tablet: a 2 x 2 grid. A phone or the Fold's cover screen: one column.
                 val columns = if (maxWidth >= 600.dp) 2 else 1
@@ -225,6 +250,15 @@ private fun SimpleHome(dashboard: GlassesDashboardUiState) {
                     else -> homeActions
                 }
                 Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                    // Inside Meus remédios or Contas, the name of the place she is in.
+                    if (screen != Screen.HOME) {
+                        Text(
+                            text = if (screen == Screen.MEDICINES) SimpleTexts.MEDICINES else SimpleTexts.BILLS,
+                            style = MaterialTheme.typography.headlineMediumEmphasized.copy(fontSize = 28.sp, lineHeight = 34.sp),
+                            color = MaterialTheme.colorScheme.onSurface,
+                            modifier = Modifier.padding(horizontal = 8.dp).semantics { heading() },
+                        )
+                    }
                     actions.chunked(columns).forEach { row ->
                         Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                             row.forEach { action -> BigButton(action, Modifier.weight(1f), wide = columns == 1) }
@@ -237,6 +271,66 @@ private fun SimpleHome(dashboard: GlassesDashboardUiState) {
                 shapes = ButtonDefaults.shapes(),
                 modifier = Modifier.align(Alignment.End).heightIn(min = 56.dp),
             ) { Text(SimpleTexts.FAMILY, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 20.sp) }
+        }
+    }
+}
+
+/** Joaninha's own reminder notification still showing, checked every few seconds. */
+@Composable
+private fun rememberPendingReminder(context: Context): PendingReminders.Reminder? {
+    var reminder by remember { mutableStateOf(PendingReminders.current(context)) }
+    LaunchedEffect(Unit) {
+        while (true) {
+            reminder = PendingReminders.current(context)
+            kotlinx.coroutines.delay(2_000L)
+        }
+    }
+    return reminder
+}
+
+/** The reminder, big: what it is, a red "Já tomei" or "Já paguei", and two calm choices. */
+@Composable
+private fun ReminderCard(
+    reminder: PendingReminders.Reminder,
+    onDone: () -> Unit,
+    onHearAgain: () -> Unit,
+    onNotNow: () -> Unit,
+    modifier: Modifier,
+) {
+    val medicine = reminder.kind == PendingReminders.Kind.MEDICINE
+    Surface(
+        shape = MaterialTheme.shapes.extraLarge,
+        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        modifier = modifier.semantics { liveRegion = LiveRegionMode.Polite },
+    ) {
+        Column(
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+            modifier = Modifier.padding(20.dp).verticalScroll(rememberScrollState()),
+        ) {
+            Text(
+                text = reminder.text,
+                style = MaterialTheme.typography.headlineMediumEmphasized.copy(fontSize = 28.sp, lineHeight = 36.sp),
+                color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.semantics { heading() },
+            )
+            val big = MaterialTheme.typography.displaySmallEmphasized.copy(fontSize = 30.sp, lineHeight = 34.sp)
+            Button(
+                onClick = onDone,
+                shapes = ButtonDefaults.shapes(),
+                modifier = Modifier.fillMaxWidth().heightIn(min = 88.dp),
+            ) { Text(if (medicine) PendingReminders.TAKEN else PendingReminders.PAID, style = big) }
+            listOf(PendingReminders.HEAR_AGAIN to onHearAgain, PendingReminders.NOT_NOW to onNotNow).forEach { (label, click) ->
+                Button(
+                    onClick = click,
+                    shapes = ButtonDefaults.shapes(),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                        contentColor = MaterialTheme.colorScheme.onSurface,
+                    ),
+                    border = BorderStroke(2.dp, MaterialTheme.colorScheme.outline),
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 72.dp),
+                ) { Text(label, style = big) }
+            }
         }
     }
 }

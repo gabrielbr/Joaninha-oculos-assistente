@@ -65,15 +65,37 @@ internal object SetupTexts {
     const val PIN_READY_WHY = "Toque em Família, no fim da tela dela, para abrir os ajustes."
 
     const val HER_VOICE = "A voz dela"
-    const val VOICE_READY = "Pronto. O Joaninha vai responder só à voz dela."
+    const val HER_VOICE_BODY = "Peça para ela dizer três frases curtas, perto do telefone. Assim a Joaninha responde só a ela."
+    const val HER_VOICE_PRIVACY = "A gravação da voz fica só neste telefone. Dá para apagar depois em Família."
+    const val HER_VOICE_DONE = "Pronto. A voz dela está gravada."
+    const val HER_VOICE_PENDING = "Salvo. A Joaninha começa a reconhecer a voz dela quando o recurso de voz for instalado."
+    const val VOICE_ALLOW_MIC = "Permitir o microfone"
+    const val VOICE_AGREE_RECORD = "Concordar e gravar"
+    const val VOICE_RECORD = "Gravar a frase"
+    const val VOICE_STOP = "Parar de gravar"
+    const val VOICE_CHECKING = "Conferindo a frase"
+    const val VOICE_SKIP = "Pular por agora"
+    const val VOICE_NO_SPEECH = "Não ouvi nada. Tente de novo, mais perto do telefone."
+    const val VOICE_TOO_SHORT = "Ficou curta. Diga a frase inteira."
+    const val VOICE_CLIPPED = "Ficou alto demais. Afaste um pouco o telefone."
+    const val VOICE_INCONSISTENT = "Essa soou diferente. Diga de novo, num lugar quieto."
+    const val VOICE_DIDNT_RECORD = "Não consegui gravar agora. Tente de novo."
+    /** What she will really ask, so her voice is learnt the way she speaks to the glasses. */
+    val VOICE_PHRASES = listOf(
+        "Joaninha, o que tem aqui na minha frente?",
+        "Que remédio é este que eu estou segurando?",
+        "Leia para mim o que está escrito nesta conta.",
+    )
+    fun phraseOf(n: Int, total: Int) = "Frase $n de $total"
+    const val VOICE_READY = "Pronto. A Joaninha vai responder só à voz dela."
     const val HAND_OVER_TITLE = "Pronto para entregar"
-    const val HAND_OVER_BODY = "Confira a lista. O que faltar, dá para arrumar depois em Família. Ao entregar, o Joaninha se apresenta para ela."
+    const val HAND_OVER_BODY = "Confira a lista. O que faltar, dá para arrumar depois em Família. Ao entregar, a Joaninha se apresenta para ela."
     const val HAND_OVER = "Entregar para ela"
     const val MISSING_GLASSES = "Falta permitir que o telefone ache os óculos. Sem isso, eles não conectam."
     const val MISSING_REMINDERS = "Falta alguma permissão. Os lembretes podem não tocar na hora."
     const val MISSING_KEY = "Sem a chave, Remédios e Contas vão pedir ajuda da família."
     const val MISSING_PIN = "Sem PIN, ele é criado na primeira vez que alguém abrir Família."
-    const val MISSING_VOICE = "Opcional. Com a voz gravada, o Joaninha responde só a ela."
+    const val MISSING_VOICE = "Opcional. Com a voz gravada, a Joaninha responde só a ela."
 
     const val GREETING = "Oi. Eu sou a Joaninha, sua ajuda nos óculos. Toque no botão vermelho, O que tem aqui, e eu te conto o que estou vendo."
 }
