@@ -4,8 +4,8 @@ Track: C · app · Started: 2026-12-08
 
 | Stage | Gate | Date | Notes |
 |---|---|---|---|
-| 1 Brief & sources | 🟡 | | Brief and PRODUCT.md drafted; keywords, look, "never" list, deadline, feedback channel open |
-| 2 Strategy & name | ⬜ | | |
+| 1 Brief & sources | ✅ | 2026-12-08 | Gate passed by Gabriel in chat |
+| 2 Strategy & name | 🟡 | | |
 | 3 Identity | ⬜ | | |
 | 4 Design system | ⬜ | | |
 | 5 Screens & assets | ⬜ | | |
@@ -17,5 +17,8 @@ Track: C · app · Started: 2026-12-08
 ## Approvals
 | What | Who | Date | Where (message, doc) |
 |---|---|---|---|
+| Stage 1 gate (brief, PRODUCT.md, sources) | Gabriel | 2026-12-08 | Claude Code chat |
+| One idea, tagline, positioning, personality, never-implies | Gabriel | 2026-12-08 | Claude Code chat |
+| Name: Joaninha (decisions/0001-name.md) | Gabriel | 2026-12-08 | Claude Code chat |
 
 ## Open items

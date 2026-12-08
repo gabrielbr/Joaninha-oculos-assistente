@@ -10,3 +10,4 @@ _Every value used later comes from a source listed here, with a date._
 | Current app look (high-contrast dark, ladybug red/black, four bright button colours) | `android/CyanBridge/app/src/main/java/com/fersaiyan/cyanbridge/simple/SimpleModeRoot.kt` (v0.1.1+2). A starting point, not an approved direction. | 2026-12-08 |
 | Name "Joaninha" | Gabriel (repo name, app name) | 2026-12-08 |
 | Upstream app it's built on | CyanBridge (open source); its own branding is not reused | 2026-12-08 |
+| Keywords, look (warm and homely), themes (follow the phone), never-looks-like, deadline, feedback channel; no colour preference; no existing artwork | Gabriel, Stage 1 questions | 2026-12-08 |

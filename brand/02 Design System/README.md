@@ -3,7 +3,22 @@
 _Stage 4. Keep this outline. Every value lives in `tokens.json`; this file explains how to use it._
 
 ## 1. Character
-One idea in 2–4 words. Three words. The "never" list.
+
+_Strategy approved by Gabriel, 2026-12-08 (Stage 2)._
+
+- **The one idea:** *Uma ajuda sempre perto* (help that's always close).
+- **Tagline:** *Pergunte. Eu te conto.* (Ask. I'll tell you.)
+- **Positioning:** Para quem enxerga pouco: pergunte em voz alta sobre o que está à sua frente (remédios, contas, cartas) e ouça uma resposta curta e gentil. Simples como um botão, sempre por perto.
+- **Three words:** calm and clear · warm and caring · cheerful.
+- **Personality (this, not that):**
+  - **Calm, not slow:** unhurried tone and pacing, but it answers quickly and never makes her wait without saying so.
+  - **Warm, not sugary:** kind like a relative; no baby talk, no "querida", no exclamation marks.
+  - **Cheerful, not childish:** a touch of joy (colour, the ladybug), never cartoon or toy-like.
+- **Never implies:**
+  - **Not a doctor:** it reads boxes, leaflets and her prescription; it never diagnoses or advises beyond them.
+  - **Not a bank:** it copies a verified Pix or boleto code; it never pays or promises a payment is safe.
+  - **Not always right:** it says when it isn't sure; it never sounds certain about what it couldn't see.
+- **Never looks like:** hospital or clinical · childish cartoon · tech gadget · small grey text.
 
 ## 2. Voice
 Summary of `01 Brand/voice.md`.
