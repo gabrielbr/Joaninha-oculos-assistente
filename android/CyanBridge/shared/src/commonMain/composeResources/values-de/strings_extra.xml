@@ -151,7 +151,7 @@
     <string name="media_empty">Noch keine synchronisierten Fotos oder Videos.</string>
     <string name="media_video">Video</string>
     <string name="media_selected_content_description">Ausgewählt</string>
-    <string name="media_folder_hint">Von CyanBridge heruntergeladene Dateien</string>
+    <string name="media_folder_hint">Von Joaninha heruntergeladene Dateien</string>
 
     <string name="sync_flow_title">Synchronisierungsablauf auswählen</string>
     <string name="device_class_heycyan">HeyCyan</string>
@@ -164,7 +164,7 @@
     <string name="sync_flow_official_title">HeyCyan-App-Ablauf</string>
     <string name="sync_flow_official_description">Strikte BLE- und P2P-Synchronisierung wie beim Anbieter</string>
     <string name="sync_flow_custom_title">Benutzerdefinierter Ablauf</string>
-    <string name="sync_flow_custom_description">CyanBridge-Auflösung: zuerst die von der Brille gemeldete IP, dann die üblichen Wi-Fi-Direct-Adressen</string>
+    <string name="sync_flow_custom_description">Joaninha-Auflösung: zuerst die von der Brille gemeldete IP, dann die üblichen Wi-Fi-Direct-Adressen</string>
     <string name="sync_flow_adaptive_title">Adaptiver Ablauf</string>
     <string name="sync_flow_adaptive_description">Wiederherstellung über Kontrollpunkte, die den zuverlässigen Weg für dieses Telefon und diese Brille lernt; antwortet die gemeldete IP nicht, durchsucht sie das Wi-Fi-Direct-Netz und merkt sich die Adresse</string>
     <string name="sync_flow_hotspot_title">Hotspot-Ablauf</string>
@@ -225,7 +225,7 @@
     <string name="publish_submit">Plugin einreichen</string>
 
     <string name="pro_subscription_title">Pro-Abonnement</string>
-    <string name="pro_intro">CyanBridge kann mit lokalen Modellen vollständig kostenlos genutzt werden. Pro ist optional: Cloud-KI, eigene Brillentöne und Aktivierungswörter.</string>
+    <string name="pro_intro">Joaninha kann mit lokalen Modellen vollständig kostenlos genutzt werden. Pro ist optional: Cloud-KI, eigene Brillentöne und Aktivierungswörter.</string>
     <string name="pro_choose_plan">Tarif auswählen</string>
     <string name="pro_free_trial">Kostenlose Testversion - 30 Tage</string>
     <string name="pro_google_play_price">Google Play: %1$s</string>
@@ -430,7 +430,7 @@
     <string name="dashboard_requested">Angefordert: %1$s\nHardware: %2$s\nFirmware: %3$s</string>
     <string name="dashboard_contact_email">Kontakt-E-Mail</string>
     <string name="dashboard_valid_email">Geben Sie eine gültige E-Mail-Adresse ein</string>
-    <string name="dashboard_email_supporting">Versionsdetails und OTA-Diagnosen werden an CyanBridge gesendet.</string>
+    <string name="dashboard_email_supporting">Versionsdetails und OTA-Diagnosen werden an Joaninha gesendet.</string>
     <string name="dashboard_sending">Wird gesendet...</string>
     <string name="dashboard_send_request">Anfrage senden</string>
     <string name="dashboard_ota_done">Fertig</string>
@@ -471,8 +471,8 @@
     <string name="settings_voice_filter_desc">Fragen mit anderen Stimmen werden nicht beantwortet.</string>
     <string name="settings_voice_filter">Nur meiner Stimme antworten</string>
     <string name="voice_enroll_agree_record">Zustimmen und aufnehmen</string>
-    <string name="voice_enroll_title">Bring CyanBridge deine Stimme bei</string>
-    <string name="voice_enroll_desc">Sag drei kurze Sätze, damit CyanBridge nur deiner Stimme antwortet.</string>
+    <string name="voice_enroll_title">Bring Joaninha deine Stimme bei</string>
+    <string name="voice_enroll_desc">Sag drei kurze Sätze, damit Joaninha nur deiner Stimme antwortet.</string>
     <string name="voice_enroll_privacy">Dein Stimmprofil sind biometrische Daten. Es bleibt auf diesem Telefon, und du kannst es in den Einstellungen löschen.</string>
     <string name="voice_enroll_mic_grant">Mikrofon erlauben</string>
     <string name="voice_enroll_phrase_progress">Satz %1$d von %2$d</string>
@@ -484,12 +484,12 @@
     <string name="voice_enroll_retry_clipped">Zu laut. Halte das Telefon etwas weiter weg.</string>
     <string name="voice_enroll_retry_inconsistent">Das klang anders. Sag es noch einmal an einem ruhigen Ort.</string>
     <string name="voice_enroll_error">Aufnahme fehlgeschlagen: %1$s</string>
-    <string name="voice_enroll_done_ready">Fertig. CyanBridge antwortet jetzt nur deiner Stimme.</string>
+    <string name="voice_enroll_done_ready">Fertig. Joaninha antwortet jetzt nur deiner Stimme.</string>
     <string name="voice_enroll_done_pending">Gespeichert. Der Stimmabgleich startet, sobald das Stimmmodell installiert ist.</string>
     <string name="voice_enroll_skip">Überspringen</string>
     <string name="voice_enroll_continue">Weiter</string>
     <string name="voice_enroll_close">Schließen</string>
-    <string name="voice_enroll_phrase_1">Hey CyanBridge, was sehe ich gerade vor mir?</string>
+    <string name="voice_enroll_phrase_1">Hey Joaninha, was sehe ich gerade vor mir?</string>
     <string name="voice_enroll_phrase_2">Lies das Schild vor mir und sag mir, was darauf steht.</string>
     <string name="voice_enroll_phrase_3">Erinnere mich daran, auf dem Heimweg frisches Brot und Kaffee zu kaufen.</string>
     <string name="pro_memory_for_cloud">Mein Gedächtnis mit Cloud-Modellen nutzen</string>

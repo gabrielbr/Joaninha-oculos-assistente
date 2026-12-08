@@ -134,7 +134,10 @@ fun cyanBridgeColorScheme(
     darkTheme: Boolean,
     highContrast: Boolean,
 ): ColorScheme {
-    val scheme = if (darkTheme) {
+    // The default accent is Joaninha's own full scheme (cream surfaces, ladybug red).
+    val scheme = if (profile.id == AccentProfiles.JOANINHA_ID) {
+        JoaninhaColors.scheme(darkTheme)
+    } else if (darkTheme) {
         darkColorScheme(
             primary = Color(profile.darkPrimaryArgb),
             onPrimary = Color(0xFF002023),

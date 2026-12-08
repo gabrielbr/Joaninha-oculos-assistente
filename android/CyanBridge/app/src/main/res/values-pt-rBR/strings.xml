@@ -20,16 +20,16 @@
     <string name="walking_aid_not_connected">Walking Aid: Óculos não conectados. Conecte seus óculos primeiro.</string>
     <string name="walking_aid_meeting_active">Walking Aid: Gravação de reunião ativa. Pare a reunião antes de ativar o Walking Aid.</string>
     <string name="onboarding_glasses_connection_title">Conecte seus óculos</string>
-    <string name="onboarding_glasses_connection_desc">Permita que o CyanBridge encontre e conecte seus óculos próximos.</string>
+    <string name="onboarding_glasses_connection_desc">Permita que o Joaninha encontre e conecte seus óculos próximos.</string>
     <string name="onboarding_glasses_connection_details">A permissão Bluetooth é usada somente para encontrar, emparelhar e se comunicar com seus óculos. Você pode continuar sem permiti-la agora e concedê-la depois ao conectar um dispositivo.</string>
     <string name="onboarding_optional_features_title">Recursos opcionais, você escolhe</string>
     <string name="onboarding_optional_features_desc">AutoDiary, Auto Audio, Local Agent e os recursos Pro são opcionais e configurados em Plugins.</string>
     <string name="onboarding_optional_features_details">Comece conectando os óculos e explore Plugins quando quiser. Cada plugin explica o que faz e solicita apenas as permissões necessárias ao ser ativado. Você pode revisar ou desativar os recursos a qualquer momento.</string>
-    <string name="onboarding_open_source_title">Boas-vindas ao CyanBridge</string>
-    <string name="onboarding_open_source_desc">Tudo pronto. Conecte seus óculos, explore os recursos e deixe o CyanBridge do seu jeito.</string>
+    <string name="onboarding_open_source_title">Boas-vindas ao Joaninha</string>
+    <string name="onboarding_open_source_desc">Tudo pronto. Conecte seus óculos, explore os recursos e deixe o Joaninha do seu jeito.</string>
     <string name="onboarding_open_source_details">O CyanBridge é um projeto open source feito pela comunidade e para a comunidade. Você pode consultar o código, relatar problemas, sugerir ideias ou contribuir diretamente pelo nosso repositório no GitHub.</string>
     <string name="onboarding_bluetooth_skip_title">Continuar sem Bluetooth?</string>
-    <string name="onboarding_bluetooth_skip_body">Você poderá conceder essa permissão posteriormente. Até lá, o CyanBridge não conseguirá encontrar, emparelhar nem conectar seus óculos.</string>
+    <string name="onboarding_bluetooth_skip_body">Você poderá conceder essa permissão posteriormente. Até lá, o Joaninha não conseguirá encontrar, emparelhar nem conectar seus óculos.</string>
     <string name="onboarding_bluetooth_skip_confirm">Continuar mesmo assim</string>
     <string name="onboarding_bluetooth_skip_cancel">Voltar</string>
     <string name="onboarding_find_glasses">Procurar óculos disponíveis</string>
@@ -38,21 +38,21 @@
     <string name="onboarding_next">Avançar</string>
     <string name="onboarding_get_started">Começar</string>
     <string name="meta_diagnostics_title">Diagnóstico do Meta Ray-Ban</string>
-    <string name="meta_diagnostics_description">O CyanBridge coletará o estado recente do Meta DAT, erros, detalhes do dispositivo e entradas filtradas do logcat para investigar o problema.</string>
+    <string name="meta_diagnostics_description">O Joaninha coletará o estado recente do Meta DAT, erros, detalhes do dispositivo e entradas filtradas do logcat para investigar o problema.</string>
     <string name="nav_transcriptions_recordings">Mídias</string>
     <string name="text_10">Emparelhar por BT</string>
     <string name="text_11">Registrar listener de relatórios</string>
     <string name="text_16">Exibir informações do servidor OTA</string>
     <string name="text_17">Testar OTA no modo pull (writeIpToSoc)</string>
 
-    <string name="battery_opt_title">Manter o CyanBridge em execução</string>
+    <string name="battery_opt_title">Manter o Joaninha em execução</string>
     <string name="battery_opt_not_supported">As configurações de otimização de bateria não estão disponíveis nesta versão do Android.</string>
     <string name="battery_opt_cant_open_settings">Não foi possível abrir as configurações neste dispositivo.</string>
 
 
 
     <string name="onboarding_local_model_title">Escolha sua IA no dispositivo</string>
-    <string name="onboarding_local_model_desc">Escolha um modelo inicial. O CyanBridge fará o download em segundo plano enquanto você termina a configuração.</string>
+    <string name="onboarding_local_model_desc">Escolha um modelo inicial. O Joaninha fará o download em segundo plano enquanto você termina a configuração.</string>
     <string name="onboarding_local_model_details">As configurações de geração são selecionadas automaticamente para o modelo, com preferência pela aceleração da GPU. Você poderá alterar ou importar modelos mais tarde em Modelos locais.</string>
     <string name="onboarding_device_ram">Este aparelho: %.1f GB de RAM</string>
     <string name="onboarding_ram_warning_title">Memória limitada</string>
@@ -72,8 +72,8 @@
     <string name="donation_intro_open_button">Abrir formulário de cartão Asaas</string>
     <string name="meta_registration_channel_name">Conexão dos óculos Meta</string>
     <string name="meta_registration_lost_title">Óculos Meta desconectados</string>
-    <string name="meta_registration_lost_dev_mode_text">O CyanBridge não está mais conectado no Meta AI. Provavelmente o Modo de desenvolvedor foi desativado. Ative-o de novo no Meta AI e registre o CyanBridge de novo.</string>
-    <string name="meta_registration_lost_invite_text">O CyanBridge não está mais conectado no Meta AI. Mantenha o Modo de desenvolvedor desativado e registre o CyanBridge de novo.</string>
+    <string name="meta_registration_lost_dev_mode_text">O Joaninha não está mais conectado no Meta AI. Provavelmente o Modo de desenvolvedor foi desativado. Ative-o de novo no Meta AI e registre o Joaninha de novo.</string>
+    <string name="meta_registration_lost_invite_text">O Joaninha não está mais conectado no Meta AI. Mantenha o Modo de desenvolvedor desativado e registre o Joaninha de novo.</string>
     <string name="meta_registration_register_again">Registrar de novo</string>
     <string name="voice_profile_status_none">Não configurado.</string>
     <string name="voice_profile_status_enrolled">Configurado em %1$s.</string>

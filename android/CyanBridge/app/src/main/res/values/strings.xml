@@ -10,7 +10,7 @@
     <string name="text_16">Dump OTA server info</string>
     <string name="text_17">Test pull-mode OTA (writeIpToSoc)</string>
 
-    <string name="battery_opt_title">Keep CyanBridge Running</string>
+    <string name="battery_opt_title">Keep Joaninha Running</string>
     <string name="battery_opt_not_supported">Battery optimization settings are not available on this Android version.</string>
     <string name="battery_opt_cant_open_settings">Could not open settings on this device.</string>
 
@@ -21,25 +21,25 @@
 
     <!-- Onboarding: Daily Facts -->
     <string name="onboarding_glasses_connection_title">Connect Your Glasses</string>
-    <string name="onboarding_glasses_connection_desc">Allow CyanBridge to find and connect to your nearby glasses.</string>
+    <string name="onboarding_glasses_connection_desc">Allow Joaninha to find and connect to your nearby glasses.</string>
     <string name="onboarding_glasses_connection_details">Bluetooth permission is used only to discover, pair with, and communicate with your glasses. You can continue without allowing it now and grant it later when you connect a device.</string>
 
     <string name="onboarding_optional_features_title">Optional Features, Your Choice</string>
     <string name="onboarding_optional_features_desc">AutoDiary, Auto Audio, Local Agent, and Pro features are optional and configured from Plugins.</string>
     <string name="onboarding_optional_features_details">Start with glasses connection, then explore Plugins whenever you are ready. Each plugin explains what it does and requests only the permissions it needs when you enable it. You can review or turn off features at any time.</string>
     <string name="onboarding_local_model_title">Choose Your On-Device AI</string>
-    <string name="onboarding_local_model_desc">Pick a starter model. CyanBridge will download it in the background while you finish setup.</string>
+    <string name="onboarding_local_model_desc">Pick a starter model. Joaninha will download it in the background while you finish setup.</string>
     <string name="onboarding_local_model_details">Generation settings are selected automatically for the model and GPU acceleration is preferred. You can change or import models later in Local Models.</string>
     <string name="onboarding_device_ram">This device: %.1f GB RAM</string>
     <string name="onboarding_ram_warning_title">Limited memory</string>
     <string name="onboarding_ram_limited">This device has %.1f GB RAM. Only compact local AI models are recommended; larger models may be slow or close unexpectedly.</string>
     <string name="onboarding_ram_too_low">This device has only %.1f GB RAM. Local AI requires at least 4 GB, so no local model is currently compatible. You can continue and configure a cloud or remote provider later.</string>
 
-    <string name="onboarding_open_source_title">Welcome to CyanBridge</string>
-    <string name="onboarding_open_source_desc">Everything is ready. Connect your glasses, explore the features, and make CyanBridge yours.</string>
+    <string name="onboarding_open_source_title">Welcome to Joaninha</string>
+    <string name="onboarding_open_source_desc">Everything is ready. Connect your glasses, explore the features, and make Joaninha yours.</string>
     <string name="onboarding_open_source_details">CyanBridge is an open-source project built by and for the community. You can inspect the code, report issues, suggest ideas, or contribute directly through our GitHub repository.</string>
     <string name="onboarding_bluetooth_skip_title">Continue without Bluetooth?</string>
-    <string name="onboarding_bluetooth_skip_body">You can grant this permission later. Until then, CyanBridge will not be able to find, pair with, or connect to your glasses.</string>
+    <string name="onboarding_bluetooth_skip_body">You can grant this permission later. Until then, Joaninha will not be able to find, pair with, or connect to your glasses.</string>
     <string name="onboarding_bluetooth_skip_confirm">Continue anyway</string>
     <string name="onboarding_bluetooth_skip_cancel">Go back</string>
     <string name="onboarding_find_glasses">Find available glasses</string>
@@ -53,7 +53,7 @@
     <string name="onboarding_next">Next</string>
     <string name="onboarding_get_started">Get started</string>
     <string name="meta_diagnostics_title">Meta Ray-Ban diagnostics</string>
-    <string name="meta_diagnostics_description">CyanBridge will collect the recent Meta DAT state, errors, device details, and filtered logcat entries so the issue can be investigated.</string>
+    <string name="meta_diagnostics_description">Joaninha will collect the recent Meta DAT state, errors, device details, and filtered logcat entries so the issue can be investigated.</string>
     <string name="meta_pairing_title">Pair Meta glasses</string>
 
     <!-- Onboarding: Audio Capture -->
@@ -88,8 +88,8 @@
     <string name="walking_aid_meeting_active">Walking Aid: Meeting recording is active. Stop the meeting before enabling Walking Aid.</string>
     <string name="meta_registration_channel_name">Meta glasses connection</string>
     <string name="meta_registration_lost_title">Meta glasses disconnected</string>
-    <string name="meta_registration_lost_dev_mode_text">CyanBridge is no longer connected in Meta AI. Developer Mode was probably turned off. Turn it back on in Meta AI, then register again in CyanBridge.</string>
-    <string name="meta_registration_lost_invite_text">CyanBridge is no longer connected in Meta AI. Keep Developer Mode off, then register again in CyanBridge.</string>
+    <string name="meta_registration_lost_dev_mode_text">Joaninha is no longer connected in Meta AI. Developer Mode was probably turned off. Turn it back on in Meta AI, then register again in Joaninha.</string>
+    <string name="meta_registration_lost_invite_text">Joaninha is no longer connected in Meta AI. Keep Developer Mode off, then register again in Joaninha.</string>
     <string name="meta_registration_register_again">Register again</string>
     <string name="voice_profile_status_none">Not set up.</string>
     <string name="voice_profile_status_enrolled">Set up on %1$s.</string>

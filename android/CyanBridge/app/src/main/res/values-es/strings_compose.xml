@@ -48,7 +48,7 @@ Ultima version: %2$s</string>
     <string name="compose_grant_access">Conceder acceso</string>
     <string name="compose_shizuku_status">Estado de Shizuku: %1$s</string>
     <string name="compose_local_agent_notification">Leer notificaciones en voz alta</string>
-    <string name="compose_local_agent_notification_description">Con acceso a notificaciones, CyanBridge puede leer en voz alta el texto entrante de WhatsApp mientras el telefono esta desbloqueado. Nunca lee la base de datos de WhatsApp ni anuncia notificaciones con el telefono bloqueado.</string>
+    <string name="compose_local_agent_notification_description">Con acceso a notificaciones, Joaninha puede leer en voz alta el texto entrante de WhatsApp mientras el telefono esta desbloqueado. Nunca lee la base de datos de WhatsApp ni anuncia notificaciones con el telefono bloqueado.</string>
     <string name="compose_notification_access">Acceso a notificaciones</string>
     <string name="compose_read_whatsapp_aloud">Leer notificaciones de WhatsApp en voz alta</string>
     <string name="compose_action_status">Estado</string>

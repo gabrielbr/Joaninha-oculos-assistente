@@ -48,7 +48,7 @@
     <string name="compose_grant_access">액세스 허용</string>
     <string name="compose_shizuku_status">Shizuku 상태: %1$s</string>
     <string name="compose_local_agent_notification">알림 소리 내어 읽기</string>
-    <string name="compose_local_agent_notification_description">Android 알림 액세스를 사용하면 휴대전화가 잠금 해제된 동안 수신된 WhatsApp 알림 텍스트를 CyanBridge가 소리 내어 읽을 수 있습니다. WhatsApp 데이터베이스를 읽거나 휴대전화가 잠긴 동안 알림을 말하지 않습니다.</string>
+    <string name="compose_local_agent_notification_description">Android 알림 액세스를 사용하면 휴대전화가 잠금 해제된 동안 수신된 WhatsApp 알림 텍스트를 Joaninha가 소리 내어 읽을 수 있습니다. WhatsApp 데이터베이스를 읽거나 휴대전화가 잠긴 동안 알림을 말하지 않습니다.</string>
     <string name="compose_notification_access">알림 액세스</string>
     <string name="compose_read_whatsapp_aloud">WhatsApp 알림 소리 내어 읽기</string>
     <string name="compose_action_status">상태</string>

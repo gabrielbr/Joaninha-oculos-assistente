@@ -1,7 +1,7 @@
 <resources>
     <string name="onboarding_vision_setup_label">Configuración</string>
     <string name="onboarding_vision_title">¿Necesitas asistencia visual?</string>
-    <string name="onboarding_vision_body">CyanBridge puede adaptarse a personas ciegas y con baja visión, con respuestas habladas, control con los botones de las gafas y pantallas más simples. Puedes cambiarlo en cualquier momento en Ajustes.</string>
+    <string name="onboarding_vision_body">Joaninha puede adaptarse a personas ciegas y con baja visión, con respuestas habladas, control con los botones de las gafas y pantallas más simples. Puedes cambiarlo en cualquier momento en Ajustes.</string>
     <string name="onboarding_vision_option_yes">Sí, soy ciego o tengo baja visión</string>
     <string name="onboarding_vision_option_yes_body">Activar la asistencia visual</string>
     <string name="onboarding_vision_option_no">No, usar la app estándar</string>

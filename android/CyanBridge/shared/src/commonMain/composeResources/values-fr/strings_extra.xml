@@ -151,7 +151,7 @@
     <string name="media_empty">Aucune photo ou video synchronisee pour le moment.</string>
     <string name="media_video">Video</string>
     <string name="media_selected_content_description">Selectionne</string>
-    <string name="media_folder_hint">Fichiers telecharges par CyanBridge</string>
+    <string name="media_folder_hint">Fichiers telecharges par Joaninha</string>
 
     <string name="sync_flow_title">Choisir le flux de synchronisation</string>
     <string name="device_class_heycyan">HeyCyan</string>
@@ -204,7 +204,7 @@
     <string name="publish_submit">Envoyer le plugin</string>
 
     <string name="pro_subscription_title">Abonnement Pro</string>
-    <string name="pro_intro">Utilisez CyanBridge gratuitement avec des modèles locaux. Pro est facultatif : IA dans le cloud, sons et mots d'activation personnalisés pour vos lunettes.</string>
+    <string name="pro_intro">Utilisez Joaninha gratuitement avec des modèles locaux. Pro est facultatif : IA dans le cloud, sons et mots d'activation personnalisés pour vos lunettes.</string>
     <string name="pro_choose_plan">Choisir un forfait</string>
     <string name="pro_free_trial">Essai gratuit - 30 jours</string>
     <string name="pro_google_play_price">Google Play : %1$s</string>
@@ -359,7 +359,7 @@
     <string name="dashboard_meizu_title">Meizu MYVU / Star Air</string>
     <string name="dashboard_protocol">Protocole : %1$s</string>
     <string name="dashboard_device">Appareil : %1$s</string>
-    <string name="dashboard_meizu_description">MYVU utilise son propre echange de cles BLE et un relais RFCOMM. Associez-le d'abord dans les parametres Bluetooth Android, puis forcez l'arret de l'application MYVU officielle pendant l'utilisation de CyanBridge.</string>
+    <string name="dashboard_meizu_description">MYVU utilise son propre echange de cles BLE et un relais RFCOMM. Associez-le d'abord dans les parametres Bluetooth Android, puis forcez l'arret de l'application MYVU officielle pendant l'utilisation de Joaninha.</string>
     <string name="dashboard_connect">Connecter</string>
     <string name="dashboard_test_notification">Tester la notification</string>
     <string name="dashboard_show_text">Afficher le texte</string>
@@ -409,7 +409,7 @@
     <string name="dashboard_requested">Demande : %1$s\nMateriel : %2$s\nFirmware : %3$s</string>
     <string name="dashboard_contact_email">E-mail de contact</string>
     <string name="dashboard_valid_email">Saisissez une adresse e-mail valide</string>
-    <string name="dashboard_email_supporting">Les details de version et diagnostics OTA seront envoyes a CyanBridge.</string>
+    <string name="dashboard_email_supporting">Les details de version et diagnostics OTA seront envoyes a Joaninha.</string>
     <string name="dashboard_sending">Envoi...</string>
     <string name="dashboard_send_request">Envoyer la demande</string>
     <string name="dashboard_ota_done">Termine</string>
@@ -421,7 +421,7 @@
     <string name="sync_flow_official_title">Flux de l'application HeyCyan</string>
     <string name="sync_flow_official_description">Synchronisation BLE + P2P stricte comme le fournisseur</string>
     <string name="sync_flow_custom_title">Flux personnalise</string>
-    <string name="sync_flow_custom_description">Résolution CyanBridge : d'abord l'IP signalée par les lunettes, puis les adresses Wi-Fi Direct habituelles</string>
+    <string name="sync_flow_custom_description">Résolution Joaninha : d'abord l'IP signalée par les lunettes, puis les adresses Wi-Fi Direct habituelles</string>
     <string name="sync_flow_adaptive_title">Flux adaptatif</string>
     <string name="sync_flow_adaptive_description">Reprise par points de contrôle qui apprend la route fiable pour ce téléphone et ces lunettes ; si l'IP signalée ne répond pas, elle analyse le réseau Wi-Fi Direct et retient l'adresse</string>
     <string name="sync_flow_hotspot_title">Flux point d'accès</string>
@@ -471,8 +471,8 @@
     <string name="settings_voice_filter_desc">Les questions posées par d’autres voix restent sans réponse.</string>
     <string name="settings_voice_filter">Ne répondre qu’à ma voix</string>
     <string name="voice_enroll_agree_record">Accepter et enregistrer</string>
-    <string name="voice_enroll_title">Apprenez votre voix à CyanBridge</string>
-    <string name="voice_enroll_desc">Dites trois phrases courtes pour que CyanBridge ne réponde qu’à votre voix.</string>
+    <string name="voice_enroll_title">Apprenez votre voix à Joaninha</string>
+    <string name="voice_enroll_desc">Dites trois phrases courtes pour que Joaninha ne réponde qu’à votre voix.</string>
     <string name="voice_enroll_privacy">Votre profil vocal est une donnée biométrique. Il reste sur ce téléphone et vous pouvez le supprimer dans les Réglages.</string>
     <string name="voice_enroll_mic_grant">Autoriser le micro</string>
     <string name="voice_enroll_phrase_progress">Phrase %1$d sur %2$d</string>
@@ -484,12 +484,12 @@
     <string name="voice_enroll_retry_clipped">Trop fort. Éloignez un peu le téléphone.</string>
     <string name="voice_enroll_retry_inconsistent">Celle-ci sonnait différemment. Répétez-la dans un endroit calme.</string>
     <string name="voice_enroll_error">Échec de l’enregistrement : %1$s</string>
-    <string name="voice_enroll_done_ready">Terminé. CyanBridge ne répond plus qu’à votre voix.</string>
+    <string name="voice_enroll_done_ready">Terminé. Joaninha ne répond plus qu’à votre voix.</string>
     <string name="voice_enroll_done_pending">Enregistré. La reconnaissance de votre voix commence dès que le modèle vocal est installé.</string>
     <string name="voice_enroll_skip">Passer</string>
     <string name="voice_enroll_continue">Continuer</string>
     <string name="voice_enroll_close">Fermer</string>
-    <string name="voice_enroll_phrase_1">Dis CyanBridge, qu’est-ce que je regarde en ce moment ?</string>
+    <string name="voice_enroll_phrase_1">Dis Joaninha, qu’est-ce que je regarde en ce moment ?</string>
     <string name="voice_enroll_phrase_2">Lis le panneau devant moi et dis-moi ce qui est écrit.</string>
     <string name="voice_enroll_phrase_3">Rappelle-moi d’acheter du pain frais et du café en rentrant.</string>
     <string name="pro_memory_for_cloud">Utiliser ma mémoire avec les modèles cloud</string>

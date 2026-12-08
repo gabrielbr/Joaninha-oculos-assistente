@@ -14,7 +14,7 @@
     <string name="mentra_ota_unofficial_client">Auf der Brille läuft eine inoffizielle Brillen-App, daher kann das offizielle Update nicht geprüft werden.</string>
     <string name="mentra_ota_check_again">Erneut prüfen</string>
     <string name="mentra_ota_up_to_date">Mentra Live ist auf dem neuesten Stand.</string>
-    <string name="mentra_ota_newer_than_release">Auf der Brille läuft neuere Software, als diese App erwartet. Aktualisiere CyanBridge, falls Funktionen nicht richtig arbeiten.</string>
+    <string name="mentra_ota_newer_than_release">Auf der Brille läuft neuere Software, als diese App erwartet. Aktualisiere Joaninha, falls Funktionen nicht richtig arbeiten.</string>
     <string name="mentra_ota_available_title">Update verfügbar: Mentra Live Software %1$s</string>
     <string name="mentra_ota_continue_needed">Ein Teil des Updates ist installiert. Installiere den Rest, um es abzuschließen.</string>
     <string name="mentra_ota_component_app">Brillen-App: Build %1$s → %2$s</string>
@@ -30,7 +30,7 @@
     <string name="mentra_ota_wifi_required">Die Brille lädt das Update selbst herunter. Verbinde sie zuerst mit einem WLAN mit Internetzugang.</string>
     <string name="mentra_ota_microphone_in_use">Beende zuerst Gemini Live und Sprachfragen. Das Update braucht die Brille für sich allein.</string>
     <string name="mentra_ota_busy">Eine andere Brillen-Aufgabe (Mediensynchronisierung, Live-Vorschau oder ein Firmware-Update) läuft. Beende sie zuerst.</string>
-    <string name="mentra_ota_downgrade">Auf der Brille läuft neuere Software, als diese App unterstützt. Aktualisiere stattdessen CyanBridge.</string>
+    <string name="mentra_ota_downgrade">Auf der Brille läuft neuere Software, als diese App unterstützt. Aktualisiere stattdessen Joaninha.</string>
     <string name="mentra_ota_cooldown">Warte, bis sicher ist, dass die Brille untätig ist, bevor ein neuer Versuch startet…</string>
     <string name="mentra_ota_update_now">Jetzt aktualisieren</string>
     <string name="mentra_ota_continue_update">Update fortsetzen</string>

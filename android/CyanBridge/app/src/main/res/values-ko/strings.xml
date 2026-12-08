@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">CyanBridge</string>
+    <string name="app_name">Joaninha</string>
     <string name="language_system_default">시스템 기본값</string>
     <string name="language_selection_title">앱 언어 선택</string>
     <string name="action_cancel">취소</string>
@@ -10,24 +10,24 @@
     <string name="text_16">OTA 서버 정보 내보내기</string>
     <string name="text_17">풀 모드 OTA 테스트 (writeIpToSoc)</string>
 
-    <string name="battery_opt_title">CyanBridge 계속 실행</string>
+    <string name="battery_opt_title">Joaninha 계속 실행</string>
     <string name="battery_opt_not_supported">이 Android 버전에서는 배터리 최적화 설정을 사용할 수 없습니다.</string>
     <string name="battery_opt_cant_open_settings">이 기기에서 설정을 열 수 없습니다.</string>
 
 
 
     <string name="onboarding_glasses_connection_title">안경 연결</string>
-    <string name="onboarding_glasses_connection_desc">CyanBridge가 주변 안경을 찾고 연결하도록 허용합니다.</string>
+    <string name="onboarding_glasses_connection_desc">Joaninha가 주변 안경을 찾고 연결하도록 허용합니다.</string>
     <string name="onboarding_glasses_connection_details">Bluetooth 권한은 안경을 검색하고 페어링하며 통신하는 데만 사용됩니다. 지금 허용하지 않고 계속 진행한 후 기기 연결 시 나중에 허용할 수 있습니다.</string>
     <string name="onboarding_optional_features_title">선택 기능, 원하는 대로 선택</string>
     <string name="onboarding_optional_features_desc">AutoDiary, Auto Audio, Local Agent 및 Pro 기능은 선택 사항이며 플러그인에서 설정합니다.</string>
     <string name="onboarding_optional_features_details">먼저 안경을 연결한 다음 준비되면 플러그인을 살펴보세요. 각 플러그인은 기능을 설명하고 활성화할 때 필요한 권한만 요청합니다. 언제든지 기능을 검토하거나 끌 수 있습니다.</string>
     <string name="onboarding_local_model_title">온디바이스 AI 선택</string>
-    <string name="onboarding_local_model_desc">시작 모델을 선택하세요. 설정을 마치는 동안 CyanBridge가 백그라운드에서 다운로드합니다.</string>
+    <string name="onboarding_local_model_desc">시작 모델을 선택하세요. 설정을 마치는 동안 Joaninha가 백그라운드에서 다운로드합니다.</string>
     <string name="onboarding_local_model_details">모델에 맞는 생성 설정이 자동으로 선택되며 GPU 가속이 우선됩니다. 나중에 로컬 모델에서 모델을 변경하거나 가져올 수 있습니다.</string>
 
     <string name="onboarding_open_source_title">공개적으로 만들어 가는 앱</string>
-    <string name="onboarding_open_source_desc">코드를 검토하고 문제를 신고하며 모두를 위한 CyanBridge 개선에 참여하세요.</string>
+    <string name="onboarding_open_source_desc">코드를 검토하고 문제를 신고하며 모두를 위한 Joaninha 개선에 참여하세요.</string>
     <string name="onboarding_open_source_details">CyanBridge는 오픈 소스입니다. 동작을 이해하기 위해 코드를 확인하고 버그나 보안 문제를 신고하거나 개선 사항을 제안하거나 GitHub를 통해 기여할 수 있습니다.</string>
 
 
@@ -38,7 +38,7 @@
     <string name="onboarding_next">다음</string>
     <string name="onboarding_get_started">시작하기</string>
     <string name="meta_diagnostics_title">Meta Ray-Ban 진단</string>
-    <string name="meta_diagnostics_description">문제 조사를 위해 CyanBridge가 최근 Meta DAT 상태, 오류, 기기 세부 정보 및 필터링된 logcat 항목을 수집합니다.</string>
+    <string name="meta_diagnostics_description">문제 조사를 위해 Joaninha가 최근 Meta DAT 상태, 오류, 기기 세부 정보 및 필터링된 logcat 항목을 수집합니다.</string>
     <string name="meta_pairing_title">Meta 안경 페어링</string>
 
 
@@ -70,8 +70,8 @@
     <string name="walking_aid_meeting_active">걷기 보조: 회의 녹음이 활성화되어 있습니다. 걷기 보조를 사용 설정하기 전에 회의를 중지하세요.</string>
     <string name="meta_registration_channel_name">Meta 안경 연결</string>
     <string name="meta_registration_lost_title">Meta 안경 연결 끊김</string>
-    <string name="meta_registration_lost_dev_mode_text">CyanBridge가 더 이상 Meta AI에 연결되어 있지 않습니다. 개발자 모드가 꺼진 것 같습니다. Meta AI에서 다시 켠 다음 CyanBridge에서 다시 등록하세요.</string>
-    <string name="meta_registration_lost_invite_text">CyanBridge가 더 이상 Meta AI에 연결되어 있지 않습니다. 개발자 모드를 끈 상태로 두고 CyanBridge에서 다시 등록하세요.</string>
+    <string name="meta_registration_lost_dev_mode_text">Joaninha가 더 이상 Meta AI에 연결되어 있지 않습니다. 개발자 모드가 꺼진 것 같습니다. Meta AI에서 다시 켠 다음 Joaninha에서 다시 등록하세요.</string>
+    <string name="meta_registration_lost_invite_text">Joaninha가 더 이상 Meta AI에 연결되어 있지 않습니다. 개발자 모드를 끈 상태로 두고 Joaninha에서 다시 등록하세요.</string>
     <string name="meta_registration_register_again">다시 등록</string>
     <string name="voice_profile_status_none">설정되지 않음.</string>
     <string name="voice_profile_status_enrolled">%1$s에 설정됨.</string>

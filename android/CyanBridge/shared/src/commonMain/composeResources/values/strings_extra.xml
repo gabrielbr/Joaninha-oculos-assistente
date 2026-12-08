@@ -167,7 +167,7 @@
     <string name="media_empty">No synced photos or videos yet.</string>
     <string name="media_video">Video</string>
     <string name="media_selected_content_description">Selected</string>
-    <string name="media_folder_hint">Files downloaded by CyanBridge</string>
+    <string name="media_folder_hint">Files downloaded by Joaninha</string>
 
     <!-- Device and sync dialogs -->
     <string name="sync_flow_title">Choose sync flow</string>
@@ -225,7 +225,7 @@
 
     <!-- Pro subscription -->
     <string name="pro_subscription_title">Pro subscription</string>
-    <string name="pro_intro">Use CyanBridge completely free with local models. Pro is optional: cloud AI, custom glasses sounds and wake words.</string>
+    <string name="pro_intro">Use Joaninha completely free with local models. Pro is optional: cloud AI, custom glasses sounds and wake words.</string>
     <string name="pro_choose_plan">Choose a plan</string>
     <string name="pro_free_trial">Free trial - 30 days</string>
     <string name="pro_google_play_price">Google Play: %1$s</string>
@@ -456,7 +456,7 @@
     <string name="dashboard_requested">Requested: %1$s\nHardware: %2$s\nFirmware: %3$s</string>
     <string name="dashboard_contact_email">Contact email</string>
     <string name="dashboard_valid_email">Enter a valid email address</string>
-    <string name="dashboard_email_supporting">Version details and OTA diagnostics will be sent to CyanBridge.</string>
+    <string name="dashboard_email_supporting">Version details and OTA diagnostics will be sent to Joaninha.</string>
     <string name="dashboard_sending">Sending...</string>
     <string name="dashboard_send_request">Send request</string>
     <string name="dashboard_ota_done">Done</string>
@@ -538,8 +538,8 @@
     <string name="settings_voice_filter_desc">Questions in other voices are not answered.</string>
     <string name="settings_voice_filter">Answer only my voice</string>
     <string name="voice_enroll_agree_record">Agree and record</string>
-    <string name="voice_enroll_title">Teach CyanBridge your voice</string>
-    <string name="voice_enroll_desc">Say three short phrases so CyanBridge answers only your voice.</string>
+    <string name="voice_enroll_title">Teach Joaninha your voice</string>
+    <string name="voice_enroll_desc">Say three short phrases so Joaninha answers only your voice.</string>
     <string name="voice_enroll_privacy">Your voice profile is biometric data. It stays on this phone, and you can delete it in Settings.</string>
     <string name="voice_enroll_mic_grant">Allow microphone</string>
     <string name="voice_enroll_phrase_progress">Phrase %1$d of %2$d</string>
@@ -551,12 +551,12 @@
     <string name="voice_enroll_retry_clipped">Too loud. Hold the phone a little further away.</string>
     <string name="voice_enroll_retry_inconsistent">This one sounded different. Say it again somewhere quiet.</string>
     <string name="voice_enroll_error">Recording failed: %1$s</string>
-    <string name="voice_enroll_done_ready">Done. CyanBridge now answers only your voice.</string>
+    <string name="voice_enroll_done_ready">Done. Joaninha now answers only your voice.</string>
     <string name="voice_enroll_done_pending">Saved. Voice matching starts once the voice model is installed.</string>
     <string name="voice_enroll_skip">Skip</string>
     <string name="voice_enroll_continue">Continue</string>
     <string name="voice_enroll_close">Close</string>
-    <string name="voice_enroll_phrase_1">Hey CyanBridge, what am I looking at right now?</string>
+    <string name="voice_enroll_phrase_1">Hey Joaninha, what am I looking at right now?</string>
     <string name="voice_enroll_phrase_2">Read the sign in front of me and tell me what it says.</string>
     <string name="voice_enroll_phrase_3">Remind me to buy fresh bread and coffee on the way home.</string>
     <string name="pro_memory_for_cloud">Use my memory with cloud models</string>

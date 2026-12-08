@@ -17,6 +17,6 @@
     <string name="mentra_display_clear_display">Clear display</string>
     <string name="mentra_display_forward_notifications_on">Forwarding notifications</string>
     <string name="mentra_display_forward_notifications_off">Forward notifications</string>
-    <string name="mentra_display_test_text">CyanBridge is connected to %1$s.\nAssistant answers and notifications appear here.</string>
-    <string name="mentra_display_notification_access_needed">Allow CyanBridge notification access to forward phone notifications to %1$s.</string>
+    <string name="mentra_display_test_text">Joaninha is connected to %1$s.\nAssistant answers and notifications appear here.</string>
+    <string name="mentra_display_notification_access_needed">Allow Joaninha notification access to forward phone notifications to %1$s.</string>
 </resources>

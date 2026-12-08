@@ -14,7 +14,7 @@
     <string name="mentra_ota_unofficial_client">Las gafas ejecutan una app no oficial, así que no se puede comprobar la actualización oficial.</string>
     <string name="mentra_ota_check_again">Volver a comprobar</string>
     <string name="mentra_ota_up_to_date">Mentra Live está actualizado.</string>
-    <string name="mentra_ota_newer_than_release">Las gafas ejecutan un software más reciente que el previsto por esta app. Actualiza CyanBridge si algo no funciona bien.</string>
+    <string name="mentra_ota_newer_than_release">Las gafas ejecutan un software más reciente que el previsto por esta app. Actualiza Joaninha si algo no funciona bien.</string>
     <string name="mentra_ota_available_title">Actualización disponible: software de Mentra Live %1$s</string>
     <string name="mentra_ota_continue_needed">Parte de la actualización ya está instalada. Instala el resto para terminar.</string>
     <string name="mentra_ota_component_app">App de las gafas: compilación %1$s → %2$s</string>
@@ -30,7 +30,7 @@
     <string name="mentra_ota_wifi_required">Las gafas descargan la actualización por sí mismas. Conéctalas primero a una red Wi-Fi con acceso a internet.</string>
     <string name="mentra_ota_microphone_in_use">Detén primero Gemini Live y las preguntas por voz. La actualización necesita las gafas en exclusiva.</string>
     <string name="mentra_ota_busy">Hay otra tarea de las gafas en curso (sincronización de medios, vista previa en directo o una actualización de firmware). Detenla primero.</string>
-    <string name="mentra_ota_downgrade">Las gafas ejecutan un software más reciente que el que admite esta app. Actualiza CyanBridge en su lugar.</string>
+    <string name="mentra_ota_downgrade">Las gafas ejecutan un software más reciente que el que admite esta app. Actualiza Joaninha en su lugar.</string>
     <string name="mentra_ota_cooldown">Esperando a confirmar que las gafas están inactivas antes de otro intento…</string>
     <string name="mentra_ota_update_now">Actualizar ahora</string>
     <string name="mentra_ota_continue_update">Continuar la actualización</string>

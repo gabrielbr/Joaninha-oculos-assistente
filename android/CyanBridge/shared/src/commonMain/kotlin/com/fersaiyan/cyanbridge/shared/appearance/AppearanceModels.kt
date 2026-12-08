@@ -31,24 +31,26 @@ data class AccentProfile(
 )
 
 object AccentProfiles {
+    /** Stored id of the default accent. It kept the old "cyan" value so saved settings still point at the default. */
     const val CYAN_ID = "cyan"
+    const val JOANINHA_ID = CYAN_ID
 
     val all = listOf(
         AccentProfile(
-            id = CYAN_ID,
-            label = "Cyan",
-            lightPrimaryArgb = 0xFF006875,
-            lightContainerArgb = 0xFF9EEFFD,
-            lightSecondaryArgb = 0xFF4A6266,
-            lightSecondaryContainerArgb = 0xFFCDE7EB,
-            lightTertiaryArgb = 0xFF536348,
-            lightTertiaryContainerArgb = 0xFFD6E8C5,
-            darkPrimaryArgb = 0xFF4FD8EB,
-            darkContainerArgb = 0xFF004E58,
-            darkSecondaryArgb = 0xFFB1CBD0,
-            darkSecondaryContainerArgb = 0xFF324B4F,
-            darkTertiaryArgb = 0xFFBAD0A8,
-            darkTertiaryContainerArgb = 0xFF3B4B31,
+            id = JOANINHA_ID,
+            label = "Joaninha",
+            lightPrimaryArgb = 0xFFC8331E,
+            lightContainerArgb = 0xFFFFDAD3,
+            lightSecondaryArgb = 0xFF6B5A52,
+            lightSecondaryContainerArgb = 0xFFF1E4D3,
+            lightTertiaryArgb = 0xFF6E5300,
+            lightTertiaryContainerArgb = 0xFFFFD54F,
+            darkPrimaryArgb = 0xFFFF7A66,
+            darkContainerArgb = 0xFF7A1F12,
+            darkSecondaryArgb = 0xFFD2C3B8,
+            darkSecondaryContainerArgb = 0xFF2B221E,
+            darkTertiaryArgb = 0xFFFFD54F,
+            darkTertiaryContainerArgb = 0xFFFFD54F,
         ),
         AccentProfile(
             id = "rose",
