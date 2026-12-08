@@ -1,5 +1,8 @@
 package com.fersaiyan.cyanbridge.ai.questions
 
+import com.fersaiyan.cyanbridge.shared.prefs.AppPrefs
+import com.fersaiyan.cyanbridge.shared.prefs.get
+import com.fersaiyan.cyanbridge.shared.prefs.set
 import android.content.Context
 import android.os.Bundle
 import android.speech.tts.TextToSpeech
@@ -53,6 +56,12 @@ class AssistantSpeaker(context: Context) {
         return tts?.awaitReady(timeoutMs) == true
     }
 
+    /** Joaninha: a slower voice for her; saved by the family settings and applied right away. */
+    fun setSpeechRate(rate: Float) {
+        AppPrefs.Simple.speechRate[appContext] = rate
+        tts?.setSpeechRate(rate)
+    }
+
     fun shutdown() {
         tts?.shutdown()
         tts = null
@@ -60,7 +69,10 @@ class AssistantSpeaker(context: Context) {
 
     private fun onEngineInit(engine: TtsSpeaker, ok: Boolean) {
         Log.i("ImageQuestionAudio", "TTS initialization ready=$ok")
-        if (ok) engine.setLanguage(Locale.getDefault())
+        if (ok) {
+            engine.setLanguage(Locale.getDefault())
+            engine.setSpeechRate(AppPrefs.Simple.speechRate[appContext])
+        }
         streaming.attachTtsEngine(engine, ok)
     }
 

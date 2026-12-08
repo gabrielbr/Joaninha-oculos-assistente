@@ -251,6 +251,8 @@ object AppPrefs {
     object Simple : PrefsFile("joaninha_simple") {
         val enabled = boolean("enabled", true)
         val caregiverPin = string("caregiver_pin", "")
+        /** Speech rate for every spoken answer and phrase; 1.0 is the engine's normal speed. */
+        val speechRate = float("speech_rate", 0.85f)
     }
 
     val files: List<PrefsFile> = listOf(

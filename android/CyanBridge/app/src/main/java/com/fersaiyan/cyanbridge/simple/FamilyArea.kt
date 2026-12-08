@@ -1,0 +1,168 @@
+package com.fersaiyan.cyanbridge.simple
+
+import android.app.Activity
+import androidx.activity.ComponentActivity
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.lifecycle.lifecycleScope
+import com.fersaiyan.cyanbridge.ai.questions.GlassesQuestions
+import com.fersaiyan.cyanbridge.shared.prefs.AppPrefs
+import com.fersaiyan.cyanbridge.shared.prefs.get
+import com.fersaiyan.cyanbridge.shared.prefs.set
+import com.fersaiyan.cyanbridge.ui.dialog.ExpressiveDialogs
+import kotlinx.coroutines.launch
+
+/**
+ * The family (caregiver) area behind a PIN: the few settings she must never need, plus the way
+ * into the full app. The PIN is created on first use.
+ */
+internal object FamilyArea {
+    fun open(activity: Activity) {
+        val saved = AppPrefs.Simple.caregiverPin[activity]
+        if (saved.isEmpty()) {
+            ExpressiveDialogs.textInput(
+                activity = activity,
+                title = Texts.PIN_CREATE_TITLE,
+                message = Texts.PIN_CREATE_MESSAGE,
+                confirmLabel = Texts.SAVE,
+                keyboardType = KeyboardType.NumberPassword,
+                dismiss = ExpressiveDialogs.Action(Texts.CANCEL),
+                onConfirm = { pin ->
+                    if (pin.length < 4 || !pin.all(Char::isDigit)) return@textInput Texts.PIN_TOO_SHORT
+                    AppPrefs.Simple.caregiverPin[activity] = pin
+                    activity.window.decorView.post { menu(activity) }
+                    null
+                },
+            )
+        } else {
+            ExpressiveDialogs.textInput(
+                activity = activity,
+                title = Texts.PIN_TITLE,
+                confirmLabel = Texts.OPEN,
+                keyboardType = KeyboardType.NumberPassword,
+                dismiss = ExpressiveDialogs.Action(Texts.CANCEL),
+                onConfirm = { pin ->
+                    if (pin != saved) return@textInput Texts.PIN_WRONG
+                    activity.window.decorView.post { menu(activity) }
+                    null
+                },
+            )
+        }
+    }
+
+    private fun menu(activity: Activity) {
+        val keyLabel = if (GeminiSetup.isConfigured(activity)) Texts.GEMINI_KEY_CHANGE else Texts.GEMINI_KEY_SET
+        val entries = listOf(
+            keyLabel to { geminiKey(activity) },
+            Texts.GEMINI_MODEL to { geminiModel(activity) },
+            Texts.VOICE_SPEED to { voiceSpeed(activity) },
+            Texts.FULL_APP to { SimpleModeSession.unlock() },
+        )
+        ExpressiveDialogs.list(
+            activity = activity,
+            title = Texts.MENU_TITLE,
+            items = entries.map { it.first },
+            onSelect = { index -> activity.window.decorView.post { entries[index].second() } },
+            dismiss = ExpressiveDialogs.Action(Texts.CLOSE),
+        )
+    }
+
+    /** The family's own Gemini API key; checked with Google before it is used. */
+    private fun geminiKey(activity: Activity) {
+        ExpressiveDialogs.textInput(
+            activity = activity,
+            title = Texts.GEMINI_KEY_SET,
+            message = Texts.GEMINI_KEY_HELP,
+            confirmLabel = Texts.SAVE,
+            label = Texts.GEMINI_KEY_LABEL,
+            keyboardType = KeyboardType.Password,
+            dismiss = ExpressiveDialogs.Action(Texts.CANCEL),
+            onConfirm = { key ->
+                if (key.isBlank()) return@textInput Texts.GEMINI_KEY_EMPTY
+                val scope = (activity as? ComponentActivity)?.lifecycleScope ?: return@textInput null
+                scope.launch {
+                    val message = when (val result = GeminiSetup.saveKey(activity, key)) {
+                        is GeminiSetup.Result.Ready -> Texts.geminiReady(result.model)
+                        GeminiSetup.Result.BadKey -> Texts.GEMINI_BAD_KEY
+                        GeminiSetup.Result.NoInternet -> Texts.GEMINI_OFFLINE
+                        is GeminiSetup.Result.Failed -> Texts.GEMINI_FAILED + " (" + result.detail + ")"
+                    }
+                    ExpressiveDialogs.alert(activity, title = Texts.GEMINI_TITLE, message = message, confirm = ExpressiveDialogs.Action(Texts.OK))
+                }
+                null
+            },
+        )
+    }
+
+    /** The model name is a setting: Google renames and retires models often. */
+    private fun geminiModel(activity: Activity) {
+        ExpressiveDialogs.textInput(
+            activity = activity,
+            title = Texts.GEMINI_MODEL,
+            message = Texts.GEMINI_MODEL_HELP,
+            initialText = GeminiSetup.currentModel(activity).ifBlank { GeminiSetup.FALLBACK_MODEL },
+            confirmLabel = Texts.SAVE,
+            dismiss = ExpressiveDialogs.Action(Texts.CANCEL),
+            onConfirm = { model ->
+                if (model.isBlank()) return@textInput Texts.GEMINI_MODEL_EMPTY
+                GeminiSetup.setModel(activity, model)
+                null
+            },
+        )
+    }
+
+    /** Three speeds; picking one applies it and speaks a sample so the family hears it. */
+    private fun voiceSpeed(activity: Activity) {
+        val speaker = GlassesQuestions.get(activity).speaker
+        val current = AppPrefs.Simple.speechRate[activity]
+        val initial = SPEEDS.indices.minBy { kotlin.math.abs(SPEEDS[it].second - current) }
+        ExpressiveDialogs.singleChoice(
+            activity = activity,
+            title = Texts.VOICE_SPEED,
+            items = SPEEDS.map { it.first },
+            initialIndex = initial,
+            confirm = Texts.SAVE,
+            dismiss = ExpressiveDialogs.Action(Texts.CANCEL),
+            onChosen = { index ->
+                speaker.setSpeechRate(SPEEDS[index].second)
+                speaker.speak(SimpleTexts.VOICE_SAMPLE, languageTag = SimpleTexts.LANGUAGE, utteranceId = null)
+            },
+        )
+    }
+
+    private val SPEEDS = listOf(
+        "Bem devagar" to 0.7f,
+        "Devagar (recomendado)" to 0.85f,
+        "Normal" to 1.0f,
+    )
+
+    private object Texts {
+        const val MENU_TITLE = "Área da família"
+        const val GEMINI_TITLE = "Gemini"
+        const val GEMINI_KEY_SET = "Configurar a chave do Gemini"
+        const val GEMINI_KEY_CHANGE = "Trocar a chave do Gemini"
+        const val GEMINI_KEY_LABEL = "Chave da API"
+        const val GEMINI_KEY_HELP =
+            "Crie uma chave em aistudio.google.com (Get API key), num projeto com faturamento ativo, e cole aqui. " +
+                "A chave fica guardada só neste celular, criptografada."
+        const val GEMINI_KEY_EMPTY = "Cole a chave"
+        const val GEMINI_BAD_KEY = "O Google recusou essa chave. Confira se ela foi copiada inteira."
+        const val GEMINI_OFFLINE = "Sem internet. Conecte e tente de novo."
+        const val GEMINI_FAILED = "Não consegui falar com o Google agora."
+        const val GEMINI_MODEL = "Modelo do Gemini"
+        const val GEMINI_MODEL_HELP = "Normalmente não precisa mudar. Use o nome do modelo, por exemplo gemini-flash-latest."
+        const val GEMINI_MODEL_EMPTY = "Digite o nome do modelo"
+        const val OK = "OK"
+        fun geminiReady(model: String) = "Pronto. As perguntas agora vão para o Gemini ($model)."
+        const val VOICE_SPEED = "Velocidade da voz"
+        const val FULL_APP = "Abrir o app completo"
+        const val CLOSE = "Fechar"
+        const val PIN_CREATE_TITLE = "Criar PIN da família"
+        const val PIN_CREATE_MESSAGE = "Escolha um PIN de 4 números ou mais. Ele abre a área da família."
+        const val PIN_TITLE = "PIN da família"
+        const val PIN_TOO_SHORT = "Use 4 números ou mais"
+        const val PIN_WRONG = "PIN errado"
+        const val SAVE = "Salvar"
+        const val OPEN = "Abrir"
+        const val CANCEL = "Cancelar"
+    }
+}

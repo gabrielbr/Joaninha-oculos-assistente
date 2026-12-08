@@ -58,7 +58,6 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -69,9 +68,7 @@ import com.fersaiyan.cyanbridge.ai.questions.GlassesQuestions
 import com.fersaiyan.cyanbridge.shared.glasses.GlassesDashboardUiState
 import com.fersaiyan.cyanbridge.shared.prefs.AppPrefs
 import com.fersaiyan.cyanbridge.shared.prefs.get
-import com.fersaiyan.cyanbridge.shared.prefs.set
 import com.fersaiyan.cyanbridge.shared.ui.theme.CyanBridgeExpressiveTheme
-import com.fersaiyan.cyanbridge.ui.dialog.ExpressiveDialogs
 
 /**
  * Joaninha's root: the simple home while simple mode is on, otherwise (or after the family PIN)
@@ -192,7 +189,7 @@ private fun SimpleHome(dashboard: GlassesDashboardUiState) {
                 }
             }
             TextButton(
-                onClick = { (context as? Activity)?.let(::askCaregiverPin) },
+                onClick = { (context as? Activity)?.let(FamilyArea::open) },
                 shapes = ButtonDefaults.shapes(),
                 modifier = Modifier.align(Alignment.End).heightIn(min = 56.dp),
             ) { Text(SimpleTexts.FAMILY, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 20.sp) }
@@ -325,40 +322,6 @@ private fun rememberOnline(context: Context): Boolean {
 private fun ConnectivityManager.isOnlineNow(): Boolean =
     getNetworkCapabilities(activeNetwork)?.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED) == true
 
-/** The family PIN: created on first use, then asked before the full app opens. */
-private fun askCaregiverPin(activity: Activity) {
-    val saved = AppPrefs.Simple.caregiverPin[activity]
-    if (saved.isEmpty()) {
-        ExpressiveDialogs.textInput(
-            activity = activity,
-            title = SimpleTexts.PIN_CREATE_TITLE,
-            message = SimpleTexts.PIN_CREATE_MESSAGE,
-            confirmLabel = SimpleTexts.SAVE,
-            keyboardType = KeyboardType.NumberPassword,
-            dismiss = ExpressiveDialogs.Action(SimpleTexts.CANCEL),
-            onConfirm = { pin ->
-                if (pin.length < 4 || !pin.all(Char::isDigit)) return@textInput SimpleTexts.PIN_TOO_SHORT
-                AppPrefs.Simple.caregiverPin[activity] = pin
-                SimpleModeSession.unlock()
-                null
-            },
-        )
-    } else {
-        ExpressiveDialogs.textInput(
-            activity = activity,
-            title = SimpleTexts.PIN_TITLE,
-            confirmLabel = SimpleTexts.OPEN,
-            keyboardType = KeyboardType.NumberPassword,
-            dismiss = ExpressiveDialogs.Action(SimpleTexts.CANCEL),
-            onConfirm = { pin ->
-                if (pin != saved) return@textInput SimpleTexts.PIN_WRONG
-                SimpleModeSession.unlock()
-                null
-            },
-        )
-    }
-}
-
 /** Every word she sees or hears in simple mode. Plain Portuguese, no technical terms. */
 internal object SimpleTexts {
     const val LANGUAGE = "pt-BR"
@@ -379,14 +342,7 @@ internal object SimpleTexts {
     const val SAY_OFFLINE = "Estou sem internet agora."
     const val SAY_ONLINE = "A internet voltou."
 
-    const val PIN_CREATE_TITLE = "Criar PIN da família"
-    const val PIN_CREATE_MESSAGE = "Escolha um PIN de 4 números ou mais. Ele abre as configurações."
-    const val PIN_TITLE = "PIN da família"
-    const val PIN_TOO_SHORT = "Use 4 números ou mais"
-    const val PIN_WRONG = "PIN errado"
-    const val SAVE = "Salvar"
-    const val OPEN = "Abrir"
-    const val CANCEL = "Cancelar"
+    const val VOICE_SAMPLE = "Assim está bom? Eu vou falar nesta velocidade."
 
     fun status(connected: Boolean, battery: Int?, online: Boolean): String = when {
         !connected -> "Óculos desconectados"
