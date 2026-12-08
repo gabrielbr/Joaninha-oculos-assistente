@@ -21,5 +21,6 @@ Track: C · app · Started: 2026-12-08
 | One idea, tagline, positioning, personality, never-implies | Gabriel | 2026-12-08 | Claude Code chat |
 | Name: Joaninha (decisions/0001-name.md) | Gabriel | 2026-12-08 | Claude Code chat |
 | Stage 2 gate (idea and name) | Gabriel | 2026-12-08 | Claude Code chat |
+| Logo direction: circular ladybug from above, four spots (A1) (decisions/0002-logo.md) | Gabriel | 2026-12-08 | Claude Code chat |
 
 ## Open items

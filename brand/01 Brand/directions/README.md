@@ -22,4 +22,4 @@ Sheet: `JOA_Stage3_LogoConcepts_Circle_02.png` (greyscale; 64, 32 and 16 px).
 | A2 · Seis pontos | `JOA_ConceptA2_Circulo_SeisPontos.svg` | A smaller head and six smaller spots; busier at small sizes |
 | A3 · Dois pontos | `JOA_ConceptA3_Circulo_DoisPontos.svg` | Two big spots; the boldest and simplest, but it can read as a face |
 
-Status: waiting for the pick.
+Status: A1 · Quatro pontos picked by Gabriel, 2026-12-08.
