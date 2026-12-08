@@ -815,7 +815,7 @@ class MainActivity : AppCompatActivity() {
                 if (!navigator.isRootVisible) {
                     NavScreenHost(navigator)
                 } else if (glassesHostCreated) {
-                    glassesState.SaveableStateProvider("glasses") { GlassesRoot(appearance) }
+                    glassesState.SaveableStateProvider("glasses") { com.fersaiyan.cyanbridge.simple.SimpleModeRoot(dashboardState) { GlassesRoot(appearance) } }
                 }
             }
         }

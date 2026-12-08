@@ -71,7 +71,7 @@ class PrefsInventoryTest {
         cyanbridge_shared_settings/redact_names BOOLEAN true
         cyanbridge_shared_settings/full_transcript_exports BOOLEAN false
         cyanbridge_shared_settings/default_image_question STRING ""
-        cyanbridge_product_analytics/sharing_enabled BOOLEAN true
+        cyanbridge_product_analytics/sharing_enabled BOOLEAN false
         cyanbridge_product_analytics/sharing_choice_made BOOLEAN false
         cyanbridge_product_analytics/last_heartbeat_day STRING ""
         cyanbridge_product_analytics/acquisition_complete BOOLEAN false
@@ -110,6 +110,8 @@ class PrefsInventoryTest {
         mentra_sdk_device/name STRING null
         mentra_sdk_device/address STRING null
         mentra_sdk_device/project_name STRING null
+        joaninha_simple/enabled BOOLEAN true
+        joaninha_simple/caregiver_pin STRING ""
         ai_provider_prefs/provider STRING "cli_relay"
         ai_provider_prefs/relay_base_url STRING "https://cyanbridgelabs.com"
         ai_provider_prefs/relay_backend STRING "gemini"
