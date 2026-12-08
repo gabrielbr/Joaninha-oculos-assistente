@@ -4,11 +4,16 @@ name: Release
 # builds the signed arm64 APK and attaches it, with SHA256SUMS.txt, to a GitHub release.
 #   - versionCode (after `+`) is what the in-app updater compares; it must go up every release.
 #   - A `-suffix` on the code (v0.1.0+2-rc1) makes a prerelease, which the updater never offers.
-# Can also be run by hand (workflow_dispatch) with the tag to create.
+# Usual path: change release-version.txt (e.g. to v0.1.1+2) and push to main; this builds the APK
+# and creates that tag and release. A pushed tag or a manual run (workflow_dispatch) also work.
 on:
   push:
     tags:
       - 'v*'
+    branches:
+      - main
+    paths:
+      - release-version.txt
   workflow_dispatch:
     inputs:
       tag:
@@ -32,8 +37,19 @@ jobs:
 
       - name: Parse version from tag
         id: ver
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          TAG="${{ inputs.tag || github.ref_name }}"
+          TAG="${{ inputs.tag }}"
+          if [ -z "$TAG" ]; then
+            if [ "${{ github.ref_type }}" = tag ]; then TAG="${{ github.ref_name }}"
+            else TAG="$(tr -d ' \r\n' < "$GITHUB_WORKSPACE/release-version.txt")"; fi
+          fi
+          if [ "${{ github.ref_type }}" != tag ] && gh release view "$TAG" -R "${{ github.repository }}" > /dev/null 2>&1; then
+            echo "::error::Release $TAG already exists. Bump release-version.txt (the number after + must go up)."
+            exit 1
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
           NAME="${TAG#v}"; NAME="${NAME%%+*}"
           CODE="${TAG##*+}"
           PRERELEASE=false
@@ -103,7 +119,7 @@ jobs:
       - name: Create release and attach APK
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ inputs.tag || github.ref_name }}
+          tag_name: ${{ steps.ver.outputs.tag }}
           target_commitish: ${{ github.sha }}
           name: Joaninha ${{ steps.ver.outputs.name }} (${{ steps.ver.outputs.code }})
           prerelease: ${{ steps.ver.outputs.prerelease }}
