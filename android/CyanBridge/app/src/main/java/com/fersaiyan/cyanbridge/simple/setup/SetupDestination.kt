@@ -37,7 +37,7 @@ import com.hjq.permissions.XXPermissions
 import kotlinx.coroutines.launch
 
 /**
- * "Preparar o Joaninha": the family sets up her phone in one sitting, then hands it over.
+ * "Preparar a Joaninha": the family sets up her phone in one sitting, then hands it over.
  * Flow and rules: brand/docs/flows/setup.md. Replaces the CyanBridge welcome and onboarding
  * while the simple home is on.
  */

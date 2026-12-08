@@ -49,8 +49,36 @@ internal object FamilyArea {
                     activity.window.decorView.post { menu(activity) }
                     null
                 },
+                neutral = ExpressiveDialogs.Action(Texts.PIN_FORGOT) { activity.window.decorView.post { resetPin(activity) } },
             )
         }
+    }
+
+    /**
+     * A forgotten PIN: the phone's own screen lock (fingerprint, pattern or code) proves it is the
+     * family, then a new PIN is created. Her medicines, bills and settings stay as they are.
+     */
+    private fun resetPin(activity: Activity) {
+        val keyguard = activity.getSystemService(android.app.KeyguardManager::class.java)
+        val owner = activity as? ComponentActivity
+        if (keyguard == null || owner == null || !keyguard.isDeviceSecure) {
+            ExpressiveDialogs.alert(activity, title = Texts.PIN_FORGOT, message = Texts.PIN_NO_SCREEN_LOCK, confirm = ExpressiveDialogs.Action(Texts.OK))
+            return
+        }
+        @Suppress("DEPRECATION")
+        val confirm = keyguard.createConfirmDeviceCredentialIntent(Texts.PIN_FORGOT, Texts.PIN_RESET_WHY) ?: return
+        var launcher: androidx.activity.result.ActivityResultLauncher<android.content.Intent>? = null
+        launcher = owner.activityResultRegistry.register(
+            "joaninha_pin_reset",
+            androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult(),
+        ) { result ->
+            launcher?.unregister()
+            if (result.resultCode == Activity.RESULT_OK) {
+                AppPrefs.Simple.caregiverPin[activity] = ""
+                activity.window.decorView.post { open(activity) }
+            }
+        }
+        launcher.launch(confirm)
     }
 
     private fun menu(activity: Activity) {
@@ -249,7 +277,7 @@ internal object FamilyArea {
         const val REMOVE = "Apagar"
         const val REMOVE_MESSAGE = "O remédio sai da lista dela e os lembretes dele param."
         fun removeTitle(name: String) = "Apagar $name?"
-        const val UPDATE = "Atualizar o Joaninha"
+        const val UPDATE = "Atualizar a Joaninha"
         const val FULL_APP = "Abrir o app completo"
         const val CLOSE = "Fechar"
         const val PIN_CREATE_TITLE = "Criar PIN da família"
@@ -257,6 +285,9 @@ internal object FamilyArea {
         const val PIN_TITLE = "PIN da família"
         const val PIN_TOO_SHORT = "Use 4 números ou mais"
         const val PIN_WRONG = "PIN errado"
+        const val PIN_FORGOT = "Esqueci o PIN"
+        const val PIN_RESET_WHY = "Confirme o bloqueio de tela do telefone para criar um PIN novo."
+        const val PIN_NO_SCREEN_LOCK = "Este telefone não tem bloqueio de tela, então não dá para confirmar quem é. Ative o bloqueio de tela nas configurações do telefone e tente de novo."
         const val SAVE = "Salvar"
         const val OPEN = "Abrir"
         const val CANCEL = "Cancelar"

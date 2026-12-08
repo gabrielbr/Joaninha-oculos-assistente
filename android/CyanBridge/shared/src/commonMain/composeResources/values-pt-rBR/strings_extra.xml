@@ -151,7 +151,7 @@
     <string name="media_empty">Nenhuma foto ou vídeo sincronizado ainda.</string>
     <string name="media_video">Vídeo</string>
     <string name="media_selected_content_description">Selecionado</string>
-    <string name="media_folder_hint">Arquivos baixados pelo Joaninha</string>
+    <string name="media_folder_hint">Arquivos baixados pela Joaninha</string>
 
     <string name="sync_flow_title">Escolher fluxo de sincronização</string>
     <string name="device_class_heycyan">HeyCyan</string>
@@ -204,7 +204,7 @@
     <string name="publish_submit">Enviar plugin</string>
 
     <string name="pro_subscription_title">Assinatura Pro</string>
-    <string name="pro_intro">Use o Joaninha gratuitamente com modelos locais. O Pro é opcional: IA na nuvem, sons e palavras de ativação personalizados para os óculos.</string>
+    <string name="pro_intro">Use a Joaninha gratuitamente com modelos locais. O Pro é opcional: IA na nuvem, sons e palavras de ativação personalizados para os óculos.</string>
     <string name="pro_choose_plan">Escolher um plano</string>
     <string name="pro_free_trial">Teste grátis - 30 dias</string>
     <string name="pro_google_play_price">Google Play: %1$s</string>
@@ -409,7 +409,7 @@
     <string name="dashboard_requested">Solicitado: %1$s\nHardware: %2$s\nFirmware: %3$s</string>
     <string name="dashboard_contact_email">E-mail de contato</string>
     <string name="dashboard_valid_email">Digite um endereço de e-mail válido</string>
-    <string name="dashboard_email_supporting">Detalhes da versão e diagnósticos OTA serão enviados ao Joaninha.</string>
+    <string name="dashboard_email_supporting">Detalhes da versão e diagnósticos OTA serão enviados à Joaninha.</string>
     <string name="dashboard_sending">Enviando...</string>
     <string name="dashboard_send_request">Enviar solicitação</string>
     <string name="dashboard_ota_done">Concluído</string>
@@ -472,7 +472,7 @@
     <string name="notes_save">Salvar</string>
     <string name="notes_new_title">Nova nota</string>
     <string name="notes_edit_title">Editar nota</string>
-    <string name="notes_source_app">Criada no Joaninha</string>
+    <string name="notes_source_app">Criada na Joaninha</string>
     <string name="notes_source_meeting">Resumo de reunião ou transcrição</string>
     <string name="notes_source_obsidian">Armazenada no Obsidian</string>
     <string name="action_copy">Copiar</string>
@@ -527,8 +527,8 @@
     <string name="settings_voice_filter_desc">Perguntas em outras vozes não são respondidas.</string>
     <string name="settings_voice_filter">Responder só à minha voz</string>
     <string name="voice_enroll_agree_record">Concordar e gravar</string>
-    <string name="voice_enroll_title">Ensine sua voz ao Joaninha</string>
-    <string name="voice_enroll_desc">Diga três frases curtas para o Joaninha responder só à sua voz.</string>
+    <string name="voice_enroll_title">Ensine sua voz à Joaninha</string>
+    <string name="voice_enroll_desc">Diga três frases curtas para a Joaninha responder só à sua voz.</string>
     <string name="voice_enroll_privacy">Seu perfil de voz é um dado biométrico. Ele fica neste celular, e você pode excluí-lo em Configurações.</string>
     <string name="voice_enroll_mic_grant">Permitir microfone</string>
     <string name="voice_enroll_phrase_progress">Frase %1$d de %2$d</string>
@@ -540,7 +540,7 @@
     <string name="voice_enroll_retry_clipped">Alto demais. Afaste um pouco o celular.</string>
     <string name="voice_enroll_retry_inconsistent">Esta soou diferente. Diga de novo em um lugar silencioso.</string>
     <string name="voice_enroll_error">A gravação falhou: %1$s</string>
-    <string name="voice_enroll_done_ready">Pronto. Agora o Joaninha responde só à sua voz.</string>
+    <string name="voice_enroll_done_ready">Pronto. Agora a Joaninha responde só à sua voz.</string>
     <string name="voice_enroll_done_pending">Salvo. A comparação de voz começa quando o modelo de voz for instalado.</string>
     <string name="voice_enroll_skip">Pular</string>
     <string name="voice_enroll_continue">Continuar</string>

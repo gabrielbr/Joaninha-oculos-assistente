@@ -1,4 +1,4 @@
-# Her flows, as built in v0.1.10
+# Her flows, as built in v0.1.11
 
 Mapped from the code (`app/.../simple/`). The setup flow is in [setup.md](setup.md). Findings are in [the v0.1.9 flow review](../../audits/2026-12-08-v0.1.9-user-flows-review.md); v0.1.10 fixed the ones marked below ([audit](../../audits/2026-12-08-v0.1.10-her-flows.md)).
 
@@ -24,6 +24,9 @@ flowchart TD
   key -- yes --> run[[Run the flow]]
   home -- Família --> pin[PIN dialog] -- right PIN --> menu[Família menu]
   pin -- Cancelar or wrong PIN --> home
+  pin -- Esqueci o PIN --> lock{Phone screen lock confirmed?}
+  lock -- yes --> newPin[Create a new PIN; her data kept] --> menu
+  lock -- no or no lock set --> home
 ```
 \* The key check applies to Meus remédios and Contas. "O que tem aqui?" does not check it.
 
@@ -35,7 +38,7 @@ Meus remédios and Contas open their own buttons under a title with the name of 
 | 1 | Home | Taps the red button | Gate (§0); the four dots replace the buttons | |
 | 2 | Thinking | Waits | Takes a photo from the glasses, asks Gemini | |
 | 3 | Speaking | Listens | Reads the answer; the dots say "Respondendo" | **Parar** under the dots stops it (v0.1.10) |
-| 4 | Done | | The buttons come back | Ends where it started |
+| 4 | Done | | The buttons come back, with a calm **Ouvir de novo** on top for 3 minutes (v0.1.11) | Ends where it started |
 
 ## 2. Meus remédios → "Ler uma receita"
 ```mermaid
@@ -76,7 +79,9 @@ flowchart TD
   bill -- no --> nb([Says: não achei uma conta, tente de novo])
   bill -- yes --> say[Reads payee, amount, due date, odd signs, ask the family]
   say --> due{Due date known, not past, payee known?}
-  due -- no --> endSilent([Ends silently])
+  due -- no date --> noDue([Says: não consegui ver o vencimento... peça para a família conferir])
+  due -- past --> past([Says: já venceu, não vou colocar lembrete])
+  due -- no payee --> noPayee([Says: não consegui ver para quem é...])
   due -- yes --> dup{Already saved?}
   dup -- yes --> already([Says: já está na sua lista])
   dup -- no --> want{Quer que eu te lembre? sim/não}

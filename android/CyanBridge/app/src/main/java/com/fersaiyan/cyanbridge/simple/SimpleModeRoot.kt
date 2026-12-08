@@ -149,6 +149,7 @@ private fun SimpleHome(dashboard: GlassesDashboardUiState) {
     val progress by VoiceSteps.progress.collectAsState()
     val reminder = rememberPendingReminder(context)
     var dismissedReminder by rememberSaveable { mutableStateOf<String?>(null) }
+    val hearAgain = rememberFreshAnswer()
     var screen by rememberSaveable { mutableStateOf(Screen.HOME) }
     BackHandler(enabled = screen != Screen.HOME) { screen = Screen.HOME }
 
@@ -179,7 +180,7 @@ private fun SimpleHome(dashboard: GlassesDashboardUiState) {
     )
 
     val billActions = listOf(
-        HomeAction(SimpleTexts.READ_BILL, Icons.Filled.Receipt, main = true, MaterialShapes.Cookie9Sided.toShape()) {
+        HomeAction(SimpleTexts.READ_BILL, Icons.Filled.Receipt, main = true, MaterialShapes.Cookie6Sided.toShape()) {
             medicineAction(com.fersaiyan.cyanbridge.simple.bills.BillFlow::readBill)
         },
         HomeAction(SimpleTexts.HEAR_MY_BILLS, Icons.Filled.RecordVoiceOver, main = false, MaterialShapes.Clover4Leaf.toShape()) {
@@ -205,7 +206,7 @@ private fun SimpleHome(dashboard: GlassesDashboardUiState) {
             screen = Screen.MEDICINES
             say(SimpleTexts.MEDICINES)
         },
-        HomeAction(SimpleTexts.BILLS, Icons.Filled.Receipt, main = false, MaterialShapes.Clover4Leaf.toShape()) {
+        HomeAction(SimpleTexts.BILLS, Icons.Filled.Receipt, main = false, MaterialShapes.Cookie6Sided.toShape()) {
             screen = Screen.BILLS
             say(SimpleTexts.BILLS)
         },
@@ -242,26 +243,33 @@ private fun SimpleHome(dashboard: GlassesDashboardUiState) {
                     modifier = Modifier.fillMaxWidth(),
                 ) }
             } else BoxWithConstraints(modifier = Modifier.weight(1f).fillMaxWidth()) {
-                // Unfolded Fold or tablet: a 2 x 2 grid. A phone or the Fold's cover screen: one column.
-                val columns = if (maxWidth >= 600.dp) 2 else 1
-                val actions = when (screen) {
-                    Screen.MEDICINES -> medicineActions
-                    Screen.BILLS -> billActions
-                    else -> homeActions
-                }
+                val wideScreen = maxWidth >= 600.dp
                 Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                    // Inside Meus remédios or Contas, the name of the place she is in.
-                    if (screen != Screen.HOME) {
-                        Text(
-                            text = if (screen == Screen.MEDICINES) SimpleTexts.MEDICINES else SimpleTexts.BILLS,
-                            style = MaterialTheme.typography.headlineMediumEmphasized.copy(fontSize = 28.sp, lineHeight = 34.sp),
-                            color = MaterialTheme.colorScheme.onSurface,
-                            modifier = Modifier.padding(horizontal = 8.dp).semantics { heading() },
-                        )
+                    // For a few minutes after an answer: hear it again, no new photo or question.
+                    if (hearAgain != null) {
+                        CalmButton(PendingReminders.HEAR_AGAIN, Modifier.fillMaxWidth()) { questions.speaker.speakVision(hearAgain) }
                     }
-                    actions.chunked(columns).forEach { row ->
-                        Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                            row.forEach { action -> BigButton(action, Modifier.weight(1f), wide = columns == 1) }
+                    // Unfolded Fold or tablet: a 2 x 2 grid. A phone or the Fold's cover screen: one column.
+                    val columns = if (wideScreen) 2 else 1
+                    val actions = when (screen) {
+                        Screen.MEDICINES -> medicineActions
+                        Screen.BILLS -> billActions
+                        else -> homeActions
+                    }
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                        // Inside Meus remédios or Contas, the name of the place she is in.
+                        if (screen != Screen.HOME) {
+                            Text(
+                                text = if (screen == Screen.MEDICINES) SimpleTexts.MEDICINES else SimpleTexts.BILLS,
+                                style = MaterialTheme.typography.headlineMediumEmphasized.copy(fontSize = 28.sp, lineHeight = 34.sp),
+                                color = MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.padding(horizontal = 8.dp).semantics { heading() },
+                            )
+                        }
+                        actions.chunked(columns).forEach { row ->
+                            Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                                row.forEach { action -> BigButton(action, Modifier.weight(1f), wide = columns == 1) }
+                            }
                         }
                     }
                 }
@@ -273,6 +281,35 @@ private fun SimpleHome(dashboard: GlassesDashboardUiState) {
             ) { Text(SimpleTexts.FAMILY, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 20.sp) }
         }
     }
+}
+
+/** A calm sand button for a second choice: never red, at least 72 dp tall. */
+@Composable
+private fun CalmButton(label: String, modifier: Modifier, onClick: () -> Unit) {
+    Button(
+        onClick = onClick,
+        shapes = ButtonDefaults.shapes(),
+        colors = ButtonDefaults.buttonColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+            contentColor = MaterialTheme.colorScheme.onSurface,
+        ),
+        border = BorderStroke(2.dp, MaterialTheme.colorScheme.outline),
+        modifier = modifier.heightIn(min = 72.dp),
+    ) { Text(label, style = MaterialTheme.typography.displaySmallEmphasized.copy(fontSize = 30.sp, lineHeight = 34.sp)) }
+}
+
+/** The last answer while it is fresh ([LastAnswer.KEEP_MS]); null once it is too old to repeat. */
+@Composable
+private fun rememberFreshAnswer(): String? {
+    val last by LastAnswer.answer.collectAsState()
+    var fresh by remember(last) { mutableStateOf(LastAnswer.fresh()) }
+    LaunchedEffect(last) {
+        val answer = last ?: return@LaunchedEffect
+        val left = LastAnswer.KEEP_MS - (SystemClock.elapsedRealtime() - answer.at)
+        if (left > 0) kotlinx.coroutines.delay(left)
+        fresh = null
+    }
+    return fresh
 }
 
 /** Joaninha's own reminder notification still showing, checked every few seconds. */
@@ -319,18 +356,8 @@ private fun ReminderCard(
                 shapes = ButtonDefaults.shapes(),
                 modifier = Modifier.fillMaxWidth().heightIn(min = 88.dp),
             ) { Text(if (medicine) PendingReminders.TAKEN else PendingReminders.PAID, style = big) }
-            listOf(PendingReminders.HEAR_AGAIN to onHearAgain, PendingReminders.NOT_NOW to onNotNow).forEach { (label, click) ->
-                Button(
-                    onClick = click,
-                    shapes = ButtonDefaults.shapes(),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
-                        contentColor = MaterialTheme.colorScheme.onSurface,
-                    ),
-                    border = BorderStroke(2.dp, MaterialTheme.colorScheme.outline),
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 72.dp),
-                ) { Text(label, style = big) }
-            }
+            CalmButton(PendingReminders.HEAR_AGAIN, Modifier.fillMaxWidth(), onHearAgain)
+            CalmButton(PendingReminders.NOT_NOW, Modifier.fillMaxWidth(), onNotNow)
         }
     }
 }
@@ -388,7 +415,9 @@ private fun StatusCard(text: String, ok: Boolean, onClick: () -> Unit) {
 private fun BigButton(action: HomeAction, modifier: Modifier, wide: Boolean) {
     Button(
         onClick = action.onClick,
-        shapes = ButtonDefaults.shapes(),
+        // A pill in one column; in the 2 x 2 grid a pill turns into a circle, so a rounded rectangle.
+        shapes = if (wide) ButtonDefaults.shapes()
+            else ButtonDefaults.shapes(shape = MaterialTheme.shapes.extraLarge, pressedShape = MaterialTheme.shapes.large),
         colors = if (action.main) ButtonDefaults.buttonColors() else ButtonDefaults.buttonColors(
             containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
             contentColor = MaterialTheme.colorScheme.onSurface,

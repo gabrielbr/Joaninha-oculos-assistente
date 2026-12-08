@@ -48,7 +48,7 @@ Ultima versao: %2$s</string>
     <string name="compose_grant_access">Conceder acesso</string>
     <string name="compose_shizuku_status">Status do Shizuku: %1$s</string>
     <string name="compose_local_agent_notification">Ler notificações em voz alta</string>
-    <string name="compose_local_agent_notification_description">Com acesso às notificações, o Joaninha pode ler o texto das notificações recebidas do WhatsApp enquanto o telefone está desbloqueado. Ele nunca lê o banco de dados do WhatsApp nem anuncia notificações enquanto o telefone está bloqueado.</string>
+    <string name="compose_local_agent_notification_description">Com acesso às notificações, a Joaninha pode ler o texto das notificações recebidas do WhatsApp enquanto o telefone está desbloqueado. Ela nunca lê o banco de dados do WhatsApp nem anuncia notificações enquanto o telefone está bloqueado.</string>
     <string name="compose_notification_access">Acesso às notificações</string>
     <string name="compose_read_whatsapp_aloud">Ler notificações do WhatsApp em voz alta</string>
     <string name="compose_action_status">Status</string>

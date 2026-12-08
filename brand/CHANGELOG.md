@@ -1,6 +1,17 @@
 # Changelog
 
 ## Unreleased
+- App v0.1.11: **the rest of the review**.
+  - After an answer, a calm **Ouvir de novo** button stays on her home for 3 minutes. It repeats the answer without a new photo.
+  - When Joaninha can't remind her of a bill (no due date, no payee, or already due), it now says why and asks her to have the family check. Before, it went quiet.
+  - **Esqueci o PIN** in the family PIN dialog: the phone's screen lock confirms, then a new PIN is created. Nothing of hers is lost.
+  - Polish:
+    - the yellow status card is a deeper amber in dark mode;
+    - on the unfolded Fold her buttons are rounded squares instead of circles;
+    - the same icon keeps the same shape everywhere;
+    - in setup, "Voltar" is no longer red and no longer shows twice on the last step, and the header no longer jumps between steps;
+    - the full app's section cards have a thin outline.
+  - Joaninha is now "a Joaninha" (feminine) in every Portuguese text, as she calls herself.
 - App v0.1.10: **easier moments for her**, from the review of her flows.
   - When a medicine or bill reminder is waiting, her home shows it in large letters, with a red **Já tomei** (or **Já paguei**), **Ouvir de novo** and **Agora não**. Before, the only "Já tomei" was a small button in the notification.
   - While Joaninha reads an answer or talks her through a prescription, a **Parar** button sits under the dots. She hears "Tudo bem, parei." and her buttons come back.

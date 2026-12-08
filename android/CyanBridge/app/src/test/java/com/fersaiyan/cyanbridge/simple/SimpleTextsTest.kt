@@ -56,4 +56,15 @@ class SimpleTextsTest {
         assertTrue(VoiceSteps.STOP.startsWith("Parar"))
         assertTrue(PendingReminders.TAKEN == "Já tomei" && PendingReminders.PAID == "Já paguei")
     }
+
+    /** v0.1.11: the last answer can be heard again for a few minutes, then it is gone. */
+    @Test
+    fun lastAnswerStaysFreshForAFewMinutes() {
+        LastAnswer.record("Uma caneca azul.", now = 1_000L)
+        assertTrue(LastAnswer.fresh(now = 1_000L + LastAnswer.KEEP_MS) == "Uma caneca azul.")
+        assertTrue(LastAnswer.fresh(now = 1_001L + LastAnswer.KEEP_MS) == null)
+        LastAnswer.record("   ", now = 2_000L)
+        assertTrue(LastAnswer.answer.value?.text == "Uma caneca azul.")
+        LastAnswer.clear()
+    }
 }

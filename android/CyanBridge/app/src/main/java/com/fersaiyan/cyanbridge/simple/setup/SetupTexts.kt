@@ -11,7 +11,7 @@ internal object SetupTexts {
     const val ALLOW = "Permitir"
     const val ALLOWED = "Permitido."
 
-    const val WELCOME_TITLE = "Vamos preparar o Joaninha"
+    const val WELCOME_TITLE = "Vamos preparar a Joaninha"
     const val WELCOME_BODY = "São 8 passos curtos, uns 10 minutos. Você faz quase tudo sozinho. No passo 7, ela precisa estar perto para gravar a voz."
     const val START = "Começar"
 
@@ -32,7 +32,7 @@ internal object SetupTexts {
     )
 
     const val PERMISSIONS_TITLE = "Lembretes e avisos"
-    const val PERMISSIONS_BODY = "Para ela falar com o Joaninha e ouvir os lembretes na hora certa, o telefone precisa permitir estas coisas."
+    const val PERMISSIONS_BODY = "Para ela falar com a Joaninha e ouvir os lembretes na hora certa, o telefone precisa permitir estas coisas."
     const val MICROPHONE = "Microfone"
     const val MICROPHONE_WHY = "Para ela fazer perguntas falando."
     const val NOTIFICATIONS = "Notificações"
@@ -40,10 +40,10 @@ internal object SetupTexts {
     const val ALARMS = "Alarmes e lembretes"
     const val ALARMS_WHY = "Para os lembretes tocarem na hora certa."
     const val BATTERY = "Bateria"
-    const val BATTERY_WHY = "Para o Android não fechar o Joaninha quando o telefone descansa."
+    const val BATTERY_WHY = "Para o Android não fechar a Joaninha quando o telefone descansa."
 
     const val KEY_TITLE = "Chave do Gemini"
-    const val KEY_BODY = "O Joaninha usa o Gemini da família para ler remédios, receitas e contas. Crie uma chave em aistudio.google.com, em Get API key, num projeto com faturamento ativo, e cole aqui. A chave fica só neste telefone, criptografada."
+    const val KEY_BODY = "A Joaninha usa o Gemini da família para ler remédios, receitas e contas. Crie uma chave em aistudio.google.com, em Get API key, num projeto com faturamento ativo, e cole aqui. A chave fica só neste telefone, criptografada."
     const val KEY_LABEL = "Cole a chave aqui"
     const val KEY_CHANGE_LABEL = "Nova chave, se quiser trocar"
     const val CHECK_KEY = "Verificar e salvar"

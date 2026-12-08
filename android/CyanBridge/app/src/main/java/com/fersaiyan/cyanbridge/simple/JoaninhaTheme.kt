@@ -28,7 +28,7 @@ internal object JoaninhaPalette {
     val light: ColorScheme = JoaninhaColors.light
     val dark: ColorScheme = JoaninhaColors.dark
     val lightExtras = JoaninhaExtras(ok = Color(0xFF1E7A3C), attention = Color(0xFFFFD54F), onAttention = Color(0xFF1E1512))
-    val darkExtras = JoaninhaExtras(ok = Color(0xFF7FD99A), attention = Color(0xFFFFD54F), onAttention = Color(0xFF1E1512))
+    val darkExtras = JoaninhaExtras(ok = Color(0xFF7FD99A), attention = Color(0xFFD9A520), onAttention = Color(0xFF1E1512))
 }
 
 internal val LocalJoaninhaExtras = staticCompositionLocalOf { JoaninhaPalette.lightExtras }

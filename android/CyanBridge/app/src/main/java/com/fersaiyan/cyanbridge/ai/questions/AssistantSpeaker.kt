@@ -124,6 +124,7 @@ class AssistantSpeaker(context: Context) {
     /** An answer, in the app language; [answerPlayback] brackets it and [answerShown] gets its text. */
     fun speakVision(text: String, onDone: (() -> Unit)? = null) {
         answerShown(text)
+        com.fersaiyan.cyanbridge.simple.LastAnswer.record(text)
         answerPlayback(true)
         enqueue(
             text = text,

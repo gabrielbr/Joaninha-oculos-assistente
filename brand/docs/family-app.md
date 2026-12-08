@@ -2,6 +2,8 @@
 
 The family opens the full app from Família (with the PIN) to look after her glasses. Since v0.1.9 it shows only that.
 
+**A forgotten PIN** (v0.1.11): tap **Esqueci o PIN** in the PIN dialog. The phone's own screen lock (fingerprint, pattern or code) confirms it is the family, then a new PIN is created. Her medicines, bills and settings stay. If the phone has no screen lock, Joaninha asks the family to turn one on first.
+
 ## Bottom bar
 Óculos · Mídia · Configurações. Conversas and Plugins are rows in Configurações.
 

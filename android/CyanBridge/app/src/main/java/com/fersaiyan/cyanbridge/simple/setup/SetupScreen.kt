@@ -355,7 +355,6 @@ private fun HandOver(state: SetupState, voiceDone: Boolean, actions: SetupAction
     title = SetupTexts.HAND_OVER_TITLE,
     body = SetupTexts.HAND_OVER_BODY,
     main = SetupTexts.HAND_OVER to actions::handOver,
-    other = SetupTexts.BACK to actions::back,
     onBack = actions::back,
 ) {
     StatusRow(SetupTexts.BLUETOOTH, if (state.bluetooth) SetupTexts.READY else SetupTexts.MISSING_GLASSES, state.bluetooth)
@@ -381,11 +380,15 @@ private fun StepFrame(
 ) {
     Surface(color = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize().safeDrawingPadding().padding(horizontal = 24.dp, vertical = 16.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            // The same height on every step, Voltar or not, so the bar and title don't jump.
+            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.heightIn(min = 56.dp)) {
                 Text(SetupTexts.stepOf(step + 1, SetupState.STEPS), fontSize = 18.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.weight(1f))
                 if (onBack != null) {
-                    TextButton(onClick = onBack, modifier = Modifier.heightIn(min = 56.dp)) { Text(SetupTexts.BACK, fontSize = 18.sp) }
+                    // Plain text colour: red belongs to the one main action at the bottom.
+                    TextButton(onClick = onBack, modifier = Modifier.heightIn(min = 56.dp)) {
+                        Text(SetupTexts.BACK, fontSize = 18.sp, color = MaterialTheme.colorScheme.onSurface)
+                    }
                 }
             }
             LinearProgressIndicator(

@@ -67,7 +67,7 @@ object SelfUpdateController {
         }
     }
 
-    /** "Atualizar o Joaninha" in the Família area: always checks now and always answers. */
+    /** "Atualizar a Joaninha" in the Família area: always checks now and always answers. */
     fun checkFromFamily(activity: ComponentActivity, answer: (String) -> Unit) {
         if (!UpdateChecker.isSupported()) return answer(FamilyTexts.NOT_UPDATABLE)
         activity.lifecycleScope.launch {
@@ -84,7 +84,7 @@ object SelfUpdateController {
     }
 
     private object FamilyTexts {
-        const val UP_TO_DATE = "O Joaninha já está na versão mais nova."
+        const val UP_TO_DATE = "A Joaninha já está na versão mais nova."
         const val CHECK_FAILED = "Não consegui procurar agora. Confira a internet e tente de novo."
         const val NOT_UPDATABLE = "Esta versão não se atualiza sozinha."
     }
