@@ -107,6 +107,16 @@ class WelcomeDestination : NavScreen() {
                 screenReaderRunning = ScreenReaderDetector.isRunning(context),
             )
 
+        /** Joaninha's own setup finished: the CyanBridge welcome and onboarding are not shown. */
+        fun markCompleted(context: Context) {
+            context.getSharedPreferences("cyanbridge_prefs", Context.MODE_PRIVATE).edit().putBoolean("onboarding_completed", true).apply()
+        }
+
+        /** Her phone (simple home on) gets Joaninha's own setup; the full app keeps the CyanBridge one. */
+        fun firstRoute(context: Context): AppRoute =
+            if (!isOnboardingCompleted(context) && com.fersaiyan.cyanbridge.simple.SimpleModeGate.hidesFamilyScreens(context)) AppRoute.JOANINHA_SETUP
+            else AppRoute.WELCOME
+
         private fun isOnboardingCompleted(context: Context): Boolean {
             val prefs = context.getSharedPreferences("cyanbridge_prefs", Context.MODE_PRIVATE)
             return prefs.getBoolean("onboarding_completed", false)

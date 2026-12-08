@@ -1,6 +1,17 @@
 # Changelog
 
 ## Unreleased
+- App v0.1.8: **Preparar o Joaninha**, a new first-time setup that replaces the old CyanBridge welcome screens. A family member goes through 8 short steps in Portuguese, in the Joaninha colours:
+  1. a welcome screen;
+  2. the glasses;
+  3. the voice speed, with a sample;
+  4. the permissions reminders need;
+  5. the Gemini key, checked with Google;
+  6. the family PIN;
+  7. her voice, so Joaninha answers only to her;
+  8. a hand-over screen listing anything still missing.
+
+  On hand-over, Joaninha greets her by voice.
 - App v0.1.7: **Contas**. She holds a boleto or a Pix code up to the glasses and hears:
   - who it is for, how much, and when it is due;
   - anything that looks different;

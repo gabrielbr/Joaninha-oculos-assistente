@@ -1,0 +1,79 @@
+package com.fersaiyan.cyanbridge.simple.setup
+
+/** Copy for the family setup. Voice rules: brand/01 Brand/voice.md (checked by SimpleTextsTest). */
+internal object SetupTexts {
+    fun stepOf(n: Int, total: Int) = "Passo $n de $total"
+    const val BACK = "Voltar"
+    const val CONTINUE = "Continuar"
+    const val LATER = "Fazer depois"
+    const val CANCEL = "Cancelar"
+    const val READY = "Pronto."
+    const val ALLOW = "Permitir"
+    const val ALLOWED = "Permitido."
+
+    const val WELCOME_TITLE = "Vamos preparar o Joaninha"
+    const val WELCOME_BODY = "São 8 passos curtos, uns 10 minutos. Você faz quase tudo sozinho. No passo 7, ela precisa estar perto para gravar a voz."
+    const val START = "Começar"
+
+    const val GLASSES_TITLE = "Conectar os óculos"
+    const val GLASSES_BODY = "Ligue os óculos e deixe perto do telefone. Toque em Procurar os óculos e escolha os óculos dela na lista."
+    const val FIND_GLASSES = "Procurar os óculos"
+    const val FIND_AGAIN = "Procurar de novo"
+    const val BLUETOOTH = "Óculos"
+    const val BLUETOOTH_WHY = "O telefone pede permissão para achar e conectar os óculos."
+
+    const val VOICE_TITLE = "Velocidade da voz"
+    const val VOICE_BODY = "Escolha a velocidade e ouça um exemplo. A voz sai pelos óculos quando estão conectados. Se sair pelo telefone, confira os óculos e o volume."
+    const val HEAR_AGAIN = "Ouvir de novo"
+    val SPEEDS = listOf(
+        "Bem devagar" to 0.7f,
+        "Devagar (recomendado)" to 0.85f,
+        "Normal" to 1.0f,
+    )
+
+    const val PERMISSIONS_TITLE = "Lembretes e avisos"
+    const val PERMISSIONS_BODY = "Para ela falar com o Joaninha e ouvir os lembretes na hora certa, o telefone precisa permitir estas coisas."
+    const val MICROPHONE = "Microfone"
+    const val MICROPHONE_WHY = "Para ela fazer perguntas falando."
+    const val NOTIFICATIONS = "Notificações"
+    const val NOTIFICATIONS_WHY = "Para os lembretes de remédios e contas aparecerem."
+    const val ALARMS = "Alarmes e lembretes"
+    const val ALARMS_WHY = "Para os lembretes tocarem na hora certa."
+    const val BATTERY = "Bateria"
+    const val BATTERY_WHY = "Para o Android não fechar o Joaninha quando o telefone descansa."
+
+    const val KEY_TITLE = "Chave do Gemini"
+    const val KEY_BODY = "O Joaninha usa o Gemini da família para ler remédios, receitas e contas. Crie uma chave em aistudio.google.com, em Get API key, num projeto com faturamento ativo, e cole aqui. A chave fica só neste telefone, criptografada."
+    const val KEY_LABEL = "Cole a chave aqui"
+    const val KEY_CHANGE_LABEL = "Nova chave, se quiser trocar"
+    const val CHECK_KEY = "Verificar e salvar"
+    const val KEY_CHECKING = "Verificando com o Google…"
+    const val KEY_BAD = "O Google recusou essa chave. Confira se ela foi copiada inteira."
+    const val KEY_OFFLINE = "Sem internet. Conecte e tente de novo."
+    const val KEY_FAILED = "Não consegui falar com o Google agora. Tente de novo daqui a pouco."
+    const val KEY_READY_LABEL = "Chave salva"
+    const val KEY_READY_WHY = "Remédios e Contas já podem usar o Gemini."
+    fun keyReady(model: String) = "Pronto. A chave funciona com o $model."
+
+    const val PIN_TITLE = "PIN da família"
+    const val PIN_BODY = "O PIN abre a área da família, com os ajustes. Ela não vai precisar dele. Use 4 números ou mais."
+    const val PIN_LABEL = "PIN"
+    const val SAVE_PIN = "Salvar o PIN"
+    const val CHANGE_PIN = "Trocar o PIN"
+    const val PIN_TOO_SHORT = "Use 4 números ou mais."
+    const val PIN_READY = "PIN criado"
+    const val PIN_READY_WHY = "Toque em Família, no fim da tela dela, para abrir os ajustes."
+
+    const val HER_VOICE = "A voz dela"
+    const val VOICE_READY = "Pronto. O Joaninha vai responder só à voz dela."
+    const val HAND_OVER_TITLE = "Pronto para entregar"
+    const val HAND_OVER_BODY = "Confira a lista. O que faltar, dá para arrumar depois em Família. Ao entregar, o Joaninha se apresenta para ela."
+    const val HAND_OVER = "Entregar para ela"
+    const val MISSING_GLASSES = "Falta permitir que o telefone ache os óculos. Sem isso, eles não conectam."
+    const val MISSING_REMINDERS = "Falta alguma permissão. Os lembretes podem não tocar na hora."
+    const val MISSING_KEY = "Sem a chave, Remédios e Contas vão pedir ajuda da família."
+    const val MISSING_PIN = "Sem PIN, ele é criado na primeira vez que alguém abrir Família."
+    const val MISSING_VOICE = "Opcional. Com a voz gravada, o Joaninha responde só a ela."
+
+    const val GREETING = "Oi. Eu sou a Joaninha, sua ajuda nos óculos. Toque no botão vermelho, O que tem aqui, e eu te conto o que estou vendo."
+}

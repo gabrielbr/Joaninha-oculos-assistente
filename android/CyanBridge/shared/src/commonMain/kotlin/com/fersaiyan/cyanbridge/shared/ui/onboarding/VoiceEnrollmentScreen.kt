@@ -106,7 +106,7 @@ fun VoiceEnrollmentScreen(
         Column(Modifier.fillMaxSize().padding(insets)) {
             Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 18.dp)) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    Text("CYANBRIDGE", style = MaterialTheme.typography.labelLarge,
+                    Text("JOANINHA", style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
                     Spacer(Modifier.weight(1f))
                     if (stepIndex != null && stepCount != null) {

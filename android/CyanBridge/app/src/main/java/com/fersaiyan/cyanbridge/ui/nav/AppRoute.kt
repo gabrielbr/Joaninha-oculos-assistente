@@ -99,6 +99,7 @@ enum class AppRoute(
     META_PAIRING(labelRes = R.string.meta_pairing_title, singleTask = true),
     VOICE_ENROLLMENT(labelText = "Voice profile"),
     WELCOME,
+    JOANINHA_SETUP(labelText = "Preparar o Joaninha"),
     BATTERY_GUIDE(labelRes = R.string.battery_opt_title),
     ONBOARDING_FEATURE(labelText = "Setup"),
     ;
@@ -150,6 +151,7 @@ enum class AppRoute(
         META_PAIRING -> MetaPairingDestination()
         VOICE_ENROLLMENT -> VoiceEnrollmentDestination()
         WELCOME -> WelcomeDestination()
+        JOANINHA_SETUP -> com.fersaiyan.cyanbridge.simple.setup.SetupDestination()
         BATTERY_GUIDE -> BatteryOptimizationGuideDestination()
         ONBOARDING_FEATURE -> OnboardingFeatureDestination()
     }

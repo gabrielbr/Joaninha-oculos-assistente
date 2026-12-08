@@ -1191,7 +1191,7 @@ class MainActivity : AppCompatActivity() {
      */
     private fun openStartScreen(startIntent: Intent) {
         if (startIntent.component?.className == LAUNCHER_ALIAS && WelcomeDestination.isNeeded(this)) {
-            navigator.startWithoutRoot(AppRoute.WELCOME.intent(this))
+            navigator.startWithoutRoot(WelcomeDestination.firstRoute(this).intent(this))
         } else {
             navigator.open(startIntent)
         }

@@ -34,7 +34,7 @@ class SimpleTextsTest {
             "processando", "carregando", "inicializando", "modelo", "urgente", "perigo", "golpe", "fraude", "cuidado")
         val phrases = listOf(SimpleTexts::class.java, com.fersaiyan.cyanbridge.simple.medicines.MedicineFlow.Texts::class.java,
             com.fersaiyan.cyanbridge.simple.bills.BillFlow.Texts::class.java, VoiceSteps::class.java,
-            com.fersaiyan.cyanbridge.simple.bills.Bills::class.java)
+            com.fersaiyan.cyanbridge.simple.bills.Bills::class.java, com.fersaiyan.cyanbridge.simple.setup.SetupTexts::class.java)
             .flatMap { it.declaredFields.toList() }
             .filter { it.type == String::class.java && java.lang.reflect.Modifier.isStatic(it.modifiers) }
             .onEach { it.isAccessible = true }
