@@ -360,3 +360,9 @@ internal object SimpleTexts {
         else -> "Óculos conectados · bateria $battery%"
     }
 }
+
+/** For code outside simple mode: whether her simple home is what's on screen (family screens stay hidden). */
+object SimpleModeGate {
+    fun hidesFamilyScreens(context: Context): Boolean =
+        AppPrefs.Simple.enabled[context] && !SimpleModeSession.unlocked
+}

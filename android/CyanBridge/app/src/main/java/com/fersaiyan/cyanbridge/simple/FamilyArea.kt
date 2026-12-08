@@ -55,7 +55,20 @@ internal object FamilyArea {
             keyLabel to { geminiKey(activity) },
             Texts.GEMINI_MODEL to { geminiModel(activity) },
             Texts.VOICE_SPEED to { voiceSpeed(activity) },
-            Texts.FULL_APP to { SimpleModeSession.unlock() },
+            Texts.UPDATE to {
+                (activity as? ComponentActivity)?.let { owner ->
+                    com.fersaiyan.cyanbridge.update.SelfUpdateController.checkFromFamily(owner) { message ->
+                        ExpressiveDialogs.alert(activity, title = Texts.UPDATE, message = message, confirm = ExpressiveDialogs.Action(Texts.OK))
+                    }
+                }
+                Unit
+            },
+            Texts.FULL_APP to {
+                SimpleModeSession.unlock()
+                // Updates wait for the family: offer one now that the full app is open.
+                (activity as? ComponentActivity)?.let { com.fersaiyan.cyanbridge.update.SelfUpdateController.checkOnLaunch(it) }
+                Unit
+            },
         )
         ExpressiveDialogs.list(
             activity = activity,
@@ -154,6 +167,7 @@ internal object FamilyArea {
         const val OK = "OK"
         fun geminiReady(model: String) = "Pronto. As perguntas agora vão para o Gemini ($model)."
         const val VOICE_SPEED = "Velocidade da voz"
+        const val UPDATE = "Atualizar o Joaninha"
         const val FULL_APP = "Abrir o app completo"
         const val CLOSE = "Fechar"
         const val PIN_CREATE_TITLE = "Criar PIN da família"
