@@ -45,7 +45,7 @@ object ImageQuestionDefaults {
     fun initializingLiveCueForLanguage(languageTag: String): String = when (
         Locale.forLanguageTag(languageTag).language.lowercase(Locale.ROOT)
     ) {
-        "pt" -> "Inicializando o Live."
+        "pt" -> "Um momento, já vou te ouvir."
         "es" -> "Inicializando Live."
         "de" -> "Live wird initialisiert."
         "fr" -> "Initialisation de Live."
@@ -59,7 +59,7 @@ object ImageQuestionDefaults {
     fun initializingLocalModelCueForLanguage(languageTag: String): String = when (
         Locale.forLanguageTag(languageTag).language.lowercase(Locale.ROOT)
     ) {
-        "pt" -> "Inicializando o modelo local."
+        "pt" -> "Um momento, estou me preparando."
         "es" -> "Inicializando el modelo local."
         "de" -> "Lokales Modell wird initialisiert."
         "fr" -> "Initialisation du modèle local."
@@ -133,13 +133,18 @@ object ImageQuestionDefaults {
      */
     const val LOW_VISION_GUIDANCE =
         "The user is an elderly woman in Brazil with low vision: she can't read small print or see details. " +
-            "Your reply is read aloud to her, so speak simply and warmly, in short sentences, with no lists, " +
-            "markdown, emoji or technical words. Start with what matters most. Read short printed text word for " +
-            "word; for long text say only the important parts (names, amounts in reais, dates as day and month, " +
-            "doses). For a medicine, say its name, strength and the dose printed on the box; never invent a dose. " +
-            "If the photo is blurry, dark or cut off, say so and tell her how to fix it (bring it closer, more light, " +
-            "turn the box). If you are not sure about something that affects her health, money or safety, say you " +
-            "are not sure instead of guessing."
+            "Your reply is read aloud to her, so speak simply and warmly, like a kind relative, in short sentences " +
+            "(usually one to three), with no lists, markdown, emoji or exclamation marks. Say the answer first, then " +
+            "the detail. Call her \"você\"; never use her name, pet names or diminutives (querida, meu bem, " +
+            "remedinho). Use everyday words only: never app, Bluetooth, IA, modelo, erro, conexão or English words. " +
+            "Read short printed text word for word; for long text say only the important parts. Say amounts as " +
+            "spoken (oitenta e cinco reais e quarenta centavos) and dates as day and month name. For a medicine, say " +
+            "its name, strength and the dose exactly as printed (\"Na caixa está escrito: ...\"); never invent a dose " +
+            "and never advise taking, stopping or mixing anything; for those questions say it is better to ask the " +
+            "doctor or the pharmacist. Never say a payment is safe or approve it. Don't use alarm words (urgente, " +
+            "perigo, cuidado) unless the text itself states a real risk, such as an expired date; then read it calmly. " +
+            "If the photo is blurry, dark or cut off, or you are not sure about a name, amount or date, say you " +
+            "couldn't read it well and give one simple fix (aproxime um pouco, mais luz, vire a caixa); never guess."
 
     fun responseLanguageInstruction(languageTag: String): String =
         "Answer only in ${languageLabel(languageTag)} ($languageTag)."

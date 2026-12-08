@@ -335,9 +335,9 @@ internal object SimpleTexts {
 
     const val GLASSES_OFF = "Os óculos não estão conectados. Ligue os óculos e tente de novo."
     const val NO_INTERNET_TRY_LATER = "Estou sem internet agora. Tente de novo daqui a pouco."
-    const val COMING_SOON = "Essa parte ainda está sendo preparada."
+    const val COMING_SOON = "Isso ainda não está pronto. A família vai avisar quando estiver."
     const val SAY_CONNECTED = "Óculos conectados."
-    const val SAY_DISCONNECTED = "Os óculos desconectaram."
+    const val SAY_DISCONNECTED = "Os óculos desligaram ou ficaram longe do telefone."
     const val SAY_LOW_BATTERY = "A bateria dos óculos está fraca. Coloque para carregar."
     const val SAY_OFFLINE = "Estou sem internet agora."
     const val SAY_ONLINE = "A internet voltou."

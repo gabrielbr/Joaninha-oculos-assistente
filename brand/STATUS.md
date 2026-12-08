@@ -24,5 +24,6 @@ Track: C · app · Started: 2026-12-08
 | Logo direction: circular ladybug from above, four spots (A1) (decisions/0002-logo.md) | Gabriel | 2026-12-08 | Claude Code chat |
 | Colours: ladybug red + ink on cream · Lettering: Google Sans (phone default in the app) | Gabriel | 2026-12-08 | Claude Code chat |
 | Logo kit (01 Brand/logo/, JOA_Stage3_LogoKit_03.png) | Gabriel | 2026-12-08 | Claude Code chat |
+| Voice guide (01 Brand/voice.md) | Gabriel | 2026-12-08 | Claude Code chat |
 
 ## Open items

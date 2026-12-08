@@ -4,6 +4,7 @@ import com.fersaiyan.cyanbridge.ai.vision.ImageQuestionDefaults
 import com.fersaiyan.cyanbridge.ai.vision.ImageQuestionPromptResolver
 import com.fersaiyan.cyanbridge.ai.vision.ImageQuestionSettings
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -24,5 +25,23 @@ class SimpleTextsTest {
         assertTrue(prompt.startsWith("Que remédio é esse?"))
         assertTrue(ImageQuestionDefaults.LOW_VISION_GUIDANCE in prompt)
         assertTrue(ImageQuestionDefaults.LOW_VISION_GUIDANCE in ImageQuestionDefaults.spokenQuestionInstruction("pt-BR"))
+    }
+
+    /** Voice rules from brand/01 Brand/voice.md: no exclamation marks, pet names or tech jargon in what she hears. */
+    @Test
+    fun everyPhraseFollowsTheVoiceGuide() {
+        val banned = listOf("querida", "meu bem", "app", "aplicativo", "bluetooth", "erro", "falha", "conexão",
+            "processando", "carregando", "inicializando", "modelo", "urgente", "perigo")
+        val phrases = SimpleTexts::class.java.declaredFields
+            .filter { it.type == String::class.java }
+            .onEach { it.isAccessible = true }
+            .map { it.get(null) as String } +
+            listOf(ImageQuestionDefaults.questionForLanguage("pt-BR"))
+        assertTrue(phrases.size > 10)
+        for (phrase in phrases) {
+            assertFalse("No exclamation marks: $phrase", '!' in phrase)
+            val words = Regex("[\\p{L}]+").findAll(phrase.lowercase()).map { it.value }.joinToString(" ", " ", " ")
+            banned.forEach { assertFalse("Banned word '$it' in: $phrase", " $it " in words) }
+        }
     }
 }
