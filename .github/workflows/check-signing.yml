@@ -1,0 +1,68 @@
+name: Check signing secrets
+
+# Quick check (about a minute) that the four RELEASE_* secrets work, without building the app:
+# the keystore decodes, the store password opens it, the alias exists, and the key password
+# signs. Prints only public certificate details. Run it from the Actions tab after changing secrets.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/check-signing.yml
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Check the four secrets
+        env:
+          KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+        run: |
+          missing=0
+          for s in KEYSTORE_BASE64 STORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+            if [ -z "${!s}" ]; then echo "::error::RELEASE_$s is not set (or is empty)."; missing=1; fi
+          done
+          [ "$missing" = 0 ] || exit 1
+
+          KS="$RUNNER_TEMP/release.keystore"
+          if ! printf '%s' "$KEYSTORE_BASE64" | tr -d ' \r\n' | base64 --decode > "$KS" 2>/dev/null || [ ! -s "$KS" ]; then
+            echo "::error::RELEASE_KEYSTORE_BASE64 is not valid base64. Re-copy it with: base64 -i joaninha-release.keystore | pbcopy"
+            exit 1
+          fi
+          echo "Keystore decoded: $(wc -c < "$KS") bytes"
+
+          if ! keytool -list -keystore "$KS" -storepass "$STORE_PASSWORD" > "$RUNNER_TEMP/list.txt" 2>&1; then
+            echo "::error::RELEASE_STORE_PASSWORD does not open the keystore (or the file is not a keystore)."
+            exit 1
+          fi
+          echo "Store password: OK"
+
+          if ! keytool -list -keystore "$KS" -storepass "$STORE_PASSWORD" -alias "$KEY_ALIAS" > /dev/null 2>&1; then
+            echo "::error::RELEASE_KEY_ALIAS '$KEY_ALIAS' is not in the keystore. Aliases found: $(grep -oE '^[^,]+, [^,]+, PrivateKeyEntry' "$RUNNER_TEMP/list.txt" | cut -d, -f1 | paste -sd' ')"
+            exit 1
+          fi
+          echo "Alias: OK ($KEY_ALIAS)"
+
+          cd "$RUNNER_TEMP" && echo test > t.txt && jar cf t.jar t.txt
+          if ! jarsigner -keystore "$KS" -storepass "$STORE_PASSWORD" -keypass "$KEY_PASSWORD" t.jar "$KEY_ALIAS" > sign.txt 2>&1; then
+            echo "::error::RELEASE_KEY_PASSWORD does not unlock key '$KEY_ALIAS'. If keytool never asked for a separate key password, use the store password here too."
+            exit 1
+          fi
+          echo "Key password: OK (test signature made)"
+
+          echo "Certificate (public):"
+          keytool -list -v -keystore "$KS" -storepass "$STORE_PASSWORD" -alias "$KEY_ALIAS" \
+            | grep -E 'Owner:|Valid from|SHA256:|Signature algorithm|Key Algorithm|Subject Public Key'
+          echo "::notice::All four signing secrets work."
+          rm -f "$KS"
