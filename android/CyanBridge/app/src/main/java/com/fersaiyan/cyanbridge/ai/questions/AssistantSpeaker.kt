@@ -105,6 +105,8 @@ class AssistantSpeaker(context: Context) {
      * false closes the session and clears the signal.
      */
     fun answerPlayback(playing: Boolean) {
+        if (playing) com.fersaiyan.cyanbridge.simple.JoaninhaActivity.speaking()
+        else com.fersaiyan.cyanbridge.simple.JoaninhaActivity.done()
         val ended = synchronized(this) {
             if (playing) {
                 if (playbackSession == null) {

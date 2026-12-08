@@ -50,7 +50,7 @@ object WalkingAidNotificationHelper {
         )
 
         return NotificationCompat.Builder(context, CHANNEL_ID)
-            .setSmallIcon(R.mipmap.ic_launcher)
+            .setSmallIcon(R.drawable.ic_stat_joaninha)
             .setContentTitle("Walking Aid")
             .setContentText(content)
             .setStyle(NotificationCompat.BigTextStyle().bigText(content))

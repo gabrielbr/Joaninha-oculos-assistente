@@ -10,6 +10,7 @@ import android.net.NetworkCapabilities
 import android.os.SystemClock
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -22,6 +23,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CameraAlt
 import androidx.compose.material.icons.filled.Medication
@@ -29,19 +31,19 @@ import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.Receipt
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -68,7 +70,6 @@ import com.fersaiyan.cyanbridge.ai.questions.GlassesQuestions
 import com.fersaiyan.cyanbridge.shared.glasses.GlassesDashboardUiState
 import com.fersaiyan.cyanbridge.shared.prefs.AppPrefs
 import com.fersaiyan.cyanbridge.shared.prefs.get
-import com.fersaiyan.cyanbridge.shared.ui.theme.CyanBridgeExpressiveTheme
 
 /**
  * Joaninha's root: the simple home while simple mode is on, otherwise (or after the family PIN)
@@ -85,7 +86,7 @@ fun SimpleModeRoot(dashboard: GlassesDashboardUiState, full: @Composable () -> U
         BackHandler(enabled = AppPrefs.Simple.enabled[context]) { SimpleModeSession.lock() }
         full()
     } else {
-        CyanBridgeExpressiveTheme(colorScheme = JoaninhaColors) { SimpleHome(dashboard) }
+        JoaninhaTheme { SimpleHome(dashboard) }
     }
     RelockAfterAWhile()
 }
@@ -122,25 +123,6 @@ private fun RelockAfterAWhile() {
     }
 }
 
-/**
- * High-contrast dark scheme for low vision: near-black background, white text, and bright button
- * colours with black text (all well above 7:1). Red and black, like a ladybug (joaninha).
- */
-private val JoaninhaColors: ColorScheme = darkColorScheme(
-    primary = Color(0xFFFF8A80),
-    onPrimary = Color.Black,
-    background = Color(0xFF0B0B0B),
-    onBackground = Color.White,
-    surface = Color(0xFF0B0B0B),
-    onSurface = Color.White,
-    surfaceContainerHigh = Color(0xFF222222),
-    onSurfaceVariant = Color(0xFFE0E0E0),
-    error = Color(0xFFFF8A80),
-)
-
-private val StatusOk = Color(0xFF00C853)
-private val StatusProblem = Color(0xFFFF5252)
-
 @Composable
 private fun SimpleHome(dashboard: GlassesDashboardUiState) {
     val context = LocalContext.current
@@ -151,22 +133,26 @@ private fun SimpleHome(dashboard: GlassesDashboardUiState) {
     fun say(text: String) = questions.speaker.speak(text, languageTag = SimpleTexts.LANGUAGE, utteranceId = null)
 
     SpokenStatusChanges(connected, dashboard.batteryPercent, online, ::say)
+    val phase by JoaninhaActivity.phase.collectAsState()
 
     val actions = listOf(
-        HomeAction(SimpleTexts.WHAT_IS_HERE, Icons.Filled.CameraAlt, Color(0xFFFFD54F), MaterialShapes.Cookie9Sided.toShape()) {
+        HomeAction(SimpleTexts.WHAT_IS_HERE, Icons.Filled.CameraAlt, main = true, MaterialShapes.Cookie9Sided.toShape()) {
             when {
                 !connected -> say(SimpleTexts.GLASSES_OFF)
                 !online -> say(SimpleTexts.NO_INTERNET_TRY_LATER)
-                else -> questions.startImageQuestionFromUi()
+                else -> {
+                    JoaninhaActivity.thinking()
+                    questions.startImageQuestionFromUi()
+                }
             }
         },
-        HomeAction(SimpleTexts.MEDICINES, Icons.Filled.Medication, Color(0xFF80D8FF), MaterialShapes.Pill.toShape()) {
+        HomeAction(SimpleTexts.MEDICINES, Icons.Filled.Medication, main = false, MaterialShapes.Pill.toShape()) {
             say(SimpleTexts.COMING_SOON)
         },
-        HomeAction(SimpleTexts.BILLS, Icons.Filled.Receipt, Color(0xFFB9F6CA), MaterialShapes.Clover4Leaf.toShape()) {
+        HomeAction(SimpleTexts.BILLS, Icons.Filled.Receipt, main = false, MaterialShapes.Clover4Leaf.toShape()) {
             say(SimpleTexts.COMING_SOON)
         },
-        HomeAction(SimpleTexts.TALK_TO_GEMINI, Icons.Filled.Mic, Color(0xFFEA80FC), MaterialShapes.Sunny.toShape()) {
+        HomeAction(SimpleTexts.TALK_TO_GEMINI, Icons.Filled.Mic, main = false, MaterialShapes.Sunny.toShape()) {
             questions.external.launchPhoneAssistant()
         },
     )
@@ -177,7 +163,10 @@ private fun SimpleHome(dashboard: GlassesDashboardUiState) {
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             StatusCard(status, ok = connected && online) { say(status) }
-            BoxWithConstraints(modifier = Modifier.weight(1f).fillMaxWidth()) {
+            if (phase != JoaninhaActivity.Phase.IDLE) {
+                // While Joaninha listens, thinks or speaks, the dots replace the buttons (brand device).
+                WaitingCard(phase, Modifier.weight(1f).fillMaxWidth())
+            } else BoxWithConstraints(modifier = Modifier.weight(1f).fillMaxWidth()) {
                 // Unfolded Fold or tablet: a 2 x 2 grid. A phone or the Fold's cover screen: one column.
                 val columns = if (maxWidth >= 600.dp) 2 else 1
                 Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -200,31 +189,41 @@ private fun SimpleHome(dashboard: GlassesDashboardUiState) {
 private class HomeAction(
     val label: String,
     val icon: ImageVector,
-    val color: Color,
+    /** The one red main action on the screen; the others are calm sand buttons. */
+    val main: Boolean,
     val iconShape: Shape,
     val onClick: () -> Unit,
 )
 
 @Composable
 private fun StatusCard(text: String, ok: Boolean, onClick: () -> Unit) {
-    val color by animateColorAsState(
-        targetValue = if (ok) StatusOk else StatusProblem,
+    val extras = LocalJoaninhaExtras.current
+    val container by animateColorAsState(
+        targetValue = if (ok) MaterialTheme.colorScheme.surfaceContainerHigh else extras.attention,
         animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec(),
         label = "status",
     )
     Surface(
         onClick = onClick,
         shape = MaterialTheme.shapes.extraLarge,
-        color = color,
-        contentColor = Color.Black,
+        color = container,
+        contentColor = if (ok) MaterialTheme.colorScheme.onSurface else extras.onAttention,
         modifier = Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite },
     ) {
-        Text(
-            text = text,
-            style = MaterialTheme.typography.headlineMediumEmphasized.copy(fontSize = 26.sp, lineHeight = 32.sp),
-            textAlign = TextAlign.Center,
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 20.dp).semantics { heading() },
-        )
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 20.dp),
+        ) {
+            // The dot repeats the words; colour never carries the status alone.
+            if (ok) Box(Modifier.size(16.dp).clip(CircleShape).background(extras.ok))
+            Text(
+                text = text,
+                style = MaterialTheme.typography.headlineMediumEmphasized.copy(fontSize = 26.sp, lineHeight = 32.sp),
+                textAlign = TextAlign.Center,
+                modifier = Modifier.semantics { heading() },
+            )
+        }
     }
 }
 
@@ -234,7 +233,11 @@ private fun BigButton(action: HomeAction, modifier: Modifier, wide: Boolean) {
     Button(
         onClick = action.onClick,
         shapes = ButtonDefaults.shapes(),
-        colors = ButtonDefaults.buttonColors(containerColor = action.color, contentColor = Color.Black),
+        colors = if (action.main) ButtonDefaults.buttonColors() else ButtonDefaults.buttonColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+            contentColor = MaterialTheme.colorScheme.onSurface,
+        ),
+        border = if (action.main) null else BorderStroke(2.dp, MaterialTheme.colorScheme.outline),
         contentPadding = ButtonDefaults.contentPaddingFor(ButtonDefaults.LargeContainerHeight),
         modifier = modifier.fillMaxSize(),
     ) {
@@ -263,7 +266,7 @@ private fun BigButton(action: HomeAction, modifier: Modifier, wide: Boolean) {
 private fun ShapedIcon(action: HomeAction) {
     Box(
         contentAlignment = Alignment.Center,
-        modifier = Modifier.size(72.dp).clip(action.iconShape).background(Color.Black.copy(alpha = 0.14f)),
+        modifier = Modifier.size(72.dp).clip(action.iconShape).background(LocalContentColor.current.copy(alpha = 0.14f)),
     ) {
         Icon(action.icon, contentDescription = null, modifier = Modifier.size(44.dp))
     }
@@ -341,6 +344,11 @@ internal object SimpleTexts {
     const val SAY_LOW_BATTERY = "A bateria dos óculos está fraca. Coloque para carregar."
     const val SAY_OFFLINE = "Estou sem internet agora."
     const val SAY_ONLINE = "A internet voltou."
+
+    const val WAIT_LISTENING = "Pode falar"
+    const val WAIT_THINKING = "Um momento"
+    const val WAIT_SPEAKING = "Respondendo"
+    const val WAIT_DONE = "Pronto"
 
     const val VOICE_SAMPLE = "Assim está bom? Eu vou falar nesta velocidade."
 

@@ -264,6 +264,7 @@ internal class ImageQuestionFlow(
         source: ImageQuestionSource,
         transferDurationMs: Long,
     ) {
+        com.fersaiyan.cyanbridge.simple.JoaninhaActivity.run { if (phase.value != com.fersaiyan.cyanbridge.simple.JoaninhaActivity.Phase.LISTENING) thinking() }
         pendingPhotoSink?.let { sink ->
             // A decide-once question asked for this photo; it answers in its own conversation.
             pendingPhotoSink = null

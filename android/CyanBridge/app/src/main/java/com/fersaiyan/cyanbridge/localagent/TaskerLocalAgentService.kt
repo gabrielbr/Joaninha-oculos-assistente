@@ -563,7 +563,7 @@ class TaskerLocalAgentService : Service() {
     }
 
     private fun notification(content: String) = NotificationCompat.Builder(this, CHANNEL_ID)
-        .setSmallIcon(R.mipmap.ic_launcher)
+        .setSmallIcon(R.drawable.ic_stat_joaninha)
         .setContentTitle("CyanBridge Local Agent")
         .setContentText(content)
         .setOngoing(true)

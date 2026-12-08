@@ -111,7 +111,7 @@ class HeyCyanLiveForegroundService : Service() {
             "HeyCyan live: $url"
         }
         val notification = NotificationCompat.Builder(this, CHANNEL_ID)
-            .setSmallIcon(R.mipmap.ic_launcher)
+            .setSmallIcon(R.drawable.ic_stat_joaninha)
             .setContentTitle("HeyCyan Live • CyanBridge")
             .setContentText(contentText)
             .setStyle(NotificationCompat.BigTextStyle().bigText("$contentText\nOpen in VLC while live runs."))

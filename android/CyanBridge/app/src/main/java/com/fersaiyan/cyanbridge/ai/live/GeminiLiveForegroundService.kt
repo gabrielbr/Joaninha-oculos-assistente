@@ -277,7 +277,7 @@ class GeminiLiveForegroundService : Service(), GeminiLiveClient.Listener {
         }
 
         val notification = NotificationCompat.Builder(this, CHANNEL_ID)
-            .setSmallIcon(R.mipmap.ic_launcher)
+            .setSmallIcon(R.drawable.ic_stat_joaninha)
             .setContentTitle("Gemini Live • CyanBridge")
             .setContentText(contentText)
             .setStyle(NotificationCompat.BigTextStyle().bigText(contentText + if (isListening) "\nMicrophone: on  $visionStatus" else "\nMicrophone: off"))

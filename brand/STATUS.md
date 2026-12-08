@@ -7,7 +7,7 @@ Track: C · app · Started: 2026-12-08
 | 1 Brief & sources | ✅ | 2026-12-08 | Gate passed by Gabriel in chat |
 | 2 Strategy & name | ✅ | 2026-12-08 | Gate passed by Gabriel in chat |
 | 3 Identity | ✅ | 2026-12-08 | Gate passed by Gabriel in chat |
-| 4 Design system | 🟡 | | |
+| 4 Design system | 🟡 | | Tokens, guide and app theme done; waiting for review on the phone |
 | 5 Screens & assets | ⬜ | | |
 | 6 Audit | ⬜ | | |
 | 7 Deliver & keep alive | ⬜ | | |

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from brand/01 Brand/logo (joaninha-mark). Do not hand-edit; redraw in the brand kit. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <group android:translateX="-1.037" android:translateY="-1.037" android:scaleX="0.10185" android:scaleY="0.10185">
+        <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="M 48.32 55.09 A 108.0 108.0 0 0 1 207.68 55.09 A 150.0 150.0 0 0 1 48.32 55.09 Z M 121.00 91.84 A 150.0 150.0 0 0 1 40.91 64.13 A 108.0 108.0 0 0 0 121.00 235.77 Z M 135.00 91.84 A 150.0 150.0 0 0 0 215.09 64.13 A 108.0 108.0 0 0 1 135.00 235.77 Z M 69.00 132.00 a 15 15 0 1 0 30 0 a 15 15 0 1 0 -30 0 Z M 157.00 132.00 a 15 15 0 1 0 30 0 a 15 15 0 1 0 -30 0 Z M 75.00 184.00 a 15 15 0 1 0 30 0 a 15 15 0 1 0 -30 0 Z M 151.00 184.00 a 15 15 0 1 0 30 0 a 15 15 0 1 0 -30 0 Z"/>
+    </group>
+
+</vector>

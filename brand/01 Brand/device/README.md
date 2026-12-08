@@ -7,7 +7,7 @@ The ladybug's four spots are Joaninha's one graphic device. They carry meaning (
 ## States
 | State | Word on screen | Dots | Motion |
 |---|---|---|---|
-| Listening | Pode falar | Four filled dots whose size follows her voice | Size 50–100% with the mic level |
+| Listening | Pode falar | Four filled dots in a soft wave | Size 65–100%, 1.2 s wave (mic level may drive it later) |
 | Thinking | Um momento | Dots fill one by one, then start again | 400 ms per dot, loop |
 | Speaking | Respondendo | All four filled | Gentle breathing, 1.6 s cycle |
 | Done | Pronto | Four empty rings | Fade out after 1 s |
