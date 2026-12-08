@@ -6,8 +6,8 @@ Track: C · app · Started: 2026-12-08
 |---|---|---|---|
 | 1 Brief & sources | ✅ | 2026-12-08 | Gate passed by Gabriel in chat |
 | 2 Strategy & name | ✅ | 2026-12-08 | Gate passed by Gabriel in chat |
-| 3 Identity | 🟡 | | Logo kit approved; voice and graphic device next |
-| 4 Design system | ⬜ | | |
+| 3 Identity | ✅ | 2026-12-08 | Gate passed by Gabriel in chat |
+| 4 Design system | 🟡 | | |
 | 5 Screens & assets | ⬜ | | |
 | 6 Audit | ⬜ | | |
 | 7 Deliver & keep alive | ⬜ | | |
@@ -25,5 +25,7 @@ Track: C · app · Started: 2026-12-08
 | Colours: ladybug red + ink on cream · Lettering: Google Sans (phone default in the app) | Gabriel | 2026-12-08 | Claude Code chat |
 | Logo kit (01 Brand/logo/, JOA_Stage3_LogoKit_03.png) | Gabriel | 2026-12-08 | Claude Code chat |
 | Voice guide (01 Brand/voice.md) | Gabriel | 2026-12-08 | Claude Code chat |
+| Graphic device: the dots (01 Brand/device/) | Gabriel | 2026-12-08 | Claude Code chat |
+| Stage 3 gate (identity: greyscale, 16 px, one colour) | Gabriel | 2026-12-08 | Claude Code chat |
 
 ## Open items
