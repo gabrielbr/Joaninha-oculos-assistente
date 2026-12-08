@@ -14,7 +14,6 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.PackageManager
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
-import com.fersaiyan.cyanbridge.ui.VersionUpdateChecker
 import com.fersaiyan.cyanbridge.ui.OfficialHeyCyanWarningDialog
 import com.fersaiyan.cyanbridge.localagent.LocalAgentController
 import com.fersaiyan.cyanbridge.localagent.LocalAgentIntents
@@ -904,8 +903,7 @@ class MainActivity : AppCompatActivity() {
         observeLivePreviewState()
         observeWifiAdbDebugState()
         logLargeDataHandlerMethodsOnce()
-        // Check for app updates
-        VersionUpdateChecker.checkForUpdates(this)
+        // App updates: Joaninha checks its own GitHub releases in onStart (SelfUpdateController).
         // Load the glasses scan-name hints and refresh them from the website (~weekly).
         com.fersaiyan.cyanbridge.devices.GlassesCatalogClient.loadAndRefresh(this)
         com.fersaiyan.cyanbridge.localmodels.readiness.LocalModelReadinessMonitor.onAppOpened(this) // resume/prepare the model
@@ -984,6 +982,8 @@ class MainActivity : AppCompatActivity() {
             EventBus.getDefault().unregister(this)
         }
     }
+
+    override fun onStart() { super.onStart(); com.fersaiyan.cyanbridge.update.SelfUpdateController.checkOnLaunch(this) }
 
     override fun onDestroy() {
         if (!glassesHostCreated) {

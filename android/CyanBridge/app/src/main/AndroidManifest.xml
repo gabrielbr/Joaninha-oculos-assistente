@@ -53,6 +53,9 @@
         <package android:name="com.anthropic.claude" />
     </queries>
 
+    <!-- Joaninha self-update installs new releases from GitHub. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
     <application
         android:name=".ui.MyApplication"
         android:allowBackup="true"

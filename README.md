@@ -1,3 +1,25 @@
+# Joaninha
+
+A simplified fork of [CyanBridge](https://github.com/FerSaiyan/Alternative-HeyCyan-App-and-SDK) for HeyCyan smart glasses, made for one older person with low vision. It is a private family app, installed by sideloading.
+
+Planned:
+- A single, calm screen with large buttons, and everything spoken in Brazilian Portuguese.
+- Photo and video questions answered by Gemini, using our own API key.
+- "Meus remédios" (medicines read from a typed prescription, a dose log and reminders).
+- Reading bills aloud, and copying their Pix and boleto codes.
+
+**Releases.** Push a tag `v<versionName>+<versionCode>` (e.g. `v0.1.0+1`). `.github/workflows/release.yml` builds the signed arm64 APK and publishes it with `SHA256SUMS.txt`. The app checks the latest release on each launch and offers the update. It installs it only when the checksum and the signing key match.
+
+Differences from upstream so far:
+- Package `br.gabriel.joaninha`, app name "Joaninha".
+- Self-update from this repo's GitHub releases.
+- Upstream analytics off by default.
+- The MYVU submodule is pinned to the newest public commit, because upstream pins a commit that isn't public.
+
+The upstream README follows.
+
+---
+
 <p align="center">
   <img src="android/CyanBridge/CyanBridge_parrot_logo.png" alt="CyanBridge" width="120">
 </p>

@@ -91,7 +91,8 @@ object AppPrefs {
 
     /** Product analytics consent and delivery state. */
     object Analytics : PrefsFile("cyanbridge_product_analytics") {
-        val sharingEnabled = boolean("sharing_enabled", true)
+        // Joaninha: off by default, nothing is sent to the upstream analytics server.
+        val sharingEnabled = boolean("sharing_enabled", false)
         val sharingChoiceMade = boolean("sharing_choice_made", false)
         val lastHeartbeatDay = string("last_heartbeat_day", "")
         val acquisitionComplete = boolean("acquisition_complete", false)

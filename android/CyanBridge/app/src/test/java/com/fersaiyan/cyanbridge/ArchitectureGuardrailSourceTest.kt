@@ -122,6 +122,8 @@ class ArchitectureGuardrailSourceTest {
             "src/main/java/com/fersaiyan/cyanbridge/ui/OnboardingFeatureDestination.kt",
             "src/main/java/com/fersaiyan/cyanbridge/ui/SettingsDestination.kt",
             "src/main/java/com/fersaiyan/cyanbridge/ui/WelcomeDestination.kt",
+            // Joaninha: self-update ETag cache (not a user setting).
+            "src/main/java/com/fersaiyan/cyanbridge/update/SelfUpdate.kt",
         )
     }
 }

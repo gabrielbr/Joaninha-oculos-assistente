@@ -123,12 +123,14 @@ android {
     ndkVersion = "27.2.12479018"
 
     defaultConfig {
-        applicationId = "com.fersaiyan.cyanbridge"
+        applicationId = "br.gabriel.joaninha"
         // Meta DAT declares minSdk 29.
         minSdk = 29
         targetSdk = 36
-        versionCode = 42
-        versionName = "2.6.0"
+        // Joaninha: driven by the release tag v<versionName>+<versionCode> (release.yml).
+        versionCode = (project.findProperty("appVersionCode") as String)?.toInteger() ?: 1
+        versionName = (project.findProperty("appVersionName") as String) ?: "0.1.0"
+        buildConfigField "String", "GITHUB_REPO", "\"gabrielbr/Joaninha-oculos-assistente\""
         if (testAbi != null && !testAbi.trim().isEmpty()) {
             ndk.abiFilters.add(testAbi.trim())
         }
