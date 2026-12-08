@@ -5,15 +5,15 @@ Joaninha: one paragraph on what it is and who it's for. Read [README.md](README.
 This project follows the Gabriel Product Boilerplate playbook (PLAYBOOK.md in that repo).
 
 ## Brand rules
-1. **The one idea:** idea, tagline, what the brand never implies.
-2. **Voice and copy:** the rules from `voice.md`, banned words, buttons verb-first, no invented data.
-3. **Tokens:** every colour, size, radius and duration comes from the tokens. No literals in screens. Never hand-edit generated token files.
-4. **Type:** families, scale, one h1 per page, line length.
-5. **Logo:** use the files only; never retype or redraw. Clear space, minimum sizes.
-6. **Graphic rule:** the one device and where it may appear.
-7. **Texture and motion:** pausable; honours reduced motion; nothing that carries meaning is animated only.
-8. **Components and layout:** screens compose the component kit; one primary action per screen; 390 px works.
-9. **Before you finish, check:** contrast in every theme, colour never alone, targets ≥44–48, copy against the voice, the audit file written.
+1. **The one idea:** *Uma ajuda sempre perto.* Tagline: *Pergunte. Eu te conto.* It never implies it is a doctor, a bank, or always right.
+2. **Voice and copy:** follow `01 Brand/voice.md`. Brazilian Portuguese, *você*, answer first, short sentences. No pet names, jargon, alarm words, medical advice, money promises or exclamation marks. Action buttons start with a verb. Never invent data.
+3. **Tokens:** every colour, size, radius and duration comes from `02 Design System/tokens.json`, mirrored in `JoaninhaTheme.kt`. No literal colours in screens.
+4. **Type:** the phone's font through the Material 3 Expressive typescale. Body at least 20 sp, buttons 30 sp.
+5. **Logo:** use the files in `01 Brand/logo/` only; never retype or redraw. Clear space is one spot's width; the mark alone at 16 px or more.
+6. **Graphic rule:** the four dots, as a status indicator only, while she waits and on the splash.
+7. **Texture and motion:** honour reduced motion with static frames. Nothing that carries meaning is animated only; there is always a word and a spoken cue.
+8. **Components and layout:** one red main action per screen; calm sand buttons for the rest. Targets at least 56 dp. One column on a phone, a 2 × 2 grid at 600 dp or wider.
+9. **Before you finish, check:** contrast in light and dark, colour never alone (red is never "problem"), targets of 56 dp or more, copy against the voice, and the audit file written.
 
 ## Working with the person
 - **Guide with questions.** Use the agent's question tool when it has one (`AskUserQuestion` in Claude Code); otherwise ask in chat with numbered options.
