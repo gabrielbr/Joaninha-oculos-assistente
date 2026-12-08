@@ -1,6 +1,13 @@
 # Changelog
 
 ## Unreleased
+- App v0.1.6: **Meus remédios**. She can:
+  - ask "Que remédio é este?" with a box;
+  - read her prescription and confirm each medicine and its times by voice;
+  - hear her list;
+  - get spoken reminders that repeat until "Já tomei".
+
+  The list stays encrypted on the phone. The family can review and delete medicines in Família → Remédios salvos.
 - App v0.1.5 keeps the full app out of her way. While her home is locked:
   - No full-app screen opens over it. That covers setup prompts, notifications, links, the battery guide and the TalkBack welcome.
   - No update or firmware pop-up appears.

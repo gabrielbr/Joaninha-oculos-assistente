@@ -25,7 +25,10 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.CameraAlt
+import androidx.compose.material.icons.filled.Description
+import androidx.compose.material.icons.filled.RecordVoiceOver
 import androidx.compose.material.icons.filled.Medication
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.Receipt
@@ -48,6 +51,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -70,6 +74,7 @@ import com.fersaiyan.cyanbridge.ai.questions.GlassesQuestions
 import com.fersaiyan.cyanbridge.shared.glasses.GlassesDashboardUiState
 import com.fersaiyan.cyanbridge.shared.prefs.AppPrefs
 import com.fersaiyan.cyanbridge.shared.prefs.get
+import com.fersaiyan.cyanbridge.simple.medicines.MedicineFlow
 
 /**
  * Joaninha's root: the simple home while simple mode is on, otherwise (or after the family PIN)
@@ -133,9 +138,39 @@ private fun SimpleHome(dashboard: GlassesDashboardUiState) {
     fun say(text: String) = questions.speaker.speak(text, languageTag = SimpleTexts.LANGUAGE, utteranceId = null)
 
     SpokenStatusChanges(connected, dashboard.batteryPercent, online, ::say)
+    // Reminders survive app updates and clock changes; set them again whenever her home opens.
+    LaunchedEffect(Unit) { com.fersaiyan.cyanbridge.simple.medicines.MedicineReminders.schedule(context) }
     val phase by JoaninhaActivity.phase.collectAsState()
+    var medicinesOpen by rememberSaveable { mutableStateOf(false) }
+    BackHandler(enabled = medicinesOpen) { medicinesOpen = false }
 
-    val actions = listOf(
+    /** Meus remédios needs the glasses, the internet and the family's Gemini key. */
+    fun medicineAction(run: (Context) -> Unit) {
+        when {
+            MedicineFlow.busy -> Unit
+            !connected -> say(SimpleTexts.GLASSES_OFF)
+            !online -> say(SimpleTexts.NO_INTERNET_TRY_LATER)
+            !GeminiSetup.isConfigured(context) -> SimpleModeGate.sayNotReady(context)
+            else -> run(context)
+        }
+    }
+
+    val medicineActions = listOf(
+        HomeAction(SimpleTexts.WHICH_MEDICINE, Icons.Filled.Medication, main = true, MaterialShapes.Pill.toShape()) {
+            medicineAction(MedicineFlow::identifyBox)
+        },
+        HomeAction(SimpleTexts.READ_PRESCRIPTION, Icons.Filled.Description, main = false, MaterialShapes.Cookie9Sided.toShape()) {
+            medicineAction(MedicineFlow::scanPrescription)
+        },
+        HomeAction(SimpleTexts.HEAR_MY_LIST, Icons.Filled.RecordVoiceOver, main = false, MaterialShapes.Clover4Leaf.toShape()) {
+            if (!MedicineFlow.busy) MedicineFlow.sayList(context)
+        },
+        HomeAction(SimpleTexts.BACK, Icons.AutoMirrored.Filled.ArrowBack, main = false, MaterialShapes.Sunny.toShape()) {
+            medicinesOpen = false
+        },
+    )
+
+    val homeActions = listOf(
         HomeAction(SimpleTexts.WHAT_IS_HERE, Icons.Filled.CameraAlt, main = true, MaterialShapes.Cookie9Sided.toShape()) {
             when {
                 !connected -> say(SimpleTexts.GLASSES_OFF)
@@ -147,7 +182,7 @@ private fun SimpleHome(dashboard: GlassesDashboardUiState) {
             }
         },
         HomeAction(SimpleTexts.MEDICINES, Icons.Filled.Medication, main = false, MaterialShapes.Pill.toShape()) {
-            say(SimpleTexts.COMING_SOON)
+            medicinesOpen = true
         },
         HomeAction(SimpleTexts.BILLS, Icons.Filled.Receipt, main = false, MaterialShapes.Clover4Leaf.toShape()) {
             say(SimpleTexts.COMING_SOON)
@@ -169,6 +204,7 @@ private fun SimpleHome(dashboard: GlassesDashboardUiState) {
             } else BoxWithConstraints(modifier = Modifier.weight(1f).fillMaxWidth()) {
                 // Unfolded Fold or tablet: a 2 x 2 grid. A phone or the Fold's cover screen: one column.
                 val columns = if (maxWidth >= 600.dp) 2 else 1
+                val actions = if (medicinesOpen) medicineActions else homeActions
                 Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                     actions.chunked(columns).forEach { row ->
                         Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -335,6 +371,11 @@ internal object SimpleTexts {
     const val BILLS = "Contas"
     const val TALK_TO_GEMINI = "Falar com o Gemini"
     const val FAMILY = "Família"
+
+    const val WHICH_MEDICINE = "Que remédio é este?"
+    const val READ_PRESCRIPTION = "Ler uma receita"
+    const val HEAR_MY_LIST = "Ouvir minha lista"
+    const val BACK = "Voltar"
 
     const val GLASSES_OFF = "Os óculos não estão conectados. Ligue os óculos e tente de novo."
     const val NO_INTERNET_TRY_LATER = "Estou sem internet agora. Tente de novo daqui a pouco."

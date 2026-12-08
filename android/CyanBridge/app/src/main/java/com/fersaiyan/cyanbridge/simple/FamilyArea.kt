@@ -8,6 +8,8 @@ import com.fersaiyan.cyanbridge.ai.questions.GlassesQuestions
 import com.fersaiyan.cyanbridge.shared.prefs.AppPrefs
 import com.fersaiyan.cyanbridge.shared.prefs.get
 import com.fersaiyan.cyanbridge.shared.prefs.set
+import com.fersaiyan.cyanbridge.simple.medicines.MedicineReminders
+import com.fersaiyan.cyanbridge.simple.medicines.MedicineStore
 import com.fersaiyan.cyanbridge.ui.dialog.ExpressiveDialogs
 import kotlinx.coroutines.launch
 
@@ -54,6 +56,7 @@ internal object FamilyArea {
         val entries = listOf(
             keyLabel to { geminiKey(activity) },
             Texts.GEMINI_MODEL to { geminiModel(activity) },
+            Texts.MEDICINES to { medicines(activity) },
             Texts.VOICE_SPEED to { voiceSpeed(activity) },
             Texts.UPDATE to {
                 (activity as? ComponentActivity)?.let { owner ->
@@ -75,6 +78,39 @@ internal object FamilyArea {
             title = Texts.MENU_TITLE,
             items = entries.map { it.first },
             onSelect = { index -> activity.window.decorView.post { entries[index].second() } },
+            dismiss = ExpressiveDialogs.Action(Texts.CLOSE),
+        )
+    }
+
+    /** What she saved from her prescriptions; the family can remove a wrong one. */
+    private fun medicines(activity: Activity) {
+        val list = MedicineStore.all(activity)
+        if (list.isEmpty()) {
+            ExpressiveDialogs.alert(activity, title = Texts.MEDICINES, message = Texts.NO_MEDICINES, confirm = ExpressiveDialogs.Action(Texts.OK))
+            return
+        }
+        ExpressiveDialogs.list(
+            activity = activity,
+            title = Texts.MEDICINES,
+            items = list.map { m ->
+                listOfNotNull(m.name, m.strength).joinToString(" ") + " · " +
+                    (m.times.joinToString(", ").ifEmpty { Texts.NO_TIMES }) + (m.dose?.let { "\n$it" } ?: "")
+            },
+            onSelect = { index ->
+                val m = list[index]
+                activity.window.decorView.post {
+                    ExpressiveDialogs.alert(
+                        activity = activity,
+                        title = Texts.removeTitle(m.name),
+                        message = Texts.REMOVE_MESSAGE,
+                        dismiss = ExpressiveDialogs.Action(Texts.CANCEL),
+                        confirm = ExpressiveDialogs.Action(Texts.REMOVE) {
+                            MedicineStore.remove(activity, m.id)
+                            MedicineReminders.schedule(activity)
+                        },
+                    )
+                }
+            },
             dismiss = ExpressiveDialogs.Action(Texts.CLOSE),
         )
     }
@@ -167,6 +203,12 @@ internal object FamilyArea {
         const val OK = "OK"
         fun geminiReady(model: String) = "Pronto. As perguntas agora vão para o Gemini ($model)."
         const val VOICE_SPEED = "Velocidade da voz"
+        const val MEDICINES = "Remédios salvos"
+        const val NO_MEDICINES = "Nenhum remédio salvo ainda. Ela salva os remédios em Meus remédios, Ler uma receita."
+        const val NO_TIMES = "sem lembrete"
+        const val REMOVE = "Apagar"
+        const val REMOVE_MESSAGE = "O remédio sai da lista dela e os lembretes dele param."
+        fun removeTitle(name: String) = "Apagar $name?"
         const val UPDATE = "Atualizar o Joaninha"
         const val FULL_APP = "Abrir o app completo"
         const val CLOSE = "Fechar"

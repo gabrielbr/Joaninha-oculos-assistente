@@ -32,8 +32,9 @@ class SimpleTextsTest {
     fun everyPhraseFollowsTheVoiceGuide() {
         val banned = listOf("querida", "meu bem", "app", "aplicativo", "bluetooth", "erro", "falha", "conexão",
             "processando", "carregando", "inicializando", "modelo", "urgente", "perigo")
-        val phrases = SimpleTexts::class.java.declaredFields
-            .filter { it.type == String::class.java }
+        val phrases = listOf(SimpleTexts::class.java, com.fersaiyan.cyanbridge.simple.medicines.MedicineFlow.Texts::class.java)
+            .flatMap { it.declaredFields.toList() }
+            .filter { it.type == String::class.java && java.lang.reflect.Modifier.isStatic(it.modifiers) }
             .onEach { it.isAccessible = true }
             .map { it.get(null) as String } +
             listOf(ImageQuestionDefaults.questionForLanguage("pt-BR"))
