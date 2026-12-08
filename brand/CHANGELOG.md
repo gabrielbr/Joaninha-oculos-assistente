@@ -1,6 +1,13 @@
 # Changelog
 
 ## Unreleased
+- App v0.1.5 keeps the full app out of her way. While her home is locked:
+  - No full-app screen opens over it. That covers setup prompts, notifications, links, the battery guide and the TalkBack welcome.
+  - No update or firmware pop-up appears.
+  - No English toast messages show.
+  - Setup problems become one spoken line: "Isso ainda não está pronto. Peça para alguém da família arrumar."
+
+  The family updates the app from Família, "Atualizar o Joaninha".
 - App v0.1.4 wears the brand. It has cream and red colours (ink in dark mode), a calm home screen with one red main button, a yellow status card only when something is off, and four dots while Joaninha listens, thinks or speaks. It also has a new ladybug app icon, and a splash where the spots land one by one.
 - Logo chosen: a round ladybug seen from above, with four spots, in ladybug red and ink on cream. The logo kit is in `01 Brand/logo/`.
 - Voice guide approved (`01 Brand/voice.md`). The app (v0.1.3) now speaks this way: no tech words, no pet names, no medical or payment advice, and when it can't read something it says so and gives one fix.

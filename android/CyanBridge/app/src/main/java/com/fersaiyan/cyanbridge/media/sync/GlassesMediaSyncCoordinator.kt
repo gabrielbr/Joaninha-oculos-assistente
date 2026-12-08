@@ -312,7 +312,7 @@ internal class GlassesMediaSyncCoordinator(
         com.fersaiyan.cyanbridge.glasses.HeyCyanClassicBond.cancel("media sync started")
         Log.i("DataDownload", "Sync session flow=${mode.label}")
         com.fersaiyan.cyanbridge.shared.diagnostics.DiagnosticEvents.info(com.fersaiyan.cyanbridge.shared.diagnostics.DiagnosticSubsystem.SYNC, "sync started", mapOf("flow" to mode.name, "purpose" to purpose.name, "retry" to retryCount.toString()))
-        Toast.makeText(activity, "Starting sync using ${mode.label}… Please do not exit the app during transfer.", Toast.LENGTH_LONG).show()
+        com.fersaiyan.cyanbridge.simple.QuietToast.makeText(activity, "Starting sync using ${mode.label}… Please do not exit the app during transfer.", Toast.LENGTH_LONG).show()
 
         // Check Bluetooth connection status
         if (!BleOperateManager.getInstance().isConnected) {
@@ -321,7 +321,7 @@ internal class GlassesMediaSyncCoordinator(
                 finishHighQualityImageFailure("Bluetooth disconnected before full-resolution image transfer could start.")
                 return
             }
-            Toast.makeText(
+            com.fersaiyan.cyanbridge.simple.QuietToast.makeText(
                 activity,
                 "Bluetooth not connected. Please connect to glasses first.",
                 Toast.LENGTH_LONG
@@ -355,7 +355,7 @@ internal class GlassesMediaSyncCoordinator(
                 finishHighQualityImageFailure(com.fersaiyan.cyanbridge.network.DeviceWifi.NO_WIFI_MESSAGE)
                 return
             }
-            Toast.makeText(activity, com.fersaiyan.cyanbridge.network.DeviceWifi.NO_WIFI_MESSAGE, Toast.LENGTH_LONG).show()
+            com.fersaiyan.cyanbridge.simple.QuietToast.makeText(activity, com.fersaiyan.cyanbridge.network.DeviceWifi.NO_WIFI_MESSAGE, Toast.LENGTH_LONG).show()
             return
         }
         if (!wifiManager.isWifiEnabled) {
@@ -364,7 +364,7 @@ internal class GlassesMediaSyncCoordinator(
                 finishHighQualityImageFailure("Wi-Fi must be enabled to retrieve the full-resolution image.")
                 return
             }
-            Toast.makeText(
+            com.fersaiyan.cyanbridge.simple.QuietToast.makeText(
                 activity,
                 "Please enable WiFi to sync with glasses.",
                 Toast.LENGTH_LONG
@@ -380,7 +380,7 @@ internal class GlassesMediaSyncCoordinator(
             if (GlassesSessionCoordinator.isOwnedBy(GlassesSession.MEDIA_SYNC)) {
                 if (!isRetry || host.mediaSessionLease?.let(GlassesSessionCoordinator::isActive) != true) {
                     Log.w("DataDownload", "Media sync is already active or still tearing down")
-                    Toast.makeText(activity, "Media sync is already using the glasses connection.", Toast.LENGTH_SHORT).show()
+                    com.fersaiyan.cyanbridge.simple.QuietToast.makeText(activity, "Media sync is already using the glasses connection.", Toast.LENGTH_SHORT).show()
                     return
                 }
             } else {
@@ -1562,7 +1562,7 @@ internal class GlassesMediaSyncCoordinator(
 
                 withContext(Dispatchers.Main) {
                     if (isDownloadSessionActive(sessionId)) {
-                        Toast.makeText(
+                        com.fersaiyan.cyanbridge.simple.QuietToast.makeText(
                             activity,
                             "Transferring media files. Please do not close or exit the app during transfer.",
                             Toast.LENGTH_LONG
@@ -2400,7 +2400,7 @@ internal class GlassesMediaSyncCoordinator(
     fun cancelDataDownloadAttempt(reason: String, showToast: Boolean) {
         Log.i("DataDownload", "$reason (flow=${downloadFlowMode.label})")
         if (cancelHotspotSync()) {
-            if (showToast) Toast.makeText(activity, reason, Toast.LENGTH_SHORT).show()
+            if (showToast) com.fersaiyan.cyanbridge.simple.QuietToast.makeText(activity, reason, Toast.LENGTH_SHORT).show()
             return
         }
         maybeShowP2pSyncLogHelp(
@@ -2422,7 +2422,7 @@ internal class GlassesMediaSyncCoordinator(
             hideTransferUi = true,
         )
         if (showToast) {
-            Toast.makeText(activity, reason, Toast.LENGTH_SHORT).show()
+            com.fersaiyan.cyanbridge.simple.QuietToast.makeText(activity, reason, Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -2451,7 +2451,7 @@ internal class GlassesMediaSyncCoordinator(
         Log.i("DataDownload", "SUCCESS: $message (flow=${downloadFlowMode.label})")
         com.fersaiyan.cyanbridge.shared.diagnostics.DiagnosticEvents.info(com.fersaiyan.cyanbridge.shared.diagnostics.DiagnosticSubsystem.SYNC, "sync finished", mapOf("flow" to downloadFlowMode.name))
         recordSyncCensus(success = true)
-        Toast.makeText(activity, message, Toast.LENGTH_LONG).show()
+        com.fersaiyan.cyanbridge.simple.QuietToast.makeText(activity, message, Toast.LENGTH_LONG).show()
     }
 
     /** [userMessage] replaces the technical [message] in the toast when there is a plainer explanation. */
@@ -2485,7 +2485,7 @@ internal class GlassesMediaSyncCoordinator(
             Log.i("DataDownload", "Sync failure hint: $it")
             transferUi.setTransferDetail(it)
         }
-        Toast.makeText(activity, shownMessage ?: message, Toast.LENGTH_LONG).show()
+        com.fersaiyan.cyanbridge.simple.QuietToast.makeText(activity, shownMessage ?: message, Toast.LENGTH_LONG).show()
     }
 
     private fun recordAdaptiveSyncSuccess() {
@@ -3113,7 +3113,7 @@ internal class GlassesMediaSyncCoordinator(
             sendExitTransfer = false,
             hideTransferUi = true,
         )
-        Toast.makeText(activity, hint ?: "$message Please retry sync.", Toast.LENGTH_LONG).show()
+        com.fersaiyan.cyanbridge.simple.QuietToast.makeText(activity, hint ?: "$message Please retry sync.", Toast.LENGTH_LONG).show()
     }
 
     /** Activity teardown while the HeyCyan media sync still owns the glasses session. */
@@ -3172,7 +3172,7 @@ internal class GlassesMediaSyncCoordinator(
             if (imageQuestion) {
                 finishHotspotImageFailure("Media sync is already using the glasses connection.")
             } else {
-                Toast.makeText(activity, "Media sync is already using the glasses connection.", Toast.LENGTH_SHORT).show()
+                com.fersaiyan.cyanbridge.simple.QuietToast.makeText(activity, "Media sync is already using the glasses connection.", Toast.LENGTH_SHORT).show()
             }
             return
         }
@@ -3295,7 +3295,7 @@ internal class GlassesMediaSyncCoordinator(
                     mapOf("flow" to GlassesSyncFlow.HOTSPOT.name, "imported" to imported.toString()),
                 )
                 recordSyncCensus(success = false, flow = GlassesSyncFlow.HOTSPOT)
-                Toast.makeText(activity, "Hotspot sync failed: $message", Toast.LENGTH_LONG).show()
+                com.fersaiyan.cyanbridge.simple.QuietToast.makeText(activity, "Hotspot sync failed: $message", Toast.LENGTH_LONG).show()
                 maybeShowP2pSyncLogHelp(reason = "Hotspot sync failed after $imported files. Error: $message", title = "Hotspot sync failed")
             }
             else -> {
@@ -3307,7 +3307,7 @@ internal class GlassesMediaSyncCoordinator(
                     mapOf("flow" to GlassesSyncFlow.HOTSPOT.name, "imported" to imported.toString()),
                 )
                 recordSyncCensus(success = true, flow = GlassesSyncFlow.HOTSPOT)
-                Toast.makeText(activity, "Hotspot sync complete: $imported files", Toast.LENGTH_LONG).show()
+                com.fersaiyan.cyanbridge.simple.QuietToast.makeText(activity, "Hotspot sync complete: $imported files", Toast.LENGTH_LONG).show()
             }
         }
     }

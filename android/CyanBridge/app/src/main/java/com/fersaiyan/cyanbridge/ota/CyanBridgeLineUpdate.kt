@@ -46,6 +46,12 @@ internal class CyanBridgeLineUpdate(
             Log.i(TAG, "no offer on this connection: authorization=$result")
             return
         }
+        // Joaninha: never offer a firmware update over her simple home; it is offered on a later
+        // connection once the family has the full app open.
+        if (com.fersaiyan.cyanbridge.simple.SimpleModeGate.hidesFamilyScreens(activity)) {
+            Log.i(TAG, "no offer: simple mode is locked")
+            return
+        }
         val token = once.claim() ?: return
         activity.lifecycleScope.launch { offer(token) }
     }

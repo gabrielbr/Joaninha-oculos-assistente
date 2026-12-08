@@ -327,7 +327,7 @@ internal class GlassesQuestions private constructor(context: Context) : Question
             return true
         }
         val message = assistantSetupBlockingMessage(appContext, currentRoute(), kind) ?: return false
-        Toast.makeText(appContext, message, Toast.LENGTH_LONG).show()
+        com.fersaiyan.cyanbridge.simple.QuietToast.makeText(appContext, message, Toast.LENGTH_LONG).show()
         announceSetupIssue(kind, offerPro = true)
         return true
     }

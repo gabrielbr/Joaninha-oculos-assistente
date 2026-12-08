@@ -18,6 +18,14 @@ internal class AssistantSetupGate(
 ) {
     fun showAssistantSetupIfNeeded(kind: AssistantTestKind): Boolean {
         val issue = AssistantTestReadiness.blockingIssue(activity, currentAssistantRoute(), kind)
+        val taskerIssue = if (issue == null && currentAssistantRoute() == GlassesAssistantRoute.TASKER_EXTERNAL_UI) {
+            taskerBlockingReason(activity, kind)
+        } else null
+        if ((issue != null || taskerIssue != null) && com.fersaiyan.cyanbridge.simple.SimpleModeGate.hidesFamilyScreens(activity)) {
+            // Her simple home: no English setup dialog, one spoken line in her words instead.
+            com.fersaiyan.cyanbridge.simple.SimpleModeGate.sayNotReady(activity)
+            return true
+        }
         if (issue != null) {
             ExpressiveDialogs.alert(
                 activity = activity,

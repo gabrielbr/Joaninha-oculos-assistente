@@ -202,7 +202,7 @@ internal class ImageQuestionFlow(
     }
 
     private fun askNowToast() {
-        Toast.makeText(
+        com.fersaiyan.cyanbridge.simple.QuietToast.makeText(
             env.context,
             "Ask about the image now, or wait for the default description.",
             Toast.LENGTH_SHORT,
@@ -283,7 +283,7 @@ internal class ImageQuestionFlow(
             val usable = readImageMetrics(file) != null && ageMs in 0..MAX_IMAGE_AGE_MS
             Log.i("ImageQuestion", "Photo delivered to the question decided before it usable=$usable")
             if (!usable) {
-                env.runOnUiThread { Toast.makeText(env.context, "Image transfer was incomplete. Please try again.", Toast.LENGTH_LONG).show() }
+                env.runOnUiThread { com.fersaiyan.cyanbridge.simple.QuietToast.makeText(env.context, "Image transfer was incomplete. Please try again.", Toast.LENGTH_LONG).show() }
             }
             decisionSink.complete(if (usable) imagePath else null)
             return
@@ -295,7 +295,7 @@ internal class ImageQuestionFlow(
             pendingVoiceImageQuestion = null
             Log.e("AIHijack", "Image file is missing or invalid: $imagePath (${imageFile.length()} bytes)")
             env.runOnUiThread {
-                Toast.makeText(context, "Image transfer was incomplete. Please try again.", Toast.LENGTH_LONG).show()
+                com.fersaiyan.cyanbridge.simple.QuietToast.makeText(context, "Image transfer was incomplete. Please try again.", Toast.LENGTH_LONG).show()
             }
             return
         }
@@ -305,7 +305,7 @@ internal class ImageQuestionFlow(
             pendingVoiceImageQuestion = null
             Log.w("AIHijack", "Image too old: age=${ageMs / 1000}s, path=$imagePath")
             env.runOnUiThread {
-                Toast.makeText(
+                com.fersaiyan.cyanbridge.simple.QuietToast.makeText(
                     context,
                     "Image is ${ageMs / 60000} min old — too old to use.",
                     Toast.LENGTH_LONG,
@@ -335,7 +335,7 @@ internal class ImageQuestionFlow(
                 "transferDurationMs=${transferDurationMs.coerceAtLeast(0L)}, path=$imagePath",
         )
         env.runOnUiThread {
-            Toast.makeText(context, transferSummary, Toast.LENGTH_LONG).show()
+            com.fersaiyan.cyanbridge.simple.QuietToast.makeText(context, transferSummary, Toast.LENGTH_LONG).show()
         }
 
         env.scope.launch(Dispatchers.IO) {
@@ -512,7 +512,7 @@ internal class ImageQuestionFlow(
         val externalReason = if (audioPath == null) external.imageAutomationUnsupportedReason() else null
         if (externalReason != null) {
             audioPath?.let { File(it).delete() }
-            Toast.makeText(context, externalReason, Toast.LENGTH_LONG).show()
+            com.fersaiyan.cyanbridge.simple.QuietToast.makeText(context, externalReason, Toast.LENGTH_LONG).show()
             if (external.usesExternalAssistantUi() && ExternalAssistantAutomationInspector.inspect(context).phoneLocked) {
                 speaker.speak(externalReason)
             }
@@ -548,7 +548,7 @@ internal class ImageQuestionFlow(
             )
         } catch (error: Exception) {
             Log.e("AIHijack", "Failed to hand image to external assistant: ${error.message}", error)
-            Toast.makeText(context, "Could not start the phone-assistant image question.", Toast.LENGTH_LONG).show()
+            com.fersaiyan.cyanbridge.simple.QuietToast.makeText(context, "Could not start the phone-assistant image question.", Toast.LENGTH_LONG).show()
         } finally {
             imageQueryInProgress.set(false)
             foreground.finish()
@@ -720,7 +720,7 @@ internal class ImageQuestionFlow(
             val error = result.exceptionOrNull()!!
             Log.e("AIHijack", "Image query stream failed after ${partial.length} chars: ${error.message}")
             val message = RelayErrorLocalizer.localizedMessage(context, error)
-            env.runOnUiThread { Toast.makeText(context, message, Toast.LENGTH_LONG).show() }
+            env.runOnUiThread { com.fersaiyan.cyanbridge.simple.QuietToast.makeText(context, message, Toast.LENGTH_LONG).show() }
             return partial
         }
         val reply: VisionReply = if (result.isFailure) {
@@ -739,7 +739,7 @@ internal class ImageQuestionFlow(
             }
         }
         reply.toast?.let { message ->
-            env.runOnUiThread { Toast.makeText(context, message, Toast.LENGTH_LONG).show() }
+            env.runOnUiThread { com.fersaiyan.cyanbridge.simple.QuietToast.makeText(context, message, Toast.LENGTH_LONG).show() }
         }
         return reply.spoken
     }

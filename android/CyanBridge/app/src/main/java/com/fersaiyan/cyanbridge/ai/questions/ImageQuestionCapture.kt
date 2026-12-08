@@ -153,7 +153,7 @@ internal class ImageQuestionCapture(
         if (!BleOperateManager.getInstance().isConnected) {
             flow().clearPendingVoiceImageQuestion(sourceTag)
             env.runOnUiThread {
-                Toast.makeText(
+                com.fersaiyan.cyanbridge.simple.QuietToast.makeText(
                     env.context,
                     "Glasses are not connected. Connect first to use image query.",
                     Toast.LENGTH_SHORT,
@@ -176,7 +176,7 @@ internal class ImageQuestionCapture(
 
             pendingCaptureSourceTag = sourceTag
             pendingCapturePermit.set(permit)
-            Toast.makeText(context, "Triggering glasses camera…", Toast.LENGTH_SHORT).show()
+            com.fersaiyan.cyanbridge.simple.QuietToast.makeText(context, "Triggering glasses camera…", Toast.LENGTH_SHORT).show()
             CoroutineScope(Dispatchers.IO).launch {
                 try {
                     val thumbnailSize = pendingThumbnailQuality.sdkValue.toByte()
@@ -221,7 +221,7 @@ internal class ImageQuestionCapture(
                         foreground.finish()
                         Log.w("AIHijack", "[$sourceTag] No AI photo-ready signal; refusing stale thumbnail fallback")
                         env.runOnUiThread {
-                            Toast.makeText(
+                            com.fersaiyan.cyanbridge.simple.QuietToast.makeText(
                                 env.context,
                                 "Glasses did not confirm a new photo. Please try again.",
                                 Toast.LENGTH_LONG,
@@ -245,7 +245,7 @@ internal class ImageQuestionCapture(
     }
 
     private fun microphoneNeededToast(context: Context) {
-        Toast.makeText(
+        com.fersaiyan.cyanbridge.simple.QuietToast.makeText(
             context,
             "Microphone access is needed to ask about the image before its description.",
             Toast.LENGTH_LONG,
@@ -369,7 +369,7 @@ internal class ImageQuestionCapture(
                 foreground.finish()
                 Log.w("AIHijack", "[$sourceTag] BLE preview did not complete")
                 env.runOnUiThread {
-                    Toast.makeText(
+                    com.fersaiyan.cyanbridge.simple.QuietToast.makeText(
                         env.context,
                         "Fast preview transfer failed. Please try again.",
                         Toast.LENGTH_LONG,
@@ -381,7 +381,7 @@ internal class ImageQuestionCapture(
                 foreground.finish()
                 Log.w("ImageQuestionTransfer", "[$sourceTag] Thumbnail transfer failed", error)
                 env.runOnUiThread {
-                    Toast.makeText(env.context, "Fast preview transfer failed. Please try again.", Toast.LENGTH_LONG).show()
+                    com.fersaiyan.cyanbridge.simple.QuietToast.makeText(env.context, "Fast preview transfer failed. Please try again.", Toast.LENGTH_LONG).show()
                 }
             } finally {
                 thumbnailRequestInProgress.set(false)

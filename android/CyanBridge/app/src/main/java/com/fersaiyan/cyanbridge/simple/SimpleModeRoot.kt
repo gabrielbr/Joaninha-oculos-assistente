@@ -338,6 +338,7 @@ internal object SimpleTexts {
 
     const val GLASSES_OFF = "Os óculos não estão conectados. Ligue os óculos e tente de novo."
     const val NO_INTERNET_TRY_LATER = "Estou sem internet agora. Tente de novo daqui a pouco."
+    const val NEEDS_FAMILY = "Isso ainda não está pronto. Peça para alguém da família arrumar."
     const val COMING_SOON = "Isso ainda não está pronto. A família vai avisar quando estiver."
     const val SAY_CONNECTED = "Óculos conectados."
     const val SAY_DISCONNECTED = "Os óculos desligaram ou ficaram longe do telefone."
@@ -365,4 +366,27 @@ internal object SimpleTexts {
 object SimpleModeGate {
     fun hidesFamilyScreens(context: Context): Boolean =
         AppPrefs.Simple.enabled[context] && !SimpleModeSession.unlocked
+
+    /** Said instead of a setup screen when something only the family can fix is missing. */
+    fun sayNotReady(context: Context) {
+        GlassesQuestions.get(context).speaker.speak(SimpleTexts.NEEDS_FAMILY, languageTag = SimpleTexts.LANGUAGE, utteranceId = null)
+    }
+}
+
+/**
+ * Toast for screens and services that also run under her simple home. While simple mode is locked
+ * the (English, technical) message only goes to the log: she hears what matters instead.
+ */
+object QuietToast {
+    class Pending internal constructor(private val show: () -> Unit) {
+        fun show() = show.invoke()
+    }
+
+    fun makeText(context: Context, text: CharSequence?, duration: Int): Pending = Pending {
+        if (SimpleModeGate.hidesFamilyScreens(context)) android.util.Log.i("QuietToast", "Held back: $text")
+        else android.widget.Toast.makeText(context, text, duration).show()
+    }
+
+    fun makeText(context: Context, resId: Int, duration: Int): Pending =
+        makeText(context, context.getText(resId), duration)
 }

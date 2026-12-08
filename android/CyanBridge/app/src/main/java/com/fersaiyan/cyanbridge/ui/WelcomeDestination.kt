@@ -102,7 +102,7 @@ class WelcomeDestination : NavScreen() {
          * was turned on since (vision assistance is offered once).
          */
         fun isNeeded(context: Context): Boolean =
-            !isOnboardingCompleted(context) || VisionAssistancePreferences.shouldOffer(
+            !isOnboardingCompleted(context) || !com.fersaiyan.cyanbridge.simple.SimpleModeGate.hidesFamilyScreens(context) && VisionAssistancePreferences.shouldOffer(
                 context.visionAssistancePreferences(),
                 screenReaderRunning = ScreenReaderDetector.isRunning(context),
             )
