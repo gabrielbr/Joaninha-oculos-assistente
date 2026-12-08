@@ -80,6 +80,8 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
+import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -388,6 +390,7 @@ fun GlassesDashboardScreen(
                                         stringResource(Res.string.dashboard_show_advanced)
                                     },
                                     modifier = Modifier.weight(1f),
+                                    color = MaterialTheme.colorScheme.onSurface,
                                 )
                                 Spacer(Modifier.width(8.dp))
                                 Surface(
@@ -1624,6 +1627,18 @@ private fun AdvancedControls(
                                             }
                                         },
                                         label = { Text(label) },
+                                        // Selected: the dark pill and a check, so it stands out from
+                                        // the sand card without relying on colour alone.
+                                        leadingIcon = if (state.imageThumbnailQualitySdkValue == sdkValue) {
+                                            { Icon(Icons.Outlined.Check, contentDescription = null, modifier = Modifier.size(18.dp)) }
+                                        } else {
+                                            null
+                                        },
+                                        colors = FilterChipDefaults.filterChipColors(
+                                            selectedContainerColor = MaterialTheme.colorScheme.inverseSurface,
+                                            selectedLabelColor = MaterialTheme.colorScheme.inverseOnSurface,
+                                            selectedLeadingIconColor = MaterialTheme.colorScheme.inverseOnSurface,
+                                        ),
                                         modifier = Modifier
                                             .weight(1f)
                                             .heightIn(min = 48.dp)

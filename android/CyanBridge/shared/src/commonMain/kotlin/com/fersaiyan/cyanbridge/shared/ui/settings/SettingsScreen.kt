@@ -381,7 +381,8 @@ private fun QuickActionCard(
             Text(
                 actionLabel,
                 style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.primary,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurface,
             )
         }
     }
@@ -535,7 +536,7 @@ private fun ActionButton(
     ) {
         Text(
             text = label,
-            color = if (destructive) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
+            color = if (destructive) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface,
         )
     }
 }

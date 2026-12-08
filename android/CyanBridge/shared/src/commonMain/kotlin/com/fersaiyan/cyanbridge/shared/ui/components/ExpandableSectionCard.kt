@@ -100,16 +100,9 @@ fun ExpandableSectionCard(
                 )
                 Surface(
                     modifier = Modifier.size(40.dp),
-                    color = if (expanded) {
-                        MaterialTheme.colorScheme.primary
-                    } else {
-                        MaterialTheme.colorScheme.secondaryContainer
-                    },
-                    contentColor = if (expanded) {
-                        MaterialTheme.colorScheme.onPrimary
-                    } else {
-                        MaterialTheme.colorScheme.onSecondaryContainer
-                    },
+                    // Sand both ways: red is kept for a screen's one main action.
+                    color = MaterialTheme.colorScheme.secondaryContainer,
+                    contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
                     shape = RoundedCornerShape(badgeCorner),
                 ) {
                     Icon(
