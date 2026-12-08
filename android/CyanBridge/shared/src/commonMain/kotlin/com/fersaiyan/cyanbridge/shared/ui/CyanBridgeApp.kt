@@ -45,7 +45,7 @@ fun CyanBridgeApp(
     proSubscriptionState: ProSubscriptionUiState = ProSubscriptionUiState(),
     onProSubscriptionAction: (ProSubscriptionAction) -> String = ::unavailableProSubscriptionStatus,
     liveVideoSlot: @Composable () -> Unit = {},
-    hiddenDestinations: Set<AppDestination> = emptySet(),
+    hiddenDestinations: Set<AppDestination> = com.fersaiyan.cyanbridge.shared.ui.components.FAMILY_HIDDEN_TABS,
 ) {
     var currentDestination by remember(initialDestination) {
         mutableStateOf(initialDestination.takeUnless { it in hiddenDestinations } ?: AppDestination.GLASSES)

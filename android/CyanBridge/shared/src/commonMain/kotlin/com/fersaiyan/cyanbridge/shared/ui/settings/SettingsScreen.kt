@@ -205,13 +205,6 @@ fun SettingsScreen(
             ),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            item {
-                ProSubscriptionCard(
-                    isSubscribed = state.isProSubscribed,
-                    proPlan = state.proPlan,
-                    onClick = actions::openSubscription,
-                )
-            }
             if (state.meetingRecording) {
                 item {
                     MeetingRecordingBanner(
@@ -241,6 +234,25 @@ fun SettingsScreen(
                     testTag = "settings_language",
                 )
             }
+            // Chats and Plugins left the bottom bar (family tabs: Óculos, Mídia, Configurações).
+            item {
+                QuickActionCard(
+                    title = localizedDestinationLabel(AppDestination.CHATS),
+                    subtitle = stringResource(Res.string.settings_chats_description),
+                    actionLabel = stringResource(Res.string.action_open),
+                    onClick = { actions.onDestinationSelected(AppDestination.CHATS) },
+                    testTag = "settings_chats",
+                )
+            }
+            item {
+                QuickActionCard(
+                    title = localizedDestinationLabel(AppDestination.PLUGINS),
+                    subtitle = stringResource(Res.string.settings_plugins_description),
+                    actionLabel = stringResource(Res.string.action_open),
+                    onClick = { actions.onDestinationSelected(AppDestination.PLUGINS) },
+                    testTag = "settings_plugins",
+                )
+            }
             if (state.mediaSyncFlowAvailable) {
                 item {
                     var choosing by rememberSaveable { mutableStateOf(false) }
@@ -268,33 +280,6 @@ fun SettingsScreen(
             }
             item {
                 ExpandableSectionCard(
-                    title = stringResource(Res.string.settings_custom_ai_provider),
-                    expanded = SettingsSection.AI_AUTOMATION in expandedSections,
-                    onToggle = { onToggleSection(SettingsSection.AI_AUTOMATION) },
-                ) {
-                    AiAutomationContent(state, actions)
-                }
-            }
-            item {
-                ExpandableSectionCard(
-                    title = stringResource(Res.string.settings_memory_privacy),
-                    expanded = SettingsSection.MEMORY_PRIVACY in expandedSections,
-                    onToggle = { onToggleSection(SettingsSection.MEMORY_PRIVACY) },
-                ) {
-                    MemoryPrivacyContent(state, actions)
-                }
-            }
-            item {
-                ExpandableSectionCard(
-                    title = stringResource(Res.string.settings_transcripts),
-                    expanded = SettingsSection.TRANSCRIPTS in expandedSections,
-                    onToggle = { onToggleSection(SettingsSection.TRANSCRIPTS) },
-                ) {
-                    TranscriptsContent(state, actions)
-                }
-            }
-            item {
-                ExpandableSectionCard(
                     title = stringResource(Res.string.settings_data),
                     expanded = SettingsSection.DATA in expandedSections,
                     onToggle = { onToggleSection(SettingsSection.DATA) },
@@ -317,14 +302,7 @@ fun SettingsScreen(
                     expanded = SettingsSection.SUPPORT in expandedSections,
                     onToggle = { onToggleSection(SettingsSection.SUPPORT) },
                 ) {
-                    SupportContent(actions)
-                    // FAQ lives inside Support: description, send logs, then the questions.
-                    HorizontalDivider()
-                    Text(
-                        stringResource(Res.string.settings_faq),
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.SemiBold,
-                    )
+                    // Support keeps the questions a family member asks; debug logs left the screen.
                     FaqContent()
                 }
             }
@@ -371,110 +349,6 @@ private fun MeetingRecordingBanner(
 }
 
 @Composable
-private fun ProSubscriptionCard(
-    isSubscribed: Boolean,
-    proPlan: String,
-    onClick: () -> Unit,
-) {
-    Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .testTag("settings_subscription")
-            .clickable(onClick = onClick),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.tertiaryContainer,
-            contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
-        ),
-        shape = MaterialTheme.shapes.extraLarge,
-    ) {
-        Column(
-            modifier = Modifier.padding(20.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                // The parrot in halftone dots on its icon-dark tile.
-                Surface(
-                    modifier = Modifier.size(56.dp),
-                    color = Color(0xFF0D1114),
-                    shape = MaterialTheme.shapes.large,
-                ) {
-                    Box(contentAlignment = Alignment.Center) {
-                        AsciiAnimation(ParrotMiniScene, Modifier.width(52.dp))
-                    }
-                }
-                Spacer(Modifier.width(16.dp))
-                Column(
-                    modifier = Modifier.weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
-                ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        Text(
-                            text = stringResource(
-                                if (isSubscribed) {
-                                    Res.string.settings_pro_subscription_settings
-                                } else {
-                                    Res.string.settings_pro_subscription
-                                },
-                            ),
-                            modifier = Modifier.weight(1f),
-                            style = MaterialTheme.typography.titleLarge,
-                            fontWeight = FontWeight.Bold,
-                        )
-                        Surface(
-                            color = MaterialTheme.colorScheme.tertiary,
-                            contentColor = MaterialTheme.colorScheme.onTertiary,
-                            shape = MaterialTheme.shapes.large,
-                        ) {
-                            Text(
-                                text = stringResource(
-                                    if (isSubscribed) Res.string.settings_pro_active else Res.string.settings_pro_badge,
-                                ),
-                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                                style = MaterialTheme.typography.labelSmall,
-                                fontWeight = FontWeight.Bold,
-                            )
-                        }
-                    }
-                    Text(
-                        text = if (isSubscribed) {
-                            stringResource(Res.string.settings_current_plan, proPlan)
-                        } else {
-                            stringResource(Res.string.settings_unlock_premium)
-                        },
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onTertiaryContainer,
-                    )
-                }
-            }
-            Button(
-                onClick = onClick,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 52.dp),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.tertiary,
-                    contentColor = MaterialTheme.colorScheme.onTertiary,
-                ),
-                shapes = ButtonDefaults.shapes(),
-            ) {
-                Text(
-                    stringResource(
-                        if (isSubscribed) Res.string.settings_manage_subscription else Res.string.settings_view_plans,
-                    ),
-                )
-            }
-        }
-    }
-}
-
-@Composable
 private fun QuickActionCard(
     title: String,
     subtitle: String,
@@ -515,139 +389,7 @@ private fun QuickActionCard(
 
 @OptIn(ExperimentalResourceApi::class)
 @Composable
-private fun AiAutomationContent(state: SettingsUiState, actions: SettingsScreenActions) {
-    Text(
-        stringResource(
-            if (AgentProviderType.TASKER in state.availableProviders) {
-                Res.string.settings_provider_description
-            } else {
-                Res.string.settings_provider_description_no_tasker
-            },
-        ),
-        style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-    )
-    val selectedProvider = AgentProviderAvailability.effective(state.providerType, state.availableProviders)
-    // Pro without an active plan is not applied: the Pro benefits screen opens instead (the purchase switches to Pro).
-    val choose: (AgentProviderType) -> Unit = { type ->
-        if (type == AgentProviderType.PRO_SUBSCRIPTION && !state.isProSubscribed) actions.openSubscription()
-        else actions.setProviderType(type)
-    }
-    state.availableProviders.forEach { type ->
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(min = 48.dp)
-                .clickable { choose(type) }
-                .testTag("settings_provider_${type.name.lowercase()}"),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            RadioButton(
-                selected = selectedProvider == type,
-                onClick = { choose(type) },
-            )
-            Text(localizedProviderLabel(type), style = MaterialTheme.typography.bodyMedium)
-        }
-    }
-    if (state.taskerIntegrationsAvailable) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            OutlinedButton(
-                onClick = actions::openLocalModels,
-                modifier = Modifier
-                    .weight(1f)
-                    .testTag("settings_local_models"),
-                shapes = ButtonDefaults.shapes(),
-            ) {
-                Text(stringResource(Res.string.settings_configure_local_models))
-            }
-            OutlinedButton(
-                onClick = actions::openTaskerIntegrations,
-                modifier = Modifier
-                    .weight(1f)
-                    .testTag("settings_tasker_integrations"),
-                shapes = ButtonDefaults.shapes(),
-            ) {
-                Text("Tasker integrations")
-            }
-        }
-    } else {
-        OutlinedButton(
-            onClick = actions::openLocalModels,
-            modifier = Modifier.fillMaxWidth(),
-            shapes = ButtonDefaults.shapes(),
-        ) {
-            Text(stringResource(Res.string.settings_configure_local_models))
-        }
-    }
-    QuestionRoutingContent(state, actions)
-    Text(
-        text = stringResource(Res.string.image_questions_title),
-        style = MaterialTheme.typography.titleSmall,
-        fontWeight = FontWeight.SemiBold,
-    )
-    OutlinedTextField(
-        value = state.defaultImageQuestion,
-        onValueChange = actions::setDefaultImageQuestion,
-        label = { Text(stringResource(Res.string.default_image_question)) },
-        modifier = Modifier
-            .fillMaxWidth()
-            .testTag("default_image_question"),
-        minLines = 3,
-        maxLines = 6,
-    )
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .heightIn(min = 56.dp),
-        horizontalArrangement = Arrangement.End,
-    ) {
-        TextButton(onClick = actions::resetDefaultImageQuestion, shapes = ButtonDefaults.shapes()) {
-            Text(stringResource(Res.string.reset_default_image_question))
-        }
-    }
-}
-
-@OptIn(ExperimentalResourceApi::class)
-@Composable
-private fun QuestionRoutingContent(state: SettingsUiState, actions: SettingsScreenActions) {
-    if (state.questionRoutingAvailable) {
-        Text(
-            text = stringResource(Res.string.settings_question_routing_title),
-            style = MaterialTheme.typography.titleSmall,
-            fontWeight = FontWeight.SemiBold,
-        )
-        val modes = QuestionRoutingMode.entries.filter {
-            it != QuestionRoutingMode.SHADOW || state.shadowRoutingAvailable || state.questionRoutingMode == it
-        }
-        modes.forEach { mode ->
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 48.dp)
-                    .clickable { actions.setQuestionRoutingMode(mode) }
-                    .testTag("question_routing_${mode.name.lowercase()}"),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                RadioButton(
-                    selected = state.questionRoutingMode == mode,
-                    onClick = { actions.setQuestionRoutingMode(mode) },
-                )
-                Text(
-                    stringResource(
-                        when (mode) {
-                            QuestionRoutingMode.CLASSIC -> Res.string.settings_question_routing_classic
-                            QuestionRoutingMode.SHADOW -> Res.string.settings_question_routing_shadow
-                            QuestionRoutingMode.SMART -> Res.string.settings_question_routing_smart
-                        },
-                    ),
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-            }
-        }
-    }
+private fun VoiceProfileContent(state: SettingsUiState, actions: SettingsScreenActions) {
     if (!state.voiceProfileAvailable) return
     Text(
         text = stringResource(Res.string.settings_voice_profile_title),
@@ -719,57 +461,6 @@ private fun QuestionRoutingContent(state: SettingsUiState, actions: SettingsScre
 }
 
 @Composable
-private fun MemoryPrivacyContent(state: SettingsUiState, actions: SettingsScreenActions) {
-    Text(
-        text = buildString {
-            append(
-                stringResource(
-                    Res.string.settings_vault_status,
-                    stringResource(
-                        if (state.vaultLocked) Res.string.settings_vault_locked else Res.string.settings_vault_unlocked,
-                    ),
-                ),
-            )
-            if (state.vaultRequiresPassphrase) {
-                append(' ')
-                append(stringResource(Res.string.settings_passphrase_required))
-            }
-        },
-        style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-    )
-    if (state.vaultLocked) {
-        ActionButton(stringResource(Res.string.settings_unlock_vault), actions::unlockVault)
-    } else {
-        ActionButton(stringResource(Res.string.settings_lock_vault), actions::lockVault)
-    }
-    ActionButton(stringResource(Res.string.settings_set_vault_passphrase), actions::setVaultPassphrase)
-    ActionButton(stringResource(Res.string.settings_clear_vault_passphrase), actions::clearVaultPassphrase)
-    ActionButton(stringResource(Res.string.settings_reset_memory_vault), actions::resetVault, destructive = true)
-    HorizontalDivider()
-    ActionButton(stringResource(Res.string.settings_delete_passive_ocr), actions::deletePassiveCapture, destructive = true)
-}
-
-@Composable
-private fun TranscriptsContent(state: SettingsUiState, actions: SettingsScreenActions) {
-    SwitchRow(
-        label = stringResource(Res.string.settings_store_transcripts),
-        checked = state.transcriptStorageEnabled,
-        onCheckedChange = actions::setTranscriptStorageEnabled,
-    )
-    SwitchRow(
-        label = stringResource(Res.string.settings_redact_names),
-        checked = state.redactNamesEnabled,
-        onCheckedChange = actions::setRedactNamesEnabled,
-    )
-    SwitchRow(
-        stringResource(Res.string.settings_full_transcription_exports),
-        state.includeFullTranscriptionInExports,
-        onCheckedChange = actions::setIncludeFullTranscriptionEnabled,
-    )
-}
-
-@Composable
 private fun DataContent(actions: SettingsScreenActions) {
     Text(
         text = stringResource(Res.string.settings_data_description),
@@ -778,10 +469,6 @@ private fun DataContent(actions: SettingsScreenActions) {
     )
     ActionButton(stringResource(Res.string.settings_export_local_data), actions::exportLocalData)
     ActionButton(stringResource(Res.string.settings_import_local_data), actions::importLocalData)
-    HorizontalDivider()
-    Text("Import AI conversation history", style = MaterialTheme.typography.titleSmall)
-    ActionButton("Import ChatGPT data", actions::importChatGptData)
-    ActionButton("Import Claude data", actions::importClaudeData)
     ActionButton(stringResource(Res.string.settings_clear_local_data), actions::clearLocalData, destructive = true)
 }
 
@@ -810,25 +497,14 @@ private fun AccessibilityContent(state: SettingsUiState, actions: SettingsScreen
         }
         Switch(checked = state.visionAssistanceEnabled, onCheckedChange = null)
     }
-}
-
-@Composable
-private fun SupportContent(actions: SettingsScreenActions) {
-    Text(
-        text = stringResource(Res.string.settings_support_description),
-        style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-    )
-    ActionButton(stringResource(Res.string.settings_send_debug_logs), actions::sendDebugLogs)
+    // Her voice profile: re-record it, or answer only her voice.
+    VoiceProfileContent(state, actions)
 }
 
 @Composable
 private fun FaqContent() {
     val items = listOf(
-        stringResource(Res.string.settings_faq_local_models_question) to stringResource(Res.string.settings_faq_local_models_answer),
-        stringResource(Res.string.settings_faq_subscription_question) to stringResource(Res.string.settings_faq_subscription_answer),
         stringResource(Res.string.settings_faq_data_question) to stringResource(Res.string.settings_faq_data_answer),
-        stringResource(Res.string.settings_faq_source_question) to stringResource(Res.string.settings_faq_source_answer),
     )
     items.forEach { (question, answer) ->
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -839,55 +515,6 @@ private fun FaqContent() {
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-    }
-}
-
-@Composable
-private fun SettingRow(
-    label: String,
-    subtitle: String? = null,
-    trailing: @Composable () -> Unit,
-) {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(modifier = Modifier.weight(1f)) {
-            Text(label, style = MaterialTheme.typography.bodyMedium)
-            subtitle?.let {
-                Text(
-                    it,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-        }
-        trailing()
-    }
-}
-
-@Composable
-private fun SwitchRow(
-    label: String,
-    checked: Boolean,
-    enabled: Boolean = true,
-    onCheckedChange: (Boolean) -> Unit,
-) {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(
-            text = label,
-            modifier = Modifier.weight(1f),
-            style = MaterialTheme.typography.bodyMedium,
-            color = if (enabled) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        Switch(
-            checked = checked,
-            onCheckedChange = onCheckedChange,
-            enabled = enabled,
-        )
     }
 }
 

@@ -39,7 +39,7 @@ fun ConnectedChoiceRow(
 
 /**
  * One option of a [ConnectedChoiceRow]: the outer corners are round, the inner ones square, and
- * the selected option morphs to a full pill (primary) and the others stay tonal (secondary
+ * the selected option morphs to a full pill (inverse surface) and the others stay tonal (secondary
  * container). Screen readers hear a radio button ("selected" /
  * "not selected"), like the segmented buttons before. At least 48 dp tall.
  */
@@ -65,9 +65,13 @@ fun ConnectedChoiceButton(
         // A tinted container for the unselected options, so every option stays visible as a
         // button on card surfaces and in the high-contrast scheme (where surfaces are flat white
         // or black and Material's default unselected surfaceContainer would vanish).
+        // The selected option is the strong neutral (inverse surface), not the brand red: red is kept
+        // for the one main action on a screen. It also turns into a pill, so colour is never alone.
         colors = ToggleButtonDefaults.colors(
             containerColor = MaterialTheme.colorScheme.secondaryContainer,
             contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+            checkedContainerColor = MaterialTheme.colorScheme.inverseSurface,
+            checkedContentColor = MaterialTheme.colorScheme.inverseOnSurface,
         ),
         modifier = Modifier
             .semantics {

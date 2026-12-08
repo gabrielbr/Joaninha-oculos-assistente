@@ -1,6 +1,13 @@
 # Changelog
 
 ## Unreleased
+- App v0.1.9: **a calmer full app behind Família.** It now uses the Joaninha colours and name throughout, and it is less cluttered:
+  - no Pro or paid features, and no power-user settings (AI provider, memory privacy, transcripts, debug logs);
+  - on the glasses screen, no moving drawing at the top, one red button at most, and the assistant controls folded into one row;
+  - the bottom bar keeps Óculos, Mídia and Configurações; Conversas and Plugins open from Configurações;
+  - her voice profile is now under Configurações → Acessibilidade.
+
+  Settings already saved stay as they were, and her questions still go to Gemini.
 - App v0.1.8: **Preparar o Joaninha**, a new first-time setup that replaces the old CyanBridge welcome screens. A family member goes through 8 short steps in Portuguese, in the Joaninha colours:
   1. a welcome screen;
   2. the glasses;

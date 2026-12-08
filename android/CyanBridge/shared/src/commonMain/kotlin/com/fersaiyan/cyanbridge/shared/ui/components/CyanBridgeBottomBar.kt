@@ -17,13 +17,17 @@ import com.fersaiyan.cyanbridge.shared.ui.localizedDestinationLabel
  * its colors no longer change between tabs. Items keep the tab role and the visible label, which
  * TalkBack and VoiceOver read; icons are decorative.
  */
+/** Tabs left out of the family bar; they stay reachable from Configurações. */
+val FAMILY_HIDDEN_TABS: Set<AppDestination> = setOf(AppDestination.CHATS, AppDestination.PLUGINS)
+
 @Composable
 fun CyanBridgeBottomBar(
     selected: AppDestination,
     onSelect: (AppDestination) -> Unit,
     modifier: Modifier = Modifier,
-    // Tabs the host does not offer (iOS hides Plugins).
-    hiddenDestinations: Set<AppDestination> = emptySet(),
+    // Tabs the host does not offer. Joaninha keeps Óculos, Mídia and Configurações; Chats and
+    // Plugins open from rows in Configurações.
+    hiddenDestinations: Set<AppDestination> = FAMILY_HIDDEN_TABS,
 ) {
     val colors = ShortNavigationBarItemDefaults.colors(
         selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer,

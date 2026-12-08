@@ -58,19 +58,15 @@ class SettingsScreenTest {
         }
 
         composeRule.onNodeWithTag("settings_appearance").performClick()
-        composeRule.onNodeWithText("Custom AI provider").performClick()
-        composeRule.onNodeWithText("Configure Local Agent planning, phone-control safety, and local models from its Native Plugins card.")
-            .assertTextContains("Native Plugins")
+        composeRule.onNodeWithText("Data").performClick()
+        composeRule.onNodeWithText("Export local data").assertExists()
+        // The family settings carry no Pro, AI-provider, memory or transcript sections.
+        composeRule.onAllNodesWithText("Custom AI provider").assertCountEquals(0)
+        composeRule.onAllNodesWithText("Memory Privacy").assertCountEquals(0)
 
         composeRule.runOnIdle {
             assertEquals(1, appearanceOpens)
-            assertEquals(setOf(SettingsSection.AI_AUTOMATION), expanded)
+            assertEquals(setOf(SettingsSection.DATA), expanded)
         }
-
-        composeRule.onNodeWithText("Memory Privacy").performClick()
-        composeRule.onAllNodesWithText("Screen OCR retention (days)").assertCountEquals(0)
-        composeRule.onNodeWithText("Data").performClick()
-        composeRule.onNodeWithText("Import ChatGPT data").assertExists()
-        composeRule.onNodeWithText("Import Claude data").assertExists()
     }
 }
