@@ -33,6 +33,13 @@ _Last updated: v0.1.11+12._
   - On a phone without a screen lock, the message asks to turn one on.
 - [ ] **Dark mode:** the amber status card no longer glares.
 
+## New in v0.1.12
+- [ ] **Another server in setup:** on the home Wi-Fi, type the computer's address (Ollama: port 11434). Does Procurar no servidor list its models, with one that reads photos picked?
+- [ ] **A wrong address**, and the phone on mobile data: is "Não encontrei o servidor" shown?
+- [ ] **With a local model that reads photos:** "O que tem aqui?", a prescription and a boleto. Are the answers good enough for testing, and how long do they take?
+- [ ] **Família → Escolher o modelo:** the list shows the server's models, and picking one is used on the next question.
+- [ ] **Back to Gemini:** Família → Configurar a chave do Gemini switches every question back.
+
 ## Meus remédios
 - [ ] **Ler uma receita with 3 or 4 medicines:**
   - Does she hear "Remédio 2 de 4" and see it under the dots?

@@ -82,10 +82,14 @@ internal object FamilyArea {
     }
 
     private fun menu(activity: Activity) {
-        val keyLabel = if (GeminiSetup.isConfigured(activity)) Texts.GEMINI_KEY_CHANGE else Texts.GEMINI_KEY_SET
+        val ready = GeminiSetup.isConfigured(activity)
+        val gemini = GeminiSetup.usesGemini(activity)
+        val keyLabel = if (ready && gemini) Texts.GEMINI_KEY_CHANGE else Texts.GEMINI_KEY_SET
+        val serverLabel = if (ready && !gemini) Texts.SERVER_CHANGE else Texts.SERVER_SET
         val entries = listOf(
             keyLabel to { geminiKey(activity) },
-            Texts.GEMINI_MODEL to { geminiModel(activity) },
+            serverLabel to { server(activity) },
+            Texts.MODEL to { chooseModel(activity) },
             Texts.MEDICINES to { medicines(activity) },
             Texts.BILLS to { bills(activity) },
             Texts.VOICE_SPEED to { voiceSpeed(activity) },
@@ -206,20 +210,93 @@ internal object FamilyArea {
         )
     }
 
-    /** The model name is a setting: Google renames and retires models often. */
-    private fun geminiModel(activity: Activity) {
+    /**
+     * Another OpenAI-compatible server (a computer at home running Ollama, LM Studio…), for testing without paying
+     * for Gemini: address, then an optional key, then one of the models the server lists.
+     */
+    private fun server(activity: Activity) {
+        val current = GeminiSetup.currentServer(activity).takeUnless { GeminiSetup.usesGemini(activity) }.orEmpty()
         ExpressiveDialogs.textInput(
             activity = activity,
-            title = Texts.GEMINI_MODEL,
-            message = Texts.GEMINI_MODEL_HELP,
-            initialText = GeminiSetup.currentModel(activity).ifBlank { GeminiSetup.FALLBACK_MODEL },
-            confirmLabel = Texts.SAVE,
+            title = Texts.SERVER_TITLE,
+            message = Texts.SERVER_HELP,
+            initialText = current,
+            label = Texts.SERVER_ADDRESS,
+            keyboardType = KeyboardType.Uri,
+            confirmLabel = Texts.NEXT,
             dismiss = ExpressiveDialogs.Action(Texts.CANCEL),
-            onConfirm = { model ->
-                if (model.isBlank()) return@textInput Texts.GEMINI_MODEL_EMPTY
-                GeminiSetup.setModel(activity, model)
+            onConfirm = { address ->
+                if (GeminiSetup.serverCandidates(address).isEmpty()) return@textInput Texts.SERVER_ADDRESS_EMPTY
+                activity.window.decorView.post { serverKey(activity, address.trim(), keepKey = current.isNotEmpty()) }
                 null
             },
+        )
+    }
+
+    private fun serverKey(activity: Activity, address: String, keepKey: Boolean) {
+        ExpressiveDialogs.textInput(
+            activity = activity,
+            title = Texts.SERVER_KEY_TITLE,
+            message = Texts.SERVER_KEY_HELP,
+            initialText = if (keepKey) GeminiSetup.currentKey(activity) else "",
+            label = Texts.GEMINI_KEY_LABEL,
+            keyboardType = KeyboardType.Password,
+            confirmLabel = Texts.FIND_MODELS,
+            dismiss = ExpressiveDialogs.Action(Texts.CANCEL),
+            onConfirm = { key ->
+                val scope = (activity as? ComponentActivity)?.lifecycleScope ?: return@textInput null
+                scope.launch {
+                    val listed = GeminiSetup.listServerModels(address, key)
+                    pickModel(activity, listed) { base, model ->
+                        GeminiSetup.saveServer(activity, base, key, model)
+                        ExpressiveDialogs.alert(activity, title = Texts.SERVER_TITLE, message = Texts.serverReady(model), confirm = ExpressiveDialogs.Action(Texts.OK))
+                    }
+                }
+                null
+            },
+        )
+    }
+
+    /** The models of the server in use now (Gemini or another); picking one switches to it. */
+    private fun chooseModel(activity: Activity) {
+        if (!GeminiSetup.isConfigured(activity)) {
+            ExpressiveDialogs.alert(activity, title = Texts.MODEL, message = Texts.MODEL_NO_SERVER, confirm = ExpressiveDialogs.Action(Texts.OK))
+            return
+        }
+        val scope = (activity as? ComponentActivity)?.lifecycleScope ?: return
+        scope.launch {
+            pickModel(activity, GeminiSetup.listCurrentModels(activity), current = GeminiSetup.currentModel(activity)) { _, model ->
+                GeminiSetup.setModel(activity, model)
+            }
+        }
+    }
+
+    /** Shows what the server answered: its models to pick from, or why it could not list them. */
+    private fun pickModel(
+        activity: Activity,
+        listed: GeminiSetup.ServerModels,
+        current: String = "",
+        onPicked: (base: String, model: String) -> Unit,
+    ) {
+        val problem = when (listed) {
+            is GeminiSetup.ServerModels.Ok -> if (listed.ids.isEmpty()) Texts.SERVER_NO_MODELS else null
+            GeminiSetup.ServerModels.NeedsKey -> Texts.SERVER_NEEDS_KEY
+            GeminiSetup.ServerModels.Unreachable -> Texts.SERVER_UNREACHABLE
+            GeminiSetup.ServerModels.BadAddress -> Texts.SERVER_ADDRESS_EMPTY
+            is GeminiSetup.ServerModels.Failed -> Texts.SERVER_FAILED + " (" + listed.detail + ")"
+        }
+        if (problem != null || listed !is GeminiSetup.ServerModels.Ok) {
+            ExpressiveDialogs.alert(activity, title = Texts.MODEL, message = problem, confirm = ExpressiveDialogs.Action(Texts.OK))
+            return
+        }
+        ExpressiveDialogs.singleChoice(
+            activity = activity,
+            title = Texts.MODEL,
+            items = listed.ids,
+            initialIndex = listed.ids.indexOf(current.ifBlank { GeminiSetup.suggestModel(listed.ids).orEmpty() }).coerceAtLeast(0),
+            confirm = Texts.USE,
+            dismiss = ExpressiveDialogs.Action(Texts.CANCEL),
+            onChosen = { index -> onPicked(listed.base, listed.ids[index]) },
         )
     }
 
@@ -261,9 +338,26 @@ internal object FamilyArea {
         const val GEMINI_BAD_KEY = "O Google recusou essa chave. Confira se ela foi copiada inteira."
         const val GEMINI_OFFLINE = "Sem internet. Conecte e tente de novo."
         const val GEMINI_FAILED = "Não consegui falar com o Google agora."
-        const val GEMINI_MODEL = "Modelo do Gemini"
-        const val GEMINI_MODEL_HELP = "Normalmente não precisa mudar. Use o nome do modelo, por exemplo gemini-flash-latest."
-        const val GEMINI_MODEL_EMPTY = "Digite o nome do modelo"
+        const val MODEL = "Escolher o modelo"
+        const val MODEL_NO_SERVER = "Primeiro configure a chave do Gemini ou outro servidor."
+        const val SERVER_SET = "Usar outro servidor"
+        const val SERVER_CHANGE = "Trocar o servidor"
+        const val SERVER_TITLE = "Outro servidor"
+        const val SERVER_HELP =
+            "Qualquer servidor compatível com a API da OpenAI, como Ollama ou LM Studio num computador da casa. " +
+                "Digite o endereço, por exemplo 192.168.0.10:11434. Para ler fotos, o modelo precisa aceitar imagens."
+        const val SERVER_ADDRESS = "Endereço do servidor"
+        const val SERVER_ADDRESS_EMPTY = "Digite o endereço, por exemplo 192.168.0.10:11434"
+        const val SERVER_KEY_TITLE = "Chave do servidor"
+        const val SERVER_KEY_HELP = "Se o servidor pede uma chave, cole aqui. Se não pede, deixe em branco."
+        const val SERVER_NEEDS_KEY = "O servidor pediu uma chave, ou recusou a que foi digitada."
+        const val SERVER_UNREACHABLE = "Não encontrei o servidor. Confira o endereço e se o celular está na mesma rede."
+        const val SERVER_FAILED = "O servidor respondeu, mas não mostrou os modelos."
+        const val SERVER_NO_MODELS = "O servidor não tem nenhum modelo instalado."
+        const val FIND_MODELS = "Procurar modelos"
+        const val NEXT = "Continuar"
+        const val USE = "Usar"
+        fun serverReady(model: String) = "Pronto. As perguntas agora vão para $model, no outro servidor."
         const val OK = "OK"
         fun geminiReady(model: String) = "Pronto. As perguntas agora vão para o Gemini ($model)."
         const val VOICE_SPEED = "Velocidade da voz"

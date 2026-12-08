@@ -1,6 +1,11 @@
 # Changelog
 
 ## Unreleased
+- App v0.1.12: **another AI server, for testing without paying for Gemini.**
+  - Setup step 5 is now **Quem responde**. Choose "Gemini, do Google" (as before) or "Outro servidor, para testes".
+  - For another server, type its address (for example a computer at home running Ollama or LM Studio, `192.168.0.10:11434`) and a key only if it asks for one. **Procurar no servidor** lists what the server can answer with; one that reads photos is already picked. **Usar este** saves it.
+  - In Família: **Usar outro servidor** does the same. **Escolher o modelo** now lists the models of the server in use, Gemini included, instead of asking you to type a name.
+  - Remédios and Contas need a model that reads photos. Gemini stays the recommended choice for her.
 - App v0.1.11: **the rest of the review**.
   - After an answer, a calm **Ouvir de novo** button stays on her home for 3 minutes. It repeats the answer without a new photo.
   - When Joaninha can't remind her of a bill (no due date, no payee, or already due), it now says why and asks her to have the family check. Before, it went quiet.

@@ -56,6 +56,7 @@ import com.fersaiyan.cyanbridge.R
 import com.fersaiyan.cyanbridge.shared.ui.onboarding.VoiceEnrollmentPhase
 import com.fersaiyan.cyanbridge.shared.ui.onboarding.VoiceEnrollmentMessage
 import com.fersaiyan.cyanbridge.shared.ui.onboarding.VoiceEnrollmentUiState
+import com.fersaiyan.cyanbridge.simple.GeminiSetup
 import com.fersaiyan.cyanbridge.simple.JoaninhaTheme
 import com.fersaiyan.cyanbridge.simple.LocalJoaninhaExtras
 import com.fersaiyan.cyanbridge.ui.voiceprofile.VoiceEnrollmentViewModel
@@ -71,6 +72,8 @@ internal interface SetupActions {
     fun allowExactAlarms()
     fun allowBattery()
     fun saveKey(key: String)
+    fun findOnServer(address: String, key: String)
+    fun saveServer(base: String, key: String, model: String)
     fun savePin(pin: String): Boolean
     fun allowMicrophoneForVoice()
     fun record()
@@ -88,6 +91,18 @@ internal sealed interface KeyCheck {
     data object Failed : KeyCheck
 }
 
+/** Another OpenAI-compatible server: asking it for its list, then the one the family picked. */
+internal sealed interface ServerCheck {
+    data object Idle : ServerCheck
+    data object Checking : ServerCheck
+    data class Listed(val base: String, val ids: List<String>) : ServerCheck
+    data object NeedsKey : ServerCheck
+    data object Unreachable : ServerCheck
+    data object BadAddress : ServerCheck
+    data object Failed : ServerCheck
+    data object Empty : ServerCheck
+}
+
 internal data class SetupState(
     val bluetooth: Boolean = false,
     val microphone: Boolean = false,
@@ -99,6 +114,11 @@ internal data class SetupState(
     val speechRate: Float = 0.85f,
     val herVoice: Boolean = false,
     val keyCheck: KeyCheck = KeyCheck.Idle,
+    /** False while questions go to another server instead of Gemini. */
+    val usesGemini: Boolean = true,
+    /** What the other server answers with, when [usesGemini] is false. */
+    val serverModel: String = "",
+    val serverCheck: ServerCheck = ServerCheck.Idle,
 ) {
     val remindersReady get() = microphone && notifications && exactAlarms && battery
 
@@ -207,9 +227,36 @@ private fun Permissions(state: SetupState, actions: SetupActions) = StepFrame(
 
 @Composable
 private fun GeminiKey(state: SetupState, actions: SetupActions) {
+    // Gemini is the default; another server is for testing without paying for Gemini.
+    var gemini by rememberSaveable { mutableStateOf(!(state.geminiReady && !state.usesGemini)) }
+    if (gemini) GeminiChoice(state, actions, onServer = { gemini = false })
+    else ServerChoice(state, actions, onGemini = { gemini = true })
+}
+
+/** Gemini or another server: two radio rows at the top of the step. */
+@Composable
+private fun AiChoice(gemini: Boolean, onGemini: () -> Unit, onServer: () -> Unit) {
+    Column(Modifier.selectableGroup()) {
+        listOf(SetupTexts.AI_GEMINI to true, SetupTexts.AI_SERVER to false).forEach { (label, isGemini) ->
+            Row(
+                Modifier.fillMaxWidth().heightIn(min = 64.dp)
+                    .selectable(selected = gemini == isGemini, role = Role.RadioButton) { if (isGemini) onGemini() else onServer() },
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                RadioButton(selected = gemini == isGemini, onClick = null)
+                Spacer(Modifier.size(12.dp))
+                Text(label, fontSize = 22.sp)
+            }
+        }
+    }
+}
+
+@Composable
+private fun GeminiChoice(state: SetupState, actions: SetupActions, onServer: () -> Unit) {
     var key by rememberSaveable { mutableStateOf("") }
     val checking = state.keyCheck == KeyCheck.Checking
-    val ready = state.geminiReady && key.isBlank()
+    val saved = state.geminiReady && state.usesGemini
+    val ready = saved && key.isBlank()
     StepFrame(
         step = 4,
         title = SetupTexts.KEY_TITLE,
@@ -221,11 +268,12 @@ private fun GeminiKey(state: SetupState, actions: SetupActions) {
         other = if (ready) null else SetupTexts.LATER to actions::next,
         onBack = actions::back,
     ) {
-        if (state.geminiReady) StatusRow(SetupTexts.KEY_READY_LABEL, SetupTexts.KEY_READY_WHY, done = true)
+        AiChoice(gemini = true, onGemini = {}, onServer = onServer)
+        if (saved) StatusRow(SetupTexts.KEY_READY_LABEL, SetupTexts.KEY_READY_WHY, done = true)
         OutlinedTextField(
             value = key,
             onValueChange = { key = it },
-            label = { Text(if (state.geminiReady) SetupTexts.KEY_CHANGE_LABEL else SetupTexts.KEY_LABEL) },
+            label = { Text(if (saved) SetupTexts.KEY_CHANGE_LABEL else SetupTexts.KEY_LABEL) },
             singleLine = true,
             visualTransformation = PasswordVisualTransformation(),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
@@ -245,6 +293,89 @@ private fun GeminiKey(state: SetupState, actions: SetupActions) {
         }
         // A key that just worked is cleared from the field, so the step shows it as saved.
         androidx.compose.runtime.LaunchedEffect(state.keyCheck) { if (state.keyCheck is KeyCheck.Ready) key = "" }
+    }
+}
+
+/**
+ * Another OpenAI-compatible server: address and an optional key, "Procurar no servidor" lists what it can
+ * answer with, the family picks one and "Usar este" saves it. A saved server shows as done with Continuar.
+ */
+@Composable
+private fun ServerChoice(state: SetupState, actions: SetupActions, onGemini: () -> Unit) {
+    var address by rememberSaveable { mutableStateOf("") }
+    var key by rememberSaveable { mutableStateOf("") }
+    var picked by rememberSaveable { mutableStateOf("") }
+    val check = state.serverCheck
+    val listed = check as? ServerCheck.Listed
+    val saved = state.geminiReady && !state.usesGemini
+    val ready = saved && listed == null && address.isBlank()
+    // Defaults over questions: one that reads photos is picked already; the family can change it.
+    val choice = listed?.let { picked.takeIf(it.ids::contains) ?: GeminiSetup.suggestModel(it.ids) }
+    StepFrame(
+        step = 4,
+        title = SetupTexts.KEY_TITLE,
+        body = SetupTexts.SERVER_BODY,
+        main = when {
+            ready -> SetupTexts.CONTINUE to actions::next
+            listed != null && choice != null -> SetupTexts.USE_THIS to { actions.saveServer(listed.base, key, choice) }
+            else -> SetupTexts.FIND_ON_SERVER to { if (check != ServerCheck.Checking) actions.findOnServer(address, key) }
+        },
+        other = if (ready) null else SetupTexts.LATER to actions::next,
+        onBack = actions::back,
+    ) {
+        AiChoice(gemini = false, onGemini = onGemini, onServer = {})
+        if (saved && listed == null) StatusRow(SetupTexts.SERVER_READY_LABEL, SetupTexts.serverReady(state.serverModel), done = true)
+        OutlinedTextField(
+            value = address,
+            onValueChange = { address = it },
+            label = { Text(SetupTexts.SERVER_ADDRESS_LABEL) },
+            singleLine = true,
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
+            textStyle = MaterialTheme.typography.bodyLarge.copy(fontSize = 20.sp),
+            modifier = Modifier.fillMaxWidth(),
+        )
+        OutlinedTextField(
+            value = key,
+            onValueChange = { key = it },
+            label = { Text(SetupTexts.SERVER_KEY_LABEL) },
+            singleLine = true,
+            visualTransformation = PasswordVisualTransformation(),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+            textStyle = MaterialTheme.typography.bodyLarge.copy(fontSize = 20.sp),
+            modifier = Modifier.fillMaxWidth(),
+        )
+        val message = when (check) {
+            ServerCheck.Idle, is ServerCheck.Listed -> null
+            ServerCheck.Checking -> SetupTexts.SERVER_CHECKING
+            ServerCheck.NeedsKey -> SetupTexts.SERVER_NEEDS_KEY
+            ServerCheck.Unreachable -> SetupTexts.SERVER_UNREACHABLE
+            ServerCheck.BadAddress -> SetupTexts.SERVER_BAD_ADDRESS
+            ServerCheck.Failed -> SetupTexts.SERVER_FAILED
+            ServerCheck.Empty -> SetupTexts.SERVER_EMPTY
+        }
+        if (message != null) {
+            Text(message, fontSize = 20.sp, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+        }
+        if (listed != null) {
+            Text(SetupTexts.SERVER_PICK, style = MaterialTheme.typography.titleLarge)
+            Column(Modifier.selectableGroup()) {
+                listed.ids.forEach { id ->
+                    Row(
+                        Modifier.fillMaxWidth().heightIn(min = 56.dp)
+                            .selectable(selected = id == choice, role = Role.RadioButton) { picked = id },
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        RadioButton(selected = id == choice, onClick = null)
+                        Spacer(Modifier.size(12.dp))
+                        Text(id, fontSize = 20.sp)
+                    }
+                }
+            }
+        }
+        // Once saved, the fields clear so the step shows the server as done.
+        androidx.compose.runtime.LaunchedEffect(state.serverModel, state.usesGemini) {
+            if (saved && listed == null) { address = ""; key = ""; picked = "" }
+        }
     }
 }
 
@@ -359,7 +490,15 @@ private fun HandOver(state: SetupState, voiceDone: Boolean, actions: SetupAction
 ) {
     StatusRow(SetupTexts.BLUETOOTH, if (state.bluetooth) SetupTexts.READY else SetupTexts.MISSING_GLASSES, state.bluetooth)
     StatusRow(SetupTexts.PERMISSIONS_TITLE, if (state.remindersReady) SetupTexts.READY else SetupTexts.MISSING_REMINDERS, state.remindersReady)
-    StatusRow(SetupTexts.KEY_TITLE, if (state.geminiReady) SetupTexts.READY else SetupTexts.MISSING_KEY, state.geminiReady)
+    StatusRow(
+        SetupTexts.KEY_TITLE,
+        when {
+            !state.geminiReady -> SetupTexts.MISSING_KEY
+            state.usesGemini -> SetupTexts.READY
+            else -> SetupTexts.serverReady(state.serverModel)
+        },
+        state.geminiReady,
+    )
     StatusRow(SetupTexts.PIN_TITLE, if (state.pinSet) SetupTexts.READY else SetupTexts.MISSING_PIN, state.pinSet)
     StatusRow(SetupTexts.HER_VOICE, if (voiceDone) SetupTexts.VOICE_READY else SetupTexts.MISSING_VOICE, voiceDone)
 }

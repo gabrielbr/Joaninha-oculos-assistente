@@ -19,8 +19,8 @@ flowchart TD
   g -- Procurar os óculos --> scan[Scanner] -- connected --> g
   g --> v[3 Voz<br/>speed + sample]
   v --> p[4 Lembretes e avisos<br/>microphone, notifications, alarms, battery]
-  p --> k[5 Chave do Gemini]
-  k -- key checked --> k
+  p --> k[5 Quem responde<br/>Gemini key, or another server]
+  k -- key checked / server listed --> k
   k --> pin[6 PIN da família]
   pin --> me[7 A voz dela<br/>3 phrases, she repeats]
   me --> h[8 Entregar<br/>summary of anything missing]
@@ -36,7 +36,7 @@ flowchart TD
 | 2 | Óculos | Procurar os óculos (asks for Bluetooth first) | Continuar | Bluetooth refused: say why it is needed, button opens the app's settings |
 | 3 | Voz: three speeds, plays a sample | Ouvir um exemplo | Continuar | No glasses audio: sample plays on the phone; text says to check the glasses volume |
 | 4 | Lembretes e avisos: a row per permission, each with why | Continuar | Permitir (per row) | Each row shows "Pronto" when granted; refreshed when coming back from Settings |
-| 5 | Chave do Gemini: paste field | Verificar e salvar | Depois | Checking (spinner text), Ready (model named), bad key, offline. Input is kept on error |
+| 5 | Quem responde (since v0.1.12): two radio rows, Gemini or "Outro servidor, para testes". Gemini: paste field. Other server: address, optional key, then the list the server offers, one that reads photos already picked | Verificar e salvar (Gemini) · Procurar no servidor, then Usar este (server) · Continuar once saved | Fazer depois | Gemini: checking, ready (model named), bad key, offline. Server: searching, needs a key, not found (same network?), bad address, empty list, saved ("As perguntas vão para …"). Input is kept on error |
 | 6 | PIN da família: 4+ digits | Salvar o PIN | — | Too short: inline message. Already set: "PIN já criado", Continuar |
 | 7 | A voz dela: since v0.1.10 in the same frame as the other steps. Three phrases she will really say ("Joaninha, o que tem aqui na minha frente?"…), a done row per phrase, results in words | Permitir o microfone / Concordar e gravar / Gravar a frase / Parar de gravar / Continuar | Pular por agora | Listening, conferindo, too short, too loud, sounded different, didn't record, done |
 | 8 | Entregar: what's ready and what's missing, in plain words | Entregar para ela | Voltar | Missing key: "Remédios e Contas vão pedir a família" |

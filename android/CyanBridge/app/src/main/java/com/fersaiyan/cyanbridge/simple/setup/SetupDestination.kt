@@ -98,6 +98,8 @@ class SetupDestination : NavScreen() {
             exactAlarms = Build.VERSION.SDK_INT < Build.VERSION_CODES.S || alarms.canScheduleExactAlarms(),
             battery = power.isIgnoringBatteryOptimizations(packageName),
             geminiReady = GeminiSetup.isConfigured(this),
+            usesGemini = GeminiSetup.usesGemini(this),
+            serverModel = GeminiSetup.currentModel(this),
             pinSet = AppPrefs.Simple.caregiverPin[this].isNotEmpty(),
             speechRate = AppPrefs.Simple.speechRate[this],
             herVoice = VoiceProfile.isEnrolled(this),
@@ -157,6 +159,27 @@ class SetupDestination : NavScreen() {
                 refresh()
                 state = state.copy(keyCheck = check)
             }
+        }
+
+        override fun findOnServer(address: String, key: String) {
+            state = state.copy(serverCheck = ServerCheck.Checking)
+            lifecycleScope.launch {
+                val check = when (val listed = GeminiSetup.listServerModels(address, key)) {
+                    is GeminiSetup.ServerModels.Ok ->
+                        if (listed.ids.isEmpty()) ServerCheck.Empty else ServerCheck.Listed(listed.base, listed.ids)
+                    GeminiSetup.ServerModels.NeedsKey -> ServerCheck.NeedsKey
+                    GeminiSetup.ServerModels.Unreachable -> ServerCheck.Unreachable
+                    GeminiSetup.ServerModels.BadAddress -> ServerCheck.BadAddress
+                    is GeminiSetup.ServerModels.Failed -> ServerCheck.Failed
+                }
+                state = state.copy(serverCheck = check)
+            }
+        }
+
+        override fun saveServer(base: String, key: String, model: String) {
+            GeminiSetup.saveServer(this@SetupDestination, base, key, model)
+            state = state.copy(serverCheck = ServerCheck.Idle)
+            refresh()
         }
 
         override fun savePin(pin: String): Boolean {

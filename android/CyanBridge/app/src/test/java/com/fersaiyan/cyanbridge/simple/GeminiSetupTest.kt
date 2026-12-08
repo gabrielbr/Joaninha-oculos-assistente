@@ -42,4 +42,23 @@ class GeminiSetupTest {
         assertEquals("8", other["max_tokens"]!!.jsonPrimitive.content)
         assertNull(other["reasoning_effort"])
     }
+
+    @Test
+    fun serverAddressesAreTriedWithAndWithoutV1() {
+        assertEquals(
+            listOf("http://192.168.0.10:11434/v1/", "http://192.168.0.10:11434/"),
+            GeminiSetup.serverCandidates(" 192.168.0.10:11434/ "),
+        )
+        assertEquals(listOf("https://ai.example.org/v1/"), GeminiSetup.serverCandidates("https://ai.example.org/v1/models"))
+        assertEquals(listOf(GeminiSetup.BASE_URL), GeminiSetup.serverCandidates(GeminiSetup.BASE_URL))
+        assertEquals(emptyList<String>(), GeminiSetup.serverCandidates("   "))
+        assertEquals(emptyList<String>(), GeminiSetup.serverCandidates("meu servidor"))
+    }
+
+    @Test
+    fun suggestsAServerModelThatReadsImages() {
+        assertEquals("qwen2.5vl:7b", GeminiSetup.suggestModel(listOf("llama3.1:8b", "qwen2.5vl:7b")))
+        assertEquals("llama3.1:8b", GeminiSetup.suggestModel(listOf("llama3.1:8b", "mistral")))
+        assertNull(GeminiSetup.suggestModel(emptyList()))
+    }
 }
