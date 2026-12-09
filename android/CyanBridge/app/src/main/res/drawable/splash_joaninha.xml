@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Splash: the ladybug's spots land one by one, 120 ms apart (brand/01 Brand/device). Generated from the logo; do not hand-edit. -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector android:width="240dp" android:height="240dp" android:viewportWidth="240" android:viewportHeight="240">
+        <group android:translateX="31.111" android:translateY="31.111" android:scaleX="0.69444" android:scaleY="0.69444">
+            <path android:fillColor="#1E1512" android:pathData="M 48.32 55.09 A 108.0 108.0 0 0 1 207.68 55.09 A 150.0 150.0 0 0 1 48.32 55.09 Z"/>
+            <path android:fillColor="#C8331E" android:pathData="M 121.00 91.84 A 150.0 150.0 0 0 1 40.91 64.13 A 108.0 108.0 0 0 0 121.00 235.77 Z M 135.00 91.84 A 150.0 150.0 0 0 0 215.09 64.13 A 108.0 108.0 0 0 1 135.00 235.77 Z"/>
+            <path android:name="spot0" android:fillColor="#1E1512" android:fillAlpha="0" android:pathData="M 69.00 132.00 a 15 15 0 1 0 30 0 a 15 15 0 1 0 -30 0 Z"/>
+            <path android:name="spot1" android:fillColor="#1E1512" android:fillAlpha="0" android:pathData="M 157.00 132.00 a 15 15 0 1 0 30 0 a 15 15 0 1 0 -30 0 Z"/>
+            <path android:name="spot2" android:fillColor="#1E1512" android:fillAlpha="0" android:pathData="M 75.00 184.00 a 15 15 0 1 0 30 0 a 15 15 0 1 0 -30 0 Z"/>
+            <path android:name="spot3" android:fillColor="#1E1512" android:fillAlpha="0" android:pathData="M 151.00 184.00 a 15 15 0 1 0 30 0 a 15 15 0 1 0 -30 0 Z"/>
+        </group>
+        </vector>
+    </aapt:attr>
+    <target android:name="spot0">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="1"
+                android:startOffset="150" android:duration="160" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+        </aapt:attr>
+    </target>
+    <target android:name="spot1">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="1"
+                android:startOffset="270" android:duration="160" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+        </aapt:attr>
+    </target>
+    <target android:name="spot2">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="1"
+                android:startOffset="390" android:duration="160" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+        </aapt:attr>
+    </target>
+    <target android:name="spot3">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="1"
+                android:startOffset="510" android:duration="160" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+        </aapt:attr>
+    </target>
+</animated-vector>

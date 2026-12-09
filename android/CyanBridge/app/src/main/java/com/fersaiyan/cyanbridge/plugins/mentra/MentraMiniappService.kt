@@ -125,7 +125,7 @@ class MentraMiniappService : Service() {
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
             )
             return NotificationCompat.Builder(context, CHANNEL_ID)
-                .setSmallIcon(R.mipmap.ic_launcher)
+                .setSmallIcon(R.drawable.ic_stat_joaninha)
                 .setContentTitle(context.getString(R.string.mentra_miniapps_title))
                 .setContentText(context.getString(R.string.mentra_miniapps_listening))
                 .setContentIntent(open)

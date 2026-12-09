@@ -36,7 +36,7 @@ class DailyFactsReminderReceiver : BroadcastReceiver() {
         )
 
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
-            .setSmallIcon(R.mipmap.ic_launcher)
+            .setSmallIcon(R.drawable.ic_stat_joaninha)
             .setContentTitle("Yesterday's facts are ready")
             .setContentText("Review $count processed memory candidate${if (count == 1) "" else "s"}")
             .setContentIntent(openPi)

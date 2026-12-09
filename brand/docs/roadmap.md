@@ -1,0 +1,17 @@
+# Roadmap
+
+Ideas and planned work. When something ships, move it into the docs.
+
+## Shipped
+- v0.1.6 · Meus remédios: see [meus-remedios.md](meus-remedios.md).
+- v0.1.7 · Contas: see [contas.md](contas.md).
+- v0.1.8 · First-time setup: see [flows/setup.md](flows/setup.md).
+- v0.1.9 · The full app behind Família, decluttered: see [family-app.md](family-app.md).
+- v0.1.10 · Her flows, from the v0.1.9 flow review: reminder card on her home, Parar, "Remédio 2 de 4", the photo cue, step 7 in the setup frame, titles on Meus remédios and Contas. See [flows/her-flows.md](flows/her-flows.md).
+- v0.1.12 · Another OpenAI-compatible server (Ollama, LM Studio…) in setup step 5 and in Família, with the server's model list to pick from. See [ai-server.md](ai-server.md).
+- v0.1.11 · Ouvir de novo after an answer, a reason when a bill gets no reminder, PIN reset with the phone's screen lock, and the polish list from the v0.1.9 UI review. Phone tests still to do: [phone-tests.md](phone-tests.md).
+
+## Next
+- A usability session with her (v0.1.9 flow review, item 9): "O que tem aqui?" on a household object, a real boleto, and answering a medicine reminder. Watch, don't help.
+- Parar for "O que tem aqui?" while it is still thinking: today Parar shows only while the answer is read, because a photo question already sent cannot be called back.
+- Meus remédios follow-ups: an optional family check of a scanned prescription (declined for v0.1.6, see decision 0003); letting her say "Já tomei" aloud instead of tapping (the same for "Já paguei").

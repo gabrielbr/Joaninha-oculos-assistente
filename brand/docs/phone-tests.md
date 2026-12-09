@@ -1,0 +1,66 @@
+# What still needs testing on the phone
+
+Nothing below has been tried on a real phone yet. Each item came from an audit: screenshots and unit tests can't check it. Do them on her Samsung A15 with the HeyCyan glasses unless the item says otherwise, then tick the box, note what happened, and link a fix if one is needed.
+
+_Last updated: v0.1.11+12._
+
+## Before she uses it
+- [ ] **Setup end to end** (v0.1.8 and v0.1.10): all 8 steps in order.
+  - Refuse Bluetooth once, enter a wrong Gemini key once, and try a PIN that is too short.
+  - Step 7: record her three phrases. Note whether "Pular por agora" and "Voltar" behave.
+- [ ] **Hand-over greeting:** after "Entregar para ela", does she hear "Oi. Eu sou a Joaninha…" through the glasses?
+- [ ] **Do Not Disturb** (v0.1.6): with the phone on silent, does a medicine reminder still sound and speak? If not, allow Joaninha in Do Not Disturb and write the steps in setup.
+
+## Her home
+- [ ] **Light and dark** (v0.1.4): the home, the splash and the four dots in motion. Check the yellow "Sem internet" card in dark mode.
+- [ ] **On the Z Fold:** the home on the cover screen and the inner screen (2 × 2 grid), and what happens when the phone is unfolded mid-question.
+- [ ] **Status changes are spoken:** glasses off and on, Wi-Fi off and on, and the battery falling under 20%.
+- [ ] **"Falar com o Gemini"** (v0.1.9 flow review, item 8): when Google's assistant closes, where does she land? Joaninha, the launcher, or somewhere else?
+
+## Questions and answers
+- [ ] **"O que tem aqui?"** Time from the tap to the first word. Is the wait with no Parar (until the answer starts) acceptable for her?
+- [ ] **Parar while an answer is read** (v0.1.10): does the speech stop at once, and do her buttons come back?
+- [ ] **Parar during a sim/não question** (v0.1.10, F2): does the microphone stop at once, or keep listening until its 8–10 s window ends? If it keeps listening, the recogniser must be cancelled too.
+- [ ] **Photo cue** (v0.1.10): is "Foto tirada. Já pode abaixar." heard before the reading starts, and does it come at the right moment?
+
+## New in v0.1.11
+- [ ] **Ouvir de novo:**
+  - After "O que tem aqui?", does the button appear and repeat the same answer?
+  - Is it gone after 3 minutes?
+- [ ] **A bill with no visible due date:** does she hear why there is no reminder?
+- [ ] **Esqueci o PIN:**
+  - The phone's fingerprint or code opens a "create PIN" dialog, and her medicines and bills are still there afterwards.
+  - On a phone without a screen lock, the message asks to turn one on.
+- [ ] **Dark mode:** the amber status card no longer glares.
+
+## New in v0.1.12
+- [ ] **Another server in setup:** on the home Wi-Fi, type the computer's address (Ollama: port 11434). Does Procurar no servidor list its models, with one that reads photos picked?
+- [ ] **A wrong address**, and the phone on mobile data: is "Não encontrei o servidor" shown?
+- [ ] **With a local model that reads photos:** "O que tem aqui?", a prescription and a boleto. Are the answers good enough for testing, and how long do they take?
+- [ ] **Família → Escolher o modelo:** the list shows the server's models, and picking one is used on the next question.
+- [ ] **Back to Gemini:** Família → Configurar a chave do Gemini switches every question back.
+
+## Meus remédios
+- [ ] **Ler uma receita with 3 or 4 medicines:**
+  - Does she hear "Remédio 2 de 4" and see it under the dots?
+  - How long does the whole conversation take?
+  - Where does she get lost?
+- [ ] **Saying the times:** "oito da manhã", "às 20h", "de 8 em 8 horas". Which are understood?
+- [ ] **Que remédio é este** with a real box, in normal kitchen light.
+
+## Reminders
+- [ ] **The reminder card** (v0.1.10):
+  - When the alarm sounds, does she find the card with "Já tomei" on her home?
+  - After tapping it, does the notification go away and the repeating stop?
+- [ ] **Agora não:** does the card return at the next repeat, 10 minutes later?
+- [ ] **After a restart:** do the alarms still ring after the phone restarts, and after an app update?
+- [ ] **A bill reminder:** do 9:00 the day before and on the due day both show the card with "Já paguei"?
+
+## Contas
+- [ ] **A real boleto on paper:** payee, amount and date read correctly. Are the odd signs, if any, said calmly?
+- [ ] **A Pix code on another phone's screen** (v0.1.7): can the glasses photograph it?
+
+## The family's side
+- [ ] **Família → PIN → full app:** the glasses screen connected and disconnected, with the Assistente de IA row folded (v0.1.9).
+- [ ] **Configurações → Acessibilidade → her voice:** re-record a phrase there (step 7 no longer lets you redo one, v0.1.10 F3).
+- [ ] **The relock:** after 10 minutes away, the family area locks again.

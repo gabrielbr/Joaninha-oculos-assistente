@@ -161,7 +161,7 @@ class AiQuestionForegroundService : Service() {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
         val notification = NotificationCompat.Builder(this, CHANNEL_ID)
-            .setSmallIcon(R.mipmap.ic_launcher)
+            .setSmallIcon(R.drawable.ic_stat_joaninha)
             .setContentTitle("CyanBridge AI question")
             .setContentText(status)
             .setContentIntent(openApp)

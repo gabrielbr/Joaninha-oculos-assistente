@@ -1,0 +1,68 @@
+# Changelog
+
+## Unreleased
+- App v0.1.12: **another AI server, for testing without paying for Gemini.**
+  - Setup step 5 is now **Quem responde**. Choose "Gemini, do Google" (as before) or "Outro servidor, para testes".
+  - For another server, type its address (for example a computer at home running Ollama or LM Studio, `192.168.0.10:11434`) and a key only if it asks for one. **Procurar no servidor** lists what the server can answer with; one that reads photos is already picked. **Usar este** saves it.
+  - In Família: **Usar outro servidor** does the same. **Escolher o modelo** now lists the models of the server in use, Gemini included, instead of asking you to type a name.
+  - Remédios and Contas need a model that reads photos. Gemini stays the recommended choice for her.
+- App v0.1.11: **the rest of the review**.
+  - After an answer, a calm **Ouvir de novo** button stays on her home for 3 minutes. It repeats the answer without a new photo.
+  - When Joaninha can't remind her of a bill (no due date, no payee, or already due), it now says why and asks her to have the family check. Before, it went quiet.
+  - **Esqueci o PIN** in the family PIN dialog: the phone's screen lock confirms, then a new PIN is created. Nothing of hers is lost.
+  - Polish:
+    - the yellow status card is a deeper amber in dark mode;
+    - on the unfolded Fold her buttons are rounded squares instead of circles;
+    - the same icon keeps the same shape everywhere;
+    - in setup, "Voltar" is no longer red and no longer shows twice on the last step, and the header no longer jumps between steps;
+    - the full app's section cards have a thin outline.
+  - Joaninha is now "a Joaninha" (feminine) in every Portuguese text, as she calls herself.
+- App v0.1.10: **easier moments for her**, from the review of her flows.
+  - When a medicine or bill reminder is waiting, her home shows it in large letters, with a red **Já tomei** (or **Já paguei**), **Ouvir de novo** and **Agora não**. Before, the only "Já tomei" was a small button in the notification.
+  - While Joaninha reads an answer or talks her through a prescription, a **Parar** button sits under the dots. She hears "Tudo bem, parei." and her buttons come back.
+  - Reading a prescription, each medicine starts with "Remédio 2 de 4", also shown on screen.
+  - After each photo from the glasses she hears "Foto tirada. Já pode abaixar."
+  - Meus remédios and Contas show their name at the top and say it when she opens them.
+  - Setup step 7 (her voice) now looks like the other steps, with the three phrases she will really say.
+- App v0.1.9: **a calmer full app behind Família.** It now uses the Joaninha colours and name throughout, and it is less cluttered:
+  - no Pro or paid features, and no power-user settings (AI provider, memory privacy, transcripts, debug logs);
+  - on the glasses screen, no moving drawing at the top, one red button at most, and the assistant controls folded into one row;
+  - the bottom bar keeps Óculos, Mídia and Configurações; Conversas and Plugins open from Configurações;
+  - her voice profile is now under Configurações → Acessibilidade.
+
+  Settings already saved stay as they were, and her questions still go to Gemini.
+- App v0.1.8: **Preparar o Joaninha**, a new first-time setup that replaces the old CyanBridge welcome screens. A family member goes through 8 short steps in Portuguese, in the Joaninha colours:
+  1. a welcome screen;
+  2. the glasses;
+  3. the voice speed, with a sample;
+  4. the permissions reminders need;
+  5. the Gemini key, checked with Google;
+  6. the family PIN;
+  7. her voice, so Joaninha answers only to her;
+  8. a hand-over screen listing anything still missing.
+
+  On hand-over, Joaninha greets her by voice.
+- App v0.1.7: **Contas**. She holds a boleto or a Pix code up to the glasses and hears:
+  - who it is for, how much, and when it is due;
+  - anything that looks different;
+  - a reminder to have the family check before paying.
+
+  She can ask to be reminded the day before and on the due date. Joaninha never pays anything. The family can see and delete saved bills in Família → Contas salvas.
+- App v0.1.6: **Meus remédios**. She can:
+  - ask "Que remédio é este?" with a box;
+  - read her prescription and confirm each medicine and its times by voice;
+  - hear her list;
+  - get spoken reminders that repeat until "Já tomei".
+
+  The list stays encrypted on the phone. The family can review and delete medicines in Família → Remédios salvos.
+- App v0.1.5 keeps the full app out of her way. While her home is locked:
+  - No full-app screen opens over it. That covers setup prompts, notifications, links, the battery guide and the TalkBack welcome.
+  - No update or firmware pop-up appears.
+  - No English toast messages show.
+  - Setup problems become one spoken line: "Isso ainda não está pronto. Peça para alguém da família arrumar."
+
+  The family updates the app from Família, "Atualizar o Joaninha".
+- App v0.1.4 wears the brand. It has cream and red colours (ink in dark mode), a calm home screen with one red main button, a yellow status card only when something is off, and four dots while Joaninha listens, thinks or speaks. It also has a new ladybug app icon, and a splash where the spots land one by one.
+- Logo chosen: a round ladybug seen from above, with four spots, in ladybug red and ink on cream. The logo kit is in `01 Brand/logo/`.
+- Voice guide approved (`01 Brand/voice.md`). The app (v0.1.3) now speaks this way: no tech words, no pet names, no medical or payment advice, and when it can't read something it says so and gives one fix.
+- Project started from the Gabriel Product Boilerplate.

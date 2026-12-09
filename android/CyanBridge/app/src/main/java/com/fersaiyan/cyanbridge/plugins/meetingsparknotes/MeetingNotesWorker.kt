@@ -243,7 +243,7 @@ class MeetingNotesWorker(
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
         val builder = NotificationCompat.Builder(applicationContext, MeetingSparkNotesNotificationHelper.CHANNEL_ID)
-            .setSmallIcon(R.mipmap.ic_launcher)
+            .setSmallIcon(R.drawable.ic_stat_joaninha)
             .setContentTitle("Spark Meetings")
             .setContentText(content)
             .setStyle(NotificationCompat.BigTextStyle().bigText(content))
