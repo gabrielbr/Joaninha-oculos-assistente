@@ -59,7 +59,7 @@
     <string name="settings_faq_data_question">Como se gestionan los datos?</string>
     <string name="settings_faq_data_answer">Los datos permanecen en este telefono de forma predeterminada. Puedes exportarlos, importarlos o borrarlos desde Datos.</string>
     <string name="settings_faq_source_question">Puedo revisar el codigo fuente?</string>
-    <string name="settings_faq_source_answer">Si. CyanBridge es de codigo abierto y su comportamiento se puede revisar en el repositorio del proyecto.</string>
+    <string name="settings_faq_source_answer">Si. Joaninha es de codigo abierto y su comportamiento se puede revisar en el repositorio del proyecto.</string>
 
     <string name="appearance_title">Apariencia</string>
     <string name="appearance_theme">Tema</string>
@@ -151,7 +151,7 @@
     <string name="media_empty">Aun no hay fotos ni videos sincronizados.</string>
     <string name="media_video">Video</string>
     <string name="media_selected_content_description">Seleccionado</string>
-    <string name="media_folder_hint">Archivos descargados por CyanBridge</string>
+    <string name="media_folder_hint">Archivos descargados por Joaninha</string>
 
     <string name="sync_flow_title">Elegir flujo de sincronizacion</string>
     <string name="device_class_heycyan">HeyCyan</string>
@@ -204,7 +204,7 @@
     <string name="publish_submit">Enviar plugin</string>
 
     <string name="pro_subscription_title">Suscripcion Pro</string>
-    <string name="pro_intro">Usa CyanBridge gratis con modelos locales. Pro es opcional: IA en la nube, sonidos y palabras de activación personalizados para tus gafas.</string>
+    <string name="pro_intro">Usa Joaninha gratis con modelos locales. Pro es opcional: IA en la nube, sonidos y palabras de activación personalizados para tus gafas.</string>
     <string name="pro_choose_plan">Elegir un plan</string>
     <string name="pro_free_trial">Prueba gratuita - 30 dias</string>
     <string name="pro_google_play_price">Google Play: %1$s</string>
@@ -409,7 +409,7 @@
     <string name="dashboard_requested">Solicitado: %1$s\nHardware: %2$s\nFirmware: %3$s</string>
     <string name="dashboard_contact_email">Correo de contacto</string>
     <string name="dashboard_valid_email">Introduce una direccion de correo valida</string>
-    <string name="dashboard_email_supporting">Los detalles de version y los diagnosticos OTA se enviaran a CyanBridge.</string>
+    <string name="dashboard_email_supporting">Los detalles de version y los diagnosticos OTA se enviaran a Joaninha.</string>
     <string name="dashboard_sending">Enviando...</string>
     <string name="dashboard_send_request">Enviar solicitud</string>
     <string name="dashboard_ota_done">Listo</string>
@@ -421,7 +421,7 @@
     <string name="sync_flow_official_title">Flujo de la aplicacion HeyCyan</string>
     <string name="sync_flow_official_description">Sincronizacion BLE + P2P estricta como la del proveedor</string>
     <string name="sync_flow_custom_title">Flujo personalizado</string>
-    <string name="sync_flow_custom_description">Resolución de CyanBridge: primero la IP que informan las gafas y luego las direcciones Wi-Fi Direct habituales</string>
+    <string name="sync_flow_custom_description">Resolución de Joaninha: primero la IP que informan las gafas y luego las direcciones Wi-Fi Direct habituales</string>
     <string name="sync_flow_adaptive_title">Flujo adaptativo</string>
     <string name="sync_flow_adaptive_description">Recuperación por puntos de control que aprende la ruta fiable para este teléfono y estas gafas; si la IP informada no responde, busca en la red Wi-Fi Direct y recuerda la dirección</string>
     <string name="sync_flow_hotspot_title">Flujo por punto de acceso</string>
@@ -471,8 +471,8 @@
     <string name="settings_voice_filter_desc">No se responden preguntas con otras voces.</string>
     <string name="settings_voice_filter">Responder solo a mi voz</string>
     <string name="voice_enroll_agree_record">Aceptar y grabar</string>
-    <string name="voice_enroll_title">Enseña tu voz a CyanBridge</string>
-    <string name="voice_enroll_desc">Di tres frases cortas para que CyanBridge responda solo a tu voz.</string>
+    <string name="voice_enroll_title">Enseña tu voz a Joaninha</string>
+    <string name="voice_enroll_desc">Di tres frases cortas para que Joaninha responda solo a tu voz.</string>
     <string name="voice_enroll_privacy">Tu perfil de voz es un dato biométrico. Se queda en este teléfono y puedes eliminarlo en Ajustes.</string>
     <string name="voice_enroll_mic_grant">Permitir micrófono</string>
     <string name="voice_enroll_phrase_progress">Frase %1$d de %2$d</string>
@@ -484,12 +484,12 @@
     <string name="voice_enroll_retry_clipped">Demasiado alto. Aleja un poco el teléfono.</string>
     <string name="voice_enroll_retry_inconsistent">Esta sonó diferente. Repítela en un lugar tranquilo.</string>
     <string name="voice_enroll_error">Falló la grabación: %1$s</string>
-    <string name="voice_enroll_done_ready">Listo. CyanBridge ahora responde solo a tu voz.</string>
+    <string name="voice_enroll_done_ready">Listo. Joaninha ahora responde solo a tu voz.</string>
     <string name="voice_enroll_done_pending">Guardado. La comparación de voz empieza cuando se instale el modelo de voz.</string>
     <string name="voice_enroll_skip">Omitir</string>
     <string name="voice_enroll_continue">Continuar</string>
     <string name="voice_enroll_close">Cerrar</string>
-    <string name="voice_enroll_phrase_1">Oye CyanBridge, ¿qué estoy mirando ahora mismo?</string>
+    <string name="voice_enroll_phrase_1">Oye Joaninha, ¿qué estoy mirando ahora mismo?</string>
     <string name="voice_enroll_phrase_2">Lee el cartel que tengo delante y dime qué dice.</string>
     <string name="voice_enroll_phrase_3">Recuérdame comprar pan fresco y café de camino a casa.</string>
     <string name="pro_memory_for_cloud">Usar mi memoria con modelos en la nube</string>

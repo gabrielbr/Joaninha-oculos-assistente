@@ -59,7 +59,7 @@
     <string name="settings_faq_data_question">데이터는 어떻게 처리되나요?</string>
     <string name="settings_faq_data_answer">기본적으로 데이터는 이 휴대전화에 보관됩니다. 데이터에서 내보내거나 가져오거나 삭제할 수 있습니다.</string>
     <string name="settings_faq_source_question">소스 코드를 확인할 수 있나요?</string>
-    <string name="settings_faq_source_answer">예. CyanBridge는 오픈 소스이며 프로젝트 저장소에서 동작을 확인할 수 있습니다.</string>
+    <string name="settings_faq_source_answer">예. Joaninha는 오픈 소스이며 프로젝트 저장소에서 동작을 확인할 수 있습니다.</string>
 
     <string name="appearance_title">모양</string>
     <string name="appearance_theme">테마</string>
@@ -151,7 +151,7 @@
     <string name="media_empty">아직 동기화된 사진이나 동영상이 없습니다.</string>
     <string name="media_video">동영상</string>
     <string name="media_selected_content_description">선택됨</string>
-    <string name="media_folder_hint">CyanBridge에서 다운로드한 파일</string>
+    <string name="media_folder_hint">Joaninha에서 다운로드한 파일</string>
 
     <string name="sync_flow_title">동기화 흐름 선택</string>
     <string name="device_class_heycyan">HeyCyan</string>
@@ -204,7 +204,7 @@
     <string name="publish_submit">플러그인 제출</string>
 
     <string name="pro_subscription_title">Pro 구독</string>
-    <string name="pro_intro">로컬 모델로 CyanBridge를 완전히 무료로 사용하세요. Pro는 선택 사항입니다: 클라우드 AI, 맞춤 안경 소리와 호출어.</string>
+    <string name="pro_intro">로컬 모델로 Joaninha를 완전히 무료로 사용하세요. Pro는 선택 사항입니다: 클라우드 AI, 맞춤 안경 소리와 호출어.</string>
     <string name="pro_choose_plan">요금제 선택</string>
     <string name="pro_free_trial">무료 체험 - 30일</string>
     <string name="pro_google_play_price">Google Play: %1$s</string>
@@ -359,7 +359,7 @@
     <string name="dashboard_meizu_title">Meizu MYVU / Star Air</string>
     <string name="dashboard_protocol">프로토콜: %1$s</string>
     <string name="dashboard_device">기기: %1$s</string>
-    <string name="dashboard_meizu_description">MYVU는 자체 BLE 키 교환과 RFCOMM 릴레이를 사용합니다. 먼저 Android Bluetooth 설정에서 페어링한 다음 CyanBridge를 사용하는 동안 공식 MYVU 앱을 강제 종료하세요.</string>
+    <string name="dashboard_meizu_description">MYVU는 자체 BLE 키 교환과 RFCOMM 릴레이를 사용합니다. 먼저 Android Bluetooth 설정에서 페어링한 다음 Joaninha를 사용하는 동안 공식 MYVU 앱을 강제 종료하세요.</string>
     <string name="dashboard_connect">연결</string>
     <string name="dashboard_test_notification">알림 테스트</string>
     <string name="dashboard_show_text">텍스트 표시</string>
@@ -400,16 +400,16 @@
     <string name="dashboard_ota_description">두 칩에 대해 제어된 업데이트를 실행합니다. 먼저 Wi-Fi .swu를 적용한 후 새로운 준비 상태 확인 뒤 BLE .bin을 적용합니다.</string>
     <string name="dashboard_choose_ota_files">통합 OTA 파일 선택</string>
     <string name="dashboard_ota_choose_source">두 펌웨어 구성요소의 소스 선택</string>
-    <string name="dashboard_ota_source_body_one">펌웨어는 모델과 칩에 따라 다릅니다. CyanBridge는 플래시 전에 두 구성요소를 준비하고 공식 순서를 따릅니다. Wi-Fi SWU를 먼저, BLE BIN을 나중에 적용합니다. Wi-Fi 실패 후에는 BLE DFU를 시작하지 않습니다.</string>
+    <string name="dashboard_ota_source_body_one">펌웨어는 모델과 칩에 따라 다릅니다. Joaninha는 플래시 전에 두 구성요소를 준비하고 공식 순서를 따릅니다. Wi-Fi SWU를 먼저, BLE BIN을 나중에 적용합니다. Wi-Fi 실패 후에는 BLE DFU를 시작하지 않습니다.</string>
     <string name="dashboard_ota_source_body_two">서버 복사본은 두 파일이 이 안경이 보고한 Wi-Fi 및 Bluetooth 버전과 정확히 일치할 때만 선택됩니다. 개인 파일은 .swu를 먼저 선택한 다음 .bin을 선택해야 합니다.</string>
     <string name="dashboard_ota_acknowledge">이 이미지가 이 안경 모델과 대상 칩에 맞는지 확인했습니다.</string>
     <string name="dashboard_request_patch">펌웨어 패치 요청</string>
-    <string name="dashboard_patch_body_one">CyanBridge는 각 대상 칩이 보고한 정확한 버전으로 빌드된 패치 펌웨어만 다운로드합니다. 개발자는 Wi-Fi 및 Bluetooth 칩 버전의 호환성을 확인할 수 없으므로 혼합되거나 확인되지 않은 버전은 제공하지 않습니다.</string>
+    <string name="dashboard_patch_body_one">Joaninha는 각 대상 칩이 보고한 정확한 버전으로 빌드된 패치 펌웨어만 다운로드합니다. 개발자는 Wi-Fi 및 Bluetooth 칩 버전의 호환성을 확인할 수 없으므로 혼합되거나 확인되지 않은 버전은 제공하지 않습니다.</string>
     <string name="dashboard_patch_body_two">일부 오래된 버전이나 최신 버전은 아직 제공되지 않을 수 있습니다. 정확한 버전을 요청하면 개발자가 아래 이메일로 연락하며, 보통 48시간 이내에 답변합니다.</string>
     <string name="dashboard_requested">요청됨: %1$s\n하드웨어: %2$s\n펌웨어: %3$s</string>
     <string name="dashboard_contact_email">연락처 이메일</string>
     <string name="dashboard_valid_email">유효한 이메일 주소를 입력하세요</string>
-    <string name="dashboard_email_supporting">버전 정보와 OTA 진단이 CyanBridge로 전송됩니다.</string>
+    <string name="dashboard_email_supporting">버전 정보와 OTA 진단이 Joaninha로 전송됩니다.</string>
     <string name="dashboard_sending">보내는 중...</string>
     <string name="dashboard_send_request">요청 보내기</string>
     <string name="dashboard_ota_done">완료</string>
@@ -421,7 +421,7 @@
     <string name="sync_flow_official_title">HeyCyan 앱 흐름</string>
     <string name="sync_flow_official_description">공급업체와 유사한 엄격한 BLE + P2P 동기화</string>
     <string name="sync_flow_custom_title">맞춤 흐름</string>
-    <string name="sync_flow_custom_description">CyanBridge 해결기: 안경이 보고한 IP를 먼저 사용하고, 그다음 일반적인 Wi-Fi Direct 주소를 시도</string>
+    <string name="sync_flow_custom_description">Joaninha 해결기: 안경이 보고한 IP를 먼저 사용하고, 그다음 일반적인 Wi-Fi Direct 주소를 시도</string>
     <string name="sync_flow_adaptive_title">적응형 흐름</string>
     <string name="sync_flow_adaptive_description">이 휴대폰과 안경에 맞는 안정적인 경로를 학습하는 체크포인트 복구. 보고된 IP가 응답하지 않으면 Wi-Fi Direct 네트워크를 검색하고 주소를 기억합니다</string>
     <string name="sync_flow_hotspot_title">핫스팟 흐름</string>
@@ -471,8 +471,8 @@
     <string name="settings_voice_filter_desc">다른 목소리의 질문에는 답하지 않습니다.</string>
     <string name="settings_voice_filter">내 목소리에만 답하기</string>
     <string name="voice_enroll_agree_record">동의하고 녹음</string>
-    <string name="voice_enroll_title">CyanBridge에 내 목소리 알려주기</string>
-    <string name="voice_enroll_desc">짧은 문장 세 개를 말하면 CyanBridge가 내 목소리에만 답합니다.</string>
+    <string name="voice_enroll_title">Joaninha에 내 목소리 알려주기</string>
+    <string name="voice_enroll_desc">짧은 문장 세 개를 말하면 Joaninha가 내 목소리에만 답합니다.</string>
     <string name="voice_enroll_privacy">음성 프로필은 생체 정보입니다. 이 휴대폰에만 저장되며 설정에서 삭제할 수 있습니다.</string>
     <string name="voice_enroll_mic_grant">마이크 허용</string>
     <string name="voice_enroll_phrase_progress">%2$d개 중 %1$d번째 문장</string>
@@ -484,12 +484,12 @@
     <string name="voice_enroll_retry_clipped">너무 커요. 휴대폰을 조금 멀리 두세요.</string>
     <string name="voice_enroll_retry_inconsistent">이 문장은 다르게 들렸어요. 조용한 곳에서 다시 말해 주세요.</string>
     <string name="voice_enroll_error">녹음 실패: %1$s</string>
-    <string name="voice_enroll_done_ready">완료. 이제 CyanBridge가 내 목소리에만 답합니다.</string>
+    <string name="voice_enroll_done_ready">완료. 이제 Joaninha가 내 목소리에만 답합니다.</string>
     <string name="voice_enroll_done_pending">저장됨. 음성 모델이 설치되면 목소리 확인이 시작됩니다.</string>
     <string name="voice_enroll_skip">건너뛰기</string>
     <string name="voice_enroll_continue">계속</string>
     <string name="voice_enroll_close">닫기</string>
-    <string name="voice_enroll_phrase_1">헤이 CyanBridge, 지금 내가 보고 있는 게 뭐야?</string>
+    <string name="voice_enroll_phrase_1">헤이 Joaninha, 지금 내가 보고 있는 게 뭐야?</string>
     <string name="voice_enroll_phrase_2">내 앞에 있는 표지판을 읽고 뭐라고 쓰여 있는지 알려줘.</string>
     <string name="voice_enroll_phrase_3">집에 가는 길에 신선한 빵이랑 커피 사라고 알려줘.</string>
     <string name="pro_memory_for_cloud">클라우드 모델에서 내 기억 사용</string>

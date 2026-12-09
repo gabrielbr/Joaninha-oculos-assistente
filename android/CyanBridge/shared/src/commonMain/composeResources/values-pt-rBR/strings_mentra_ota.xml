@@ -14,7 +14,7 @@
     <string name="mentra_ota_unofficial_client">Os óculos executam um app não oficial, então a atualização oficial não pode ser verificada.</string>
     <string name="mentra_ota_check_again">Verificar novamente</string>
     <string name="mentra_ota_up_to_date">O Mentra Live está atualizado.</string>
-    <string name="mentra_ota_newer_than_release">Os óculos executam um software mais recente do que este app espera. Atualize o CyanBridge se algo não funcionar bem.</string>
+    <string name="mentra_ota_newer_than_release">Os óculos executam um software mais recente do que este app espera. Atualize o Joaninha se algo não funcionar bem.</string>
     <string name="mentra_ota_available_title">Atualização disponível: software do Mentra Live %1$s</string>
     <string name="mentra_ota_continue_needed">Parte da atualização foi instalada. Instale o restante para concluir.</string>
     <string name="mentra_ota_component_app">App dos óculos: build %1$s → %2$s</string>
@@ -30,7 +30,7 @@
     <string name="mentra_ota_wifi_required">Os óculos baixam a atualização sozinhos. Conecte-os primeiro a uma rede Wi-Fi com acesso à internet.</string>
     <string name="mentra_ota_microphone_in_use">Pare primeiro o Gemini Live e as perguntas por voz. A atualização precisa dos óculos só para ela.</string>
     <string name="mentra_ota_busy">Outra tarefa dos óculos (sincronização de mídia, prévia ao vivo ou atualização de firmware) está em andamento. Pare-a primeiro.</string>
-    <string name="mentra_ota_downgrade">Os óculos executam um software mais recente do que este app suporta. Atualize o CyanBridge em vez disso.</string>
+    <string name="mentra_ota_downgrade">Os óculos executam um software mais recente do que este app suporta. Atualize o Joaninha em vez disso.</string>
     <string name="mentra_ota_cooldown">Aguardando para confirmar que os óculos estão ociosos antes de outra tentativa…</string>
     <string name="mentra_ota_update_now">Atualizar agora</string>
     <string name="mentra_ota_continue_update">Continuar atualização</string>

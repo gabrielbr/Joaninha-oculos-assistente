@@ -5,7 +5,7 @@
     <string name="family_ota_description_tunebuds">Aktualisiert die Bluetooth-Firmware der Brille über Bluetooth (AB-Mate-Update). Die Kamera-Firmware (WLAN) wird nicht geändert.</string>
     <string name="family_ota_installed">Modell %1$s · Firmware %2$s</string>
     <string name="family_ota_unknown">unbekannt</string>
-    <string name="family_ota_warning">Lass die Brille eingeschaltet, außerhalb des Etuis und neben dem Handy, bis das Update fertig ist. Schalte sie nicht aus und schließe CyanBridge nicht. Der Akku muss mindestens %1$s haben.</string>
+    <string name="family_ota_warning">Lass die Brille eingeschaltet, außerhalb des Etuis und neben dem Handy, bis das Update fertig ist. Schalte sie nicht aus und schließe Joaninha nicht. Der Akku muss mindestens %1$s haben.</string>
     <string name="family_ota_check">Nach Updates suchen</string>
     <string name="family_ota_install_official">Auf %1$s aktualisieren</string>
     <string name="family_ota_install_file">Firmware-Datei installieren</string>

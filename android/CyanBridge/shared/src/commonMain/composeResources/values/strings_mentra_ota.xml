@@ -14,7 +14,7 @@
     <string name="mentra_ota_unofficial_client">The glasses run an unofficial glasses app, so the official update cannot be checked.</string>
     <string name="mentra_ota_check_again">Check again</string>
     <string name="mentra_ota_up_to_date">Mentra Live is up to date.</string>
-    <string name="mentra_ota_newer_than_release">The glasses run newer software than this app was built for. Update CyanBridge if features misbehave.</string>
+    <string name="mentra_ota_newer_than_release">The glasses run newer software than this app was built for. Update Joaninha if features misbehave.</string>
     <string name="mentra_ota_available_title">Update available: Mentra Live software %1$s</string>
     <string name="mentra_ota_continue_needed">Part of the update is installed. Install the rest to finish.</string>
     <string name="mentra_ota_component_app">Glasses app: build %1$s → %2$s</string>
@@ -30,7 +30,7 @@
     <string name="mentra_ota_wifi_required">The glasses download the update themselves. Connect them to a Wi-Fi network with internet access first.</string>
     <string name="mentra_ota_microphone_in_use">Stop Gemini Live and voice questions first. The update needs the glasses to itself.</string>
     <string name="mentra_ota_busy">Another glasses task (media sync, live preview or a firmware update) is running. Stop it first.</string>
-    <string name="mentra_ota_downgrade">The glasses run newer software than this app supports. Update CyanBridge instead.</string>
+    <string name="mentra_ota_downgrade">The glasses run newer software than this app supports. Update Joaninha instead.</string>
     <string name="mentra_ota_cooldown">Waiting to make sure the glasses are idle before another attempt…</string>
     <string name="mentra_ota_update_now">Update now</string>
     <string name="mentra_ota_continue_update">Continue update</string>

@@ -5,7 +5,7 @@
     <string name="family_ota_description_tunebuds">Actualiza el firmware Bluetooth de las gafas por Bluetooth (actualización AB Mate). El firmware de la cámara (Wi-Fi) no cambia.</string>
     <string name="family_ota_installed">Modelo %1$s · firmware %2$s</string>
     <string name="family_ota_unknown">desconocido</string>
-    <string name="family_ota_warning">Mantén las gafas encendidas, fuera del estuche y junto al teléfono hasta que termine la actualización. No las apagues ni cierres CyanBridge. La batería debe estar al menos al %1$s.</string>
+    <string name="family_ota_warning">Mantén las gafas encendidas, fuera del estuche y junto al teléfono hasta que termine la actualización. No las apagues ni cierres Joaninha. La batería debe estar al menos al %1$s.</string>
     <string name="family_ota_check">Buscar actualizaciones</string>
     <string name="family_ota_install_official">Actualizar a %1$s</string>
     <string name="family_ota_install_file">Instalar un archivo de firmware</string>

@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">CyanBridge</string>
+    <string name="app_name">Joaninha</string>
     <string name="language_system_default">Системный язык</string>
     <string name="language_selection_title">Выберите язык приложения</string>
     <string name="action_cancel">Отмена</string>
@@ -20,34 +20,34 @@
     <string name="walking_aid_not_connected">Walking Aid: Очки не подключены. Сначала подключите очки.</string>
     <string name="walking_aid_meeting_active">Walking Aid: Идет запись встречи. Остановите запись перед включением Walking Aid.</string>
     <string name="onboarding_glasses_connection_title">Подключите очки</string>
-    <string name="onboarding_glasses_connection_desc">Разрешите CyanBridge найти и подключить очки поблизости.</string>
+    <string name="onboarding_glasses_connection_desc">Разрешите Joaninha найти и подключить очки поблизости.</string>
     <string name="onboarding_glasses_connection_details">Разрешение Bluetooth используется только для поиска, сопряжения и связи с очками. Можно продолжить без него и предоставить разрешение позже при подключении устройства.</string>
     <string name="onboarding_optional_features_title">Дополнительные функции — выбор за вами</string>
     <string name="onboarding_optional_features_desc">AutoDiary, Auto Audio, Local Agent и функции Pro являются необязательными и настраиваются в разделе «Плагины».</string>
     <string name="onboarding_optional_features_details">Сначала подключите очки, а затем изучите плагины, когда будете готовы. Каждый плагин объясняет назначение и запрашивает только необходимые разрешения при включении. Функции можно просматривать и отключать в любое время.</string>
     <string name="onboarding_open_source_title">Открытая разработка</string>
-    <string name="onboarding_open_source_desc">Изучайте код, сообщайте о проблемах и помогайте улучшать CyanBridge.</string>
+    <string name="onboarding_open_source_desc">Изучайте код, сообщайте о проблемах и помогайте улучшать Joaninha.</string>
     <string name="onboarding_open_source_details">CyanBridge — проект с открытым исходным кодом. Изучайте код, сообщайте об ошибках или проблемах безопасности, предлагайте улучшения или участвуйте через GitHub.</string>
     <string name="onboarding_skip_all">Пропустить всё</string>
     <string name="onboarding_back">Назад</string>
     <string name="onboarding_next">Далее</string>
     <string name="onboarding_get_started">Начать</string>
     <string name="meta_diagnostics_title">Диагностика Meta Ray-Ban</string>
-    <string name="meta_diagnostics_description">CyanBridge соберёт последнее состояние Meta DAT, ошибки, сведения об устройстве и отфильтрованные записи logcat для расследования проблемы.</string>
+    <string name="meta_diagnostics_description">Joaninha соберёт последнее состояние Meta DAT, ошибки, сведения об устройстве и отфильтрованные записи logcat для расследования проблемы.</string>
     <string name="nav_transcriptions_recordings">Медиа</string>
     <string name="text_10">Сопряжение по BT</string>
     <string name="text_11">Зарегистрировать обработчик отчётов</string>
     <string name="text_16">Вывести информацию об OTA-сервере</string>
     <string name="text_17">Проверить OTA в режиме pull (writeIpToSoc)</string>
 
-    <string name="battery_opt_title">Не закрывать CyanBridge</string>
+    <string name="battery_opt_title">Не закрывать Joaninha</string>
     <string name="battery_opt_not_supported">Настройки оптимизации батареи недоступны в этой версии Android.</string>
     <string name="battery_opt_cant_open_settings">Не удалось открыть настройки на этом устройстве.</string>
 
 
 
     <string name="onboarding_local_model_title">Выберите локальный ИИ</string>
-    <string name="onboarding_local_model_desc">Выберите стартовую модель. CyanBridge загрузит её в фоновом режиме, пока вы завершаете настройку.</string>
+    <string name="onboarding_local_model_desc">Выберите стартовую модель. Joaninha загрузит её в фоновом режиме, пока вы завершаете настройку.</string>
     <string name="onboarding_local_model_details">Настройки генерации автоматически подбираются для модели, при этом предпочтение отдаётся ускорению GPU. Позже вы сможете изменить или импортировать модели в разделе «Локальные модели».</string>
     <string name="onboarding_accessibility_disclosure_title">Информация о доступе к специальным возможностям</string>
     <string name="onboarding_accessibility_disclosure_body">У CyanBridge нет собственной службы специальных возможностей. Память экрана и локальный агент работают через Tasker и AutoInput: служба специальных возможностей AutoInput читает текст и структуру интерфейса приложения на экране и позволяет локальному агенту нажимать, вводить текст, прокручивать и перемещаться по экрану от вашего имени. Специальные возможности AutoInput включаете вы сами; CyanBridge никогда не включает их. Содержимое экрана хранится локально для функции памяти экрана. Когда вы просите локального агента что-то сделать, текущее содержимое экрана может обрабатываться выбранным вами поставщиком ИИ, включая облачного поставщика, если вы его выбрали. Снимки экрана необязательны и по умолчанию выключены. Они включаются в профиле Tasker CyanBridge Local Agent; после этого каждый снимок для планирования отправляется выбранному планировщику, в том числе облачному или Pro. Приложения, заблокированные в Tasker, пропускаются. Вы можете в любой момент отключить специальные возможности AutoInput, память экрана или локального агента.</string>
@@ -63,8 +63,8 @@
     <string name="donation_intro_open_button">Открыть форму оплаты Asaas</string>
     <string name="meta_registration_channel_name">Подключение очков Meta</string>
     <string name="meta_registration_lost_title">Очки Meta отключены</string>
-    <string name="meta_registration_lost_dev_mode_text">CyanBridge больше не подключён в Meta AI. Вероятно, режим разработчика был выключен. Включите его снова в Meta AI, затем зарегистрируйте CyanBridge снова.</string>
-    <string name="meta_registration_lost_invite_text">CyanBridge больше не подключён в Meta AI. Оставьте режим разработчика выключенным и зарегистрируйте CyanBridge снова.</string>
+    <string name="meta_registration_lost_dev_mode_text">Joaninha больше не подключён в Meta AI. Вероятно, режим разработчика был выключен. Включите его снова в Meta AI, затем зарегистрируйте Joaninha снова.</string>
+    <string name="meta_registration_lost_invite_text">Joaninha больше не подключён в Meta AI. Оставьте режим разработчика выключенным и зарегистрируйте Joaninha снова.</string>
     <string name="meta_registration_register_again">Зарегистрировать снова</string>
     <string name="voice_profile_status_none">Не настроен.</string>
     <string name="voice_profile_status_enrolled">Настроен %1$s.</string>

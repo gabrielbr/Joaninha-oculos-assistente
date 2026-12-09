@@ -48,7 +48,7 @@ Neueste Version: %2$s</string>
     <string name="compose_grant_access">Zugriff gewähren</string>
     <string name="compose_shizuku_status">Shizuku-Status: %1$s</string>
     <string name="compose_local_agent_notification">Benachrichtigungen vorlesen</string>
-    <string name="compose_local_agent_notification_description">Mit Benachrichtigungszugriff kann CyanBridge eingehenden WhatsApp-Benachrichtigungstext vorlesen, solange das Telefon entsperrt ist. Die WhatsApp-Datenbank wird nie gelesen und Benachrichtigungen werden bei gesperrtem Telefon nicht angesagt.</string>
+    <string name="compose_local_agent_notification_description">Mit Benachrichtigungszugriff kann Joaninha eingehenden WhatsApp-Benachrichtigungstext vorlesen, solange das Telefon entsperrt ist. Die WhatsApp-Datenbank wird nie gelesen und Benachrichtigungen werden bei gesperrtem Telefon nicht angesagt.</string>
     <string name="compose_notification_access">Benachrichtigungszugriff</string>
     <string name="compose_read_whatsapp_aloud">WhatsApp-Benachrichtigungen vorlesen</string>
     <string name="compose_action_status">Status</string>

@@ -48,7 +48,7 @@
     <string name="compose_grant_access">Предоставить доступ</string>
     <string name="compose_shizuku_status">Состояние Shizuku: %1$s</string>
     <string name="compose_local_agent_notification">Чтение уведомлений вслух</string>
-    <string name="compose_local_agent_notification_description">При доступе к уведомлениям CyanBridge может читать вслух входящий текст уведомлений WhatsApp, пока телефон разблокирован. База данных WhatsApp не читается, а уведомления на заблокированном телефоне не объявляются.</string>
+    <string name="compose_local_agent_notification_description">При доступе к уведомлениям Joaninha может читать вслух входящий текст уведомлений WhatsApp, пока телефон разблокирован. База данных WhatsApp не читается, а уведомления на заблокированном телефоне не объявляются.</string>
     <string name="compose_notification_access">Доступ к уведомлениям</string>
     <string name="compose_read_whatsapp_aloud">Читать уведомления WhatsApp вслух</string>
     <string name="compose_action_status">Состояние</string>

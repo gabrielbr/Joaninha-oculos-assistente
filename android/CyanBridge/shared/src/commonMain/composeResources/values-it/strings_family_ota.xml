@@ -5,7 +5,7 @@
     <string name="family_ota_description_tunebuds">Aggiorna il firmware Bluetooth degli occhiali via Bluetooth (aggiornamento AB Mate). Il firmware della fotocamera (Wi-Fi) non cambia.</string>
     <string name="family_ota_installed">Modello %1$s · firmware %2$s</string>
     <string name="family_ota_unknown">sconosciuto</string>
-    <string name="family_ota_warning">Tieni gli occhiali accesi, fuori dalla custodia e vicino al telefono finché l'aggiornamento non finisce. Non spegnerli e non chiudere CyanBridge. La batteria deve essere almeno al %1$s.</string>
+    <string name="family_ota_warning">Tieni gli occhiali accesi, fuori dalla custodia e vicino al telefono finché l'aggiornamento non finisce. Non spegnerli e non chiudere Joaninha. La batteria deve essere almeno al %1$s.</string>
     <string name="family_ota_check">Cerca aggiornamenti</string>
     <string name="family_ota_install_official">Aggiorna a %1$s</string>
     <string name="family_ota_install_file">Installa un file firmware</string>

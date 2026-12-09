@@ -1,7 +1,7 @@
 <resources>
     <string name="onboarding_vision_setup_label">Configurazione</string>
     <string name="onboarding_vision_title">Hai bisogno di assistenza visiva?</string>
-    <string name="onboarding_vision_body">CyanBridge può adattarsi alle persone cieche e ipovedenti con risposte vocali, controllo tramite i pulsanti degli occhiali e schermate più semplici. Puoi cambiarlo in qualsiasi momento nelle Impostazioni.</string>
+    <string name="onboarding_vision_body">Joaninha può adattarsi alle persone cieche e ipovedenti con risposte vocali, controllo tramite i pulsanti degli occhiali e schermate più semplici. Puoi cambiarlo in qualsiasi momento nelle Impostazioni.</string>
     <string name="onboarding_vision_option_yes">Sì, sono cieco o ipovedente</string>
     <string name="onboarding_vision_option_yes_body">Attiva l'assistenza visiva</string>
     <string name="onboarding_vision_option_no">No, usa l'app standard</string>

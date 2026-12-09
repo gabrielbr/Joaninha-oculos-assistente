@@ -37,7 +37,7 @@
     <string name="memomind_webplugins_close">Close plugin</string>
     <string name="memomind_webplugins_crashed">The plugin page stopped unexpectedly.</string>
     <string name="memomind_webplugins_perm_storage">Keep its own small saved data</string>
-    <string name="memomind_webplugins_perm_files">Open files you pick (not available in CyanBridge)</string>
+    <string name="memomind_webplugins_perm_files">Open files you pick (not available in Joaninha)</string>
     <string name="memomind_webplugins_perm_display">Draw on the glasses display</string>
     <string name="memomind_webplugins_perm_device_info">Read the glasses model, firmware and battery</string>
     <string name="memomind_webplugins_perm_device_events">Receive glasses buttons and head gestures</string>
@@ -45,5 +45,5 @@
     <string name="memomind_webplugins_perm_audio_capture">Record from the glasses microphone</string>
     <string name="memomind_webplugins_perm_audio_playback">Play sound on the phone</string>
     <string name="memomind_webplugins_perm_network">Use the internet</string>
-    <string name="memomind_webplugins_perm_location">Use your location (not available in CyanBridge)</string>
+    <string name="memomind_webplugins_perm_location">Use your location (not available in Joaninha)</string>
 </resources>

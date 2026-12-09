@@ -14,7 +14,7 @@
     <string name="mentra_ota_unofficial_client">На очках установлено неофициальное приложение, поэтому официальное обновление проверить нельзя.</string>
     <string name="mentra_ota_check_again">Проверить снова</string>
     <string name="mentra_ota_up_to_date">Mentra Live обновлены.</string>
-    <string name="mentra_ota_newer_than_release">На очках установлено ПО новее, чем рассчитано это приложение. Обновите CyanBridge, если функции работают неправильно.</string>
+    <string name="mentra_ota_newer_than_release">На очках установлено ПО новее, чем рассчитано это приложение. Обновите Joaninha, если функции работают неправильно.</string>
     <string name="mentra_ota_available_title">Доступно обновление: ПО Mentra Live %1$s</string>
     <string name="mentra_ota_continue_needed">Часть обновления установлена. Установите остальное, чтобы завершить.</string>
     <string name="mentra_ota_component_app">Приложение очков: сборка %1$s → %2$s</string>
@@ -30,7 +30,7 @@
     <string name="mentra_ota_wifi_required">Очки сами скачивают обновление. Сначала подключите их к сети Wi-Fi с доступом в интернет.</string>
     <string name="mentra_ota_microphone_in_use">Сначала остановите Gemini Live и голосовые вопросы. Обновлению нужны очки целиком.</string>
     <string name="mentra_ota_busy">Выполняется другая задача очков (синхронизация медиа, предпросмотр или обновление прошивки). Сначала остановите её.</string>
-    <string name="mentra_ota_downgrade">На очках установлено ПО новее, чем поддерживает это приложение. Вместо этого обновите CyanBridge.</string>
+    <string name="mentra_ota_downgrade">На очках установлено ПО новее, чем поддерживает это приложение. Вместо этого обновите Joaninha.</string>
     <string name="mentra_ota_cooldown">Ожидание, чтобы убедиться, что очки свободны, перед новой попыткой…</string>
     <string name="mentra_ota_update_now">Обновить сейчас</string>
     <string name="mentra_ota_continue_update">Продолжить обновление</string>

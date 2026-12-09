@@ -48,7 +48,7 @@
     <string name="compose_grant_access">授予访问权限</string>
     <string name="compose_shizuku_status">Shizuku 状态：%1$s</string>
     <string name="compose_local_agent_notification">朗读通知</string>
-    <string name="compose_local_agent_notification_description">获得通知访问权限后，CyanBridge 可以在手机解锁时朗读收到的 WhatsApp 通知文本。它不会读取 WhatsApp 数据库，也不会在手机锁定时播报通知。</string>
+    <string name="compose_local_agent_notification_description">获得通知访问权限后，Joaninha 可以在手机解锁时朗读收到的 WhatsApp 通知文本。它不会读取 WhatsApp 数据库，也不会在手机锁定时播报通知。</string>
     <string name="compose_notification_access">通知访问权限</string>
     <string name="compose_read_whatsapp_aloud">朗读 WhatsApp 通知</string>
     <string name="compose_action_status">状态</string>

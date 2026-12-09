@@ -1,7 +1,7 @@
 <resources>
     <string name="onboarding_vision_setup_label">Einrichtung</string>
     <string name="onboarding_vision_title">Brauchen Sie Sehunterstützung?</string>
-    <string name="onboarding_vision_body">CyanBridge kann sich an blinde und sehbehinderte Menschen anpassen: gesprochenes Feedback, Steuerung über die Brillentasten und einfachere Bildschirme. Sie können das jederzeit in den Einstellungen ändern.</string>
+    <string name="onboarding_vision_body">Joaninha kann sich an blinde und sehbehinderte Menschen anpassen: gesprochenes Feedback, Steuerung über die Brillentasten und einfachere Bildschirme. Sie können das jederzeit in den Einstellungen ändern.</string>
     <string name="onboarding_vision_option_yes">Ja, ich bin blind oder sehbehindert</string>
     <string name="onboarding_vision_option_yes_body">Sehunterstützung einschalten</string>
     <string name="onboarding_vision_option_no">Nein, die Standard-App verwenden</string>

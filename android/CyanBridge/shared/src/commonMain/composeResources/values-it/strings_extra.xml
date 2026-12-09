@@ -151,7 +151,7 @@
     <string name="media_empty">Nessuna foto o video sincronizzato.</string>
     <string name="media_video">Video</string>
     <string name="media_selected_content_description">Selezionato</string>
-    <string name="media_folder_hint">File scaricati da CyanBridge</string>
+    <string name="media_folder_hint">File scaricati da Joaninha</string>
 
     <string name="sync_flow_title">Scegli flusso di sincronizzazione</string>
     <string name="device_class_heycyan">HeyCyan</string>
@@ -204,7 +204,7 @@
     <string name="publish_submit">Invia plugin</string>
 
     <string name="pro_subscription_title">Abbonamento Pro</string>
-    <string name="pro_intro">Usa CyanBridge gratuitamente con i modelli locali. Pro è opzionale: IA cloud, suoni e parole di attivazione personalizzati per gli occhiali.</string>
+    <string name="pro_intro">Usa Joaninha gratuitamente con i modelli locali. Pro è opzionale: IA cloud, suoni e parole di attivazione personalizzati per gli occhiali.</string>
     <string name="pro_choose_plan">Scegli un piano</string>
     <string name="pro_free_trial">Prova gratuita - 30 giorni</string>
     <string name="pro_google_play_price">Google Play: %1$s</string>
@@ -409,7 +409,7 @@
     <string name="dashboard_requested">Richiesto: %1$s\nHardware: %2$s\nFirmware: %3$s</string>
     <string name="dashboard_contact_email">E-mail di contatto</string>
     <string name="dashboard_valid_email">Inserisci un indirizzo e-mail valido</string>
-    <string name="dashboard_email_supporting">Dettagli versione e diagnostica OTA saranno inviati a CyanBridge.</string>
+    <string name="dashboard_email_supporting">Dettagli versione e diagnostica OTA saranno inviati a Joaninha.</string>
     <string name="dashboard_sending">Invio...</string>
     <string name="dashboard_send_request">Invia richiesta</string>
     <string name="dashboard_ota_done">Fatto</string>
@@ -471,8 +471,8 @@
     <string name="settings_voice_filter_desc">Le domande con altre voci non ricevono risposta.</string>
     <string name="settings_voice_filter">Rispondi solo alla mia voce</string>
     <string name="voice_enroll_agree_record">Accetta e registra</string>
-    <string name="voice_enroll_title">Insegna la tua voce a CyanBridge</string>
-    <string name="voice_enroll_desc">Pronuncia tre frasi brevi perché CyanBridge risponda solo alla tua voce.</string>
+    <string name="voice_enroll_title">Insegna la tua voce a Joaninha</string>
+    <string name="voice_enroll_desc">Pronuncia tre frasi brevi perché Joaninha risponda solo alla tua voce.</string>
     <string name="voice_enroll_privacy">Il tuo profilo vocale è un dato biometrico. Resta su questo telefono e puoi eliminarlo nelle Impostazioni.</string>
     <string name="voice_enroll_mic_grant">Consenti microfono</string>
     <string name="voice_enroll_phrase_progress">Frase %1$d di %2$d</string>
@@ -484,12 +484,12 @@
     <string name="voice_enroll_retry_clipped">Troppo forte. Allontana un po’ il telefono.</string>
     <string name="voice_enroll_retry_inconsistent">Questa suonava diversa. Ripetila in un posto tranquillo.</string>
     <string name="voice_enroll_error">Registrazione non riuscita: %1$s</string>
-    <string name="voice_enroll_done_ready">Fatto. Ora CyanBridge risponde solo alla tua voce.</string>
+    <string name="voice_enroll_done_ready">Fatto. Ora Joaninha risponde solo alla tua voce.</string>
     <string name="voice_enroll_done_pending">Salvato. Il riconoscimento della voce parte quando il modello vocale è installato.</string>
     <string name="voice_enroll_skip">Salta</string>
     <string name="voice_enroll_continue">Continua</string>
     <string name="voice_enroll_close">Chiudi</string>
-    <string name="voice_enroll_phrase_1">Ehi CyanBridge, cosa sto guardando in questo momento?</string>
+    <string name="voice_enroll_phrase_1">Ehi Joaninha, cosa sto guardando in questo momento?</string>
     <string name="voice_enroll_phrase_2">Leggi il cartello davanti a me e dimmi cosa c’è scritto.</string>
     <string name="voice_enroll_phrase_3">Ricordami di comprare pane fresco e caffè tornando a casa.</string>
     <string name="pro_memory_for_cloud">Usa la mia memoria con i modelli cloud</string>
