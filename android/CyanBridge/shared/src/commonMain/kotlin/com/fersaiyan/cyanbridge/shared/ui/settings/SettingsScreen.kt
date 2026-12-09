@@ -32,6 +32,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AutoAwesome
+import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material.icons.outlined.WarningAmber
 import androidx.compose.material.icons.outlined.ExpandLess
 import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material3.Button
@@ -118,6 +120,12 @@ data class SettingsUiState(
     /** Size of the speaker model when it can be downloaded now (enrolled, hosted, not installed). */
     val voiceModelDownloadSize: String? = null,
     val visionAssistanceEnabled: Boolean = false,
+    /** Joaninha "Quem responde": who answers now, in words. Blank on hosts without it. */
+    val answerSourceTitle: String = "",
+    val answerSourceDetail: String = "",
+    val answerReady: Boolean = false,
+    /** True when answers go to Gemini or another server, so its model list can be offered. */
+    val answerUsesServer: Boolean = false,
     /** HeyCyan Wi-Fi media sync is Android-only; hosts without it leave this false. */
     val mediaSyncFlowAvailable: Boolean = false,
     /** The remembered media sync flow; null asks on every Sync tap. */
@@ -159,6 +167,9 @@ interface SettingsScreenActions {
     fun setAnswerOnlyMyVoice(enabled: Boolean) = Unit
     fun downloadVoiceModel() = Unit
     fun setVisionAssistanceEnabled(enabled: Boolean) = Unit
+    fun openAnswerSetup() = Unit
+    fun chooseAnswerModel() = Unit
+    fun testAnswer() = Unit
     fun setMediaSyncFlow(flow: GlassesSyncFlow?) = Unit
 }
 
@@ -205,12 +216,9 @@ fun SettingsScreen(
             ),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            item {
-                ProSubscriptionCard(
-                    isSubscribed = state.isProSubscribed,
-                    proPlan = state.proPlan,
-                    onClick = actions::openSubscription,
-                )
+            // Joaninha: who answers comes first; it is what makes the glasses useful. No Pro subscription card.
+            if (state.answerSourceTitle.isNotBlank()) {
+                item { AnswerSourceCard(state, actions) }
             }
             if (state.meetingRecording) {
                 item {
@@ -514,6 +522,55 @@ private fun QuickActionCard(
 }
 
 @OptIn(ExperimentalResourceApi::class)
+/** Who answers the glasses' questions, in words, with one red action only while nothing is ready. */
+@Composable
+private fun AnswerSourceCard(state: SettingsUiState, actions: SettingsScreenActions) {
+    androidx.compose.material3.Card(
+        modifier = Modifier.fillMaxWidth().testTag("settings_answer_source"),
+        colors = androidx.compose.material3.CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+        shape = MaterialTheme.shapes.extraLarge,
+    ) {
+        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text("Quem responde", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                androidx.compose.material3.Icon(
+                    if (state.answerReady) androidx.compose.material.icons.Icons.Outlined.Check
+                    else androidx.compose.material.icons.Icons.Outlined.WarningAmber,
+                    contentDescription = null,
+                    tint = if (state.answerReady) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.primary,
+                )
+                Column {
+                    Text(state.answerSourceTitle, style = MaterialTheme.typography.titleMedium)
+                    if (state.answerSourceDetail.isNotBlank()) {
+                        Text(state.answerSourceDetail, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+            }
+            if (state.answerReady) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedButton(onClick = actions::openAnswerSetup, modifier = Modifier.weight(1f).heightIn(min = 48.dp), shapes = ButtonDefaults.shapes()) {
+                        Text("Trocar")
+                    }
+                    OutlinedButton(onClick = actions::testAnswer, modifier = Modifier.weight(1f).heightIn(min = 48.dp), shapes = ButtonDefaults.shapes()) {
+                        Text("Testar a resposta")
+                    }
+                }
+                if (state.answerUsesServer) {
+                    TextButton(onClick = actions::chooseAnswerModel, modifier = Modifier.heightIn(min = 48.dp), shapes = ButtonDefaults.shapes()) {
+                        Text("Escolher o modelo")
+                    }
+                }
+            } else {
+                androidx.compose.material3.Button(
+                    onClick = actions::openAnswerSetup,
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+                    shapes = ButtonDefaults.shapes(),
+                ) { Text("Escolher quem responde") }
+            }
+        }
+    }
+}
+
 @Composable
 private fun AiAutomationContent(state: SettingsUiState, actions: SettingsScreenActions) {
     Text(
@@ -528,12 +585,13 @@ private fun AiAutomationContent(state: SettingsUiState, actions: SettingsScreenA
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
     val selectedProvider = AgentProviderAvailability.effective(state.providerType, state.availableProviders)
+    // Joaninha has no Pro subscription: that choice is not offered.
     // Pro without an active plan is not applied: the Pro benefits screen opens instead (the purchase switches to Pro).
     val choose: (AgentProviderType) -> Unit = { type ->
         if (type == AgentProviderType.PRO_SUBSCRIPTION && !state.isProSubscribed) actions.openSubscription()
         else actions.setProviderType(type)
     }
-    state.availableProviders.forEach { type ->
+    state.availableProviders.filter { it != AgentProviderType.PRO_SUBSCRIPTION }.forEach { type ->
         Row(
             modifier = Modifier
                 .fillMaxWidth()

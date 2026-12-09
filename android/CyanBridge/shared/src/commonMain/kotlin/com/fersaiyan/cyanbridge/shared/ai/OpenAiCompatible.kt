@@ -137,11 +137,30 @@ object OpenAiCompatible {
                     }
                 }
             }
-            put("max_tokens", maxTokens)
+            val effort = geminiReasoningEffort(model)
+            if (effort != null) put("reasoning_effort", effort)
+            put("max_tokens", if (effort != null) maxOf(maxTokens, GEMINI_MIN_MAX_TOKENS) else maxTokens)
             put("temperature", temperature)
             if (stream) put("stream", true)
         }
     }
+
+    /**
+     * Joaninha: Gemini models think before answering and the thinking counts against max_tokens, so
+     * the app's 8 to 32-token routing calls would come back empty. Keep thinking to the minimum the
+     * model allows and never ask for fewer than [GEMINI_MIN_MAX_TOKENS]. Null for other models.
+     */
+    fun geminiReasoningEffort(model: String): String? {
+        val name = model.trim().lowercase().removePrefix("models/")
+        if (!name.startsWith("gemini")) return null
+        return when {
+            name.startsWith("gemini-2.5-flash") -> "none"
+            "pro" in name -> "low"
+            else -> "minimal"
+        }
+    }
+
+    const val GEMINI_MIN_MAX_TOKENS = 512
 
     /** The reply text of a non-streamed completion; throws when there is none. */
     fun parseChatCompletion(body: String): String {
