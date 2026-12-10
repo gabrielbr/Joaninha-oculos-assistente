@@ -11,4 +11,9 @@
     <string name="onboarding_skip_all">全部跳过</string>
     <string name="onboarding_next">下一步</string>
     <string name="onboarding_get_started">开始使用</string>
+    <string name="onboarding_ram_too_low">此手机有 %1$s GB 内存。手机端 AI 至少需要 4 GB，因此眼镜提问由云端回答，每天可免费回答 10 次。</string>
+    <string name="onboarding_optional_features_title">可选功能</string>
+    <string name="onboarding_optional_features_desc">AutoDiary、Auto Audio、Local Agent 和 Pro 都是可选的。需要时可在插件中开启。</string>
+    <string name="onboarding_optional_features_details">每个插件只在开启时请求所需的权限。</string>
+    <string name="onboarding_voice_details">当您提问、说出唤醒词或录制会议时会使用麦克风。Apple 语音识别会把您的话转成文字。您也可以稍后再允许。</string>
 </resources>

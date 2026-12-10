@@ -525,6 +525,7 @@
     <string name="settings_voice_profile_delete">Excluir perfil de voz</string>
     <string name="settings_voice_model_download">Baixar modelo de voz (%1$s)</string>
     <string name="settings_voice_filter_desc">Perguntas em outras vozes não são respondidas.</string>
+    <string name="settings_voice_filter_unfiltered">Perguntas enviadas ao Tasker ou ao assistente do telefone não são verificadas.</string>
     <string name="settings_voice_filter">Responder só à minha voz</string>
     <string name="voice_enroll_agree_record">Concordar e gravar</string>
     <string name="voice_enroll_title">Ensine sua voz à Joaninha</string>
@@ -554,4 +555,7 @@
     <string name="dashboard_tunebuds_live_description">Liga os óculos ao hotspot do celular e mostra a câmera ao vivo.</string>
     <string name="dashboard_heycyan_live_preview">Ver a câmera ao vivo</string>
     <string name="dashboard_heycyan_live_description">Mostra a câmera dos óculos ao vivo, pelo Wi-Fi direto.</string>
+    <string name="dashboard_live_image_periodic">Foto a cada 30 s</string>
+    <string name="settings_follow_ups">Continuar conversa</string>
+    <string name="settings_follow_ups_description">Depois de cada resposta, um bipe e 5 segundos para perguntar de novo sem dizer Hey Cyan. Por voz: Hey Cyan, ligar continuação / desligar continuação.</string>
 </resources>

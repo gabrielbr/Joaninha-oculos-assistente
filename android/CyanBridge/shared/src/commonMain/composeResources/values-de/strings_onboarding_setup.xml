@@ -11,4 +11,9 @@
     <string name="onboarding_skip_all">Alle überspringen</string>
     <string name="onboarding_next">Weiter</string>
     <string name="onboarding_get_started">Loslegen</string>
+    <string name="onboarding_ram_too_low">Dieses Telefon hat %1$s GB Arbeitsspeicher. KI auf dem Telefon braucht mindestens 4 GB, daher werden Fragen an die Brille in der Cloud beantwortet, mit 10 kostenlosen Antworten pro Tag.</string>
+    <string name="onboarding_optional_features_title">Optionale Funktionen</string>
+    <string name="onboarding_optional_features_desc">AutoDiary, Auto Audio, Local Agent und Pro sind optional. Schalten Sie sie bei Bedarf unter Plugins ein.</string>
+    <string name="onboarding_optional_features_details">Jedes Plugin fragt erst beim Einschalten und nur nach den Berechtigungen, die es braucht.</string>
+    <string name="onboarding_voice_details">Das Mikrofon wird verwendet, wenn Sie eine Frage stellen, das Aktivierungswort sagen oder ein Meeting aufnehmen. Die Spracherkennung von Apple macht daraus Text. Sie können es auch später erlauben.</string>
 </resources>

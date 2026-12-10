@@ -38,6 +38,8 @@ data class GlassesDashboardUiState(
     /** The "Start Gemini Live now" button (Android): Live with the user's usual mode, also where no local model runs. */
     val showStartGeminiLive: Boolean = false,
     val geminiLiveImageDelaySeconds: Int = 0,
+    /** iOS: the third Live image choice is a photo every 30 s (no glasses video), not live video. */
+    val geminiLivePeriodicPhotos: Boolean = false,
     val wearingDetectionEnabled: Boolean? = null,
     val videoRecordingDurationSeconds: Int? = null,
     val videoRecordingDurationOptionsSeconds: List<Int> = emptyList(),
@@ -46,6 +48,8 @@ data class GlassesDashboardUiState(
     val showHeyCyanControls: Boolean = false,
     val showEyevueControls: Boolean = false,
     val showTuneBudsControls: Boolean = false,
+    /** The "What does this button do?" entry to the controls guide (HeyCyan glasses, Android host). */
+    val controlsGuideAvailable: Boolean = false,
     val isVideoRecording: Boolean = false,
     val isAudioRecording: Boolean = false,
     val showCaptureSettings: Boolean = false,
@@ -458,6 +462,9 @@ sealed interface GlassesDashboardAction {
     data object StartSync : GlassesDashboardAction
     data object StopSync : GlassesDashboardAction
     data object ToggleAdvanced : GlassesDashboardAction
+
+    /** Opens the controls guide of the connected glasses. */
+    data object OpenControlsGuide : GlassesDashboardAction
     data object StartAgent : GlassesDashboardAction
     data object StopAgent : GlassesDashboardAction
     data object RunAgentDemo : GlassesDashboardAction

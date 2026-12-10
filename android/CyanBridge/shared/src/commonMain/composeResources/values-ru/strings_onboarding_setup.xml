@@ -11,4 +11,9 @@
     <string name="onboarding_skip_all">Пропустить всё</string>
     <string name="onboarding_next">Далее</string>
     <string name="onboarding_get_started">Начать</string>
+    <string name="onboarding_ram_too_low">У этого телефона %1$s ГБ памяти. Для ИИ на телефоне нужно не меньше 4 ГБ, поэтому на вопросы с очков отвечает облако: 10 бесплатных ответов в день.</string>
+    <string name="onboarding_optional_features_title">Дополнительные функции</string>
+    <string name="onboarding_optional_features_desc">AutoDiary, Auto Audio, Local Agent и Pro необязательны. Включите их в разделе «Плагины», когда захотите.</string>
+    <string name="onboarding_optional_features_details">Каждый плагин запрашивает только нужные разрешения и только при включении.</string>
+    <string name="onboarding_voice_details">Микрофон используется, когда вы задаёте вопрос, произносите слово активации или записываете встречу. Распознавание речи Apple превращает слова в текст. Разрешить можно и позже.</string>
 </resources>

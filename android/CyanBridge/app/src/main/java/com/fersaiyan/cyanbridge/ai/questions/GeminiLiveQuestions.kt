@@ -67,7 +67,8 @@ internal class GeminiLiveQuestions(
      * The dashboard's "Start Gemini Live now": a session with no first question, in the user's usual Live mode (the
      * free relay without a paid plan, the plan's Economy/Private mode with one).
      */
-    fun startNow() {
+    /** Free Live for non-paid users, the Pro mode for paid plans. [source] names the caller in the log. */
+    fun startNow(source: String = "dashboard") {
         val context = env.host?.activity ?: env.appContext
         if (!com.fersaiyan.cyanbridge.ai.live.GeminiLiveGate.isEnabled(context)) {
             Log.i("GeminiLive", "Live start refused: Gemini ao vivo is off in Ajustes")
@@ -78,7 +79,7 @@ internal class GeminiLiveQuestions(
             userQuestion = null,
         )
         val useRelay = !hasPaidPlan(context)
-        Log.i("GeminiLive", "Live started from the dashboard useRelay=$useRelay")
+        Log.i("GeminiLive", "Live started from $source useRelay=$useRelay")
         GeminiLivePermissionGateActivity.launch(
             context = context,
             language = languageTag(),

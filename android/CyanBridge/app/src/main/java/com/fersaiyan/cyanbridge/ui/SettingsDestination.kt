@@ -68,6 +68,7 @@ import com.fersaiyan.cyanbridge.ai.speaker.SpeakerModelStore
 import com.fersaiyan.cyanbridge.ai.speaker.SpeakerModels
 import com.fersaiyan.cyanbridge.ai.speaker.VoiceProfile
 import com.fersaiyan.cyanbridge.ui.voiceprofile.VoiceEnrollmentDestination
+import com.fersaiyan.cyanbridge.shared.accessibility.AccessibleMode
 import com.fersaiyan.cyanbridge.shared.accessibility.VisionAssistancePreferences
 import com.fersaiyan.cyanbridge.ui.accessibility.visionAssistancePreferences
 import com.fersaiyan.cyanbridge.shared.glasses.GlassesSyncFlow
@@ -246,6 +247,8 @@ class SettingsDestination : NavScreen(), SettingsScreenActions {
             meetingCaptureSource = meeting.source,
             questionRoutingAvailable = true,
             questionRoutingMode = QuestionRoutingPrefs.mode(this),
+            keepAiReadyAvailable = true,
+            keepAiReady = com.fersaiyan.cyanbridge.localmodels.residency.ModelResidency.settingOn(this),
             shadowRoutingAvailable = BuildConfig.DEBUG,
             voiceProfileAvailable = true,
             voiceProfileEnrolled = VoiceProfile.isEnrolled(this),
@@ -263,6 +266,7 @@ class SettingsDestination : NavScreen(), SettingsScreenActions {
             answerUsesServer = com.fersaiyan.cyanbridge.ai.setup.AnswerSetup.isConfigured(this),
             mediaSyncFlowAvailable = true,
             mediaSyncFlow = AppPrefs.Main.mediaSyncFlow[this],
+            glassesControlsAvailable = true,
         )
     }
 
@@ -288,6 +292,11 @@ class SettingsDestination : NavScreen(), SettingsScreenActions {
     override fun openAnswerSetup() = com.fersaiyan.cyanbridge.ai.setup.AnswerSetupDialogs.open(activity) { refreshSettingsUi() }
     override fun chooseAnswerModel() = com.fersaiyan.cyanbridge.ai.setup.AnswerSetupDialogs.chooseModel(activity) { refreshSettingsUi() }
     override fun testAnswer() = com.fersaiyan.cyanbridge.ai.setup.AnswerSetupDialogs.test(activity)
+
+    override fun setKeepAiReady(enabled: Boolean) {
+        com.fersaiyan.cyanbridge.localmodels.residency.ModelResidency.setEnabled(this, enabled)
+        settingsUiState = settingsUiState.copy(keepAiReady = enabled)
+    }
 
     override fun setVisionAssistanceEnabled(enabled: Boolean) {
         LargeTextMode.set(enabled)
@@ -387,6 +396,10 @@ class SettingsDestination : NavScreen(), SettingsScreenActions {
 
     override fun openAppearance() {
         startActivity(AppRoute.APPEARANCE.intent(this))
+    }
+
+    override fun openGlassesControls() {
+        startActivity(AppRoute.GLASSES_CONTROLS.intent(this))
     }
 
     override fun openAppLanguageSelection() {

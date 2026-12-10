@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.ui.graphics.Color
 import com.fersaiyan.cyanbridge.shared.ui.ascii.ParrotMiniScene
 import com.fersaiyan.cyanbridge.shared.ui.ascii.AsciiAnimation
+import com.fersaiyan.cyanbridge.shared.assistant.SpokenFollowUps
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.Spring
@@ -68,10 +69,12 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.fersaiyan.cyanbridge.shared.generated.resources.*
+import com.fersaiyan.cyanbridge.shared.accessibility.AccessibleMode
 import com.fersaiyan.cyanbridge.shared.navigation.AppDestination
 import com.fersaiyan.cyanbridge.shared.icons.imageVector
 import com.fersaiyan.cyanbridge.shared.glasses.GlassesSyncFlow
 import com.fersaiyan.cyanbridge.shared.ai.AgentProviderAvailability
+import com.fersaiyan.cyanbridge.shared.assistant.VoiceShortcutBook
 import com.fersaiyan.cyanbridge.shared.settings.AgentProviderType
 import com.fersaiyan.cyanbridge.shared.settings.CaptureSource
 import com.fersaiyan.cyanbridge.shared.settings.MemoryPrivacyMode
@@ -86,9 +89,14 @@ import com.fersaiyan.cyanbridge.shared.ui.components.InfoButton
 import com.fersaiyan.cyanbridge.shared.ui.components.InfoTexts
 import com.fersaiyan.cyanbridge.shared.ui.localizedDestinationLabel
 import com.fersaiyan.cyanbridge.shared.ui.localizedProviderLabel
+import com.fersaiyan.cyanbridge.shared.ui.localizedLanguageLabel
 
 data class SettingsUiState(
     val isProSubscribed: Boolean = false,
+    /** Hosts without Gemini Live leave this false so Pro is not sold with it. */
+    val geminiLiveAvailable: Boolean = true,
+    /** Live images: the third choice is a photo every 30 s (iOS) instead of live video. */
+    val geminiLivePeriodicPhotos: Boolean = false,
     val proPlan: String = "Pro",
     val appLanguageLabel: String = "System default",
     val providerType: AgentProviderType = AgentProviderType.LOCAL_AGENT,
@@ -113,6 +121,9 @@ data class SettingsUiState(
     /** Glasses voice-question routing is Android-only for now; hosts without it leave this false. */
     val questionRoutingAvailable: Boolean = false,
     val questionRoutingMode: QuestionRoutingMode = QuestionRoutingMode.SMART,
+    /** "Keep AI ready while glasses are connected" (model residency + glasses foreground service); Android only. */
+    val keepAiReadyAvailable: Boolean = false,
+    val keepAiReady: Boolean = true,
     /** SHADOW is a diagnostics mode, offered only in debug builds. */
     val shadowRoutingAvailable: Boolean = false,
     /** Voice enrollment is Android-only for now; hosts without it leave this false. */
@@ -137,6 +148,8 @@ data class SettingsUiState(
     val mediaSyncFlowAvailable: Boolean = false,
     /** The remembered media sync flow; null asks on every Sync tap. */
     val mediaSyncFlow: GlassesSyncFlow? = null,
+    /** The glasses controls guide (Android-only for now); hosts without it leave this false. */
+    val glassesControlsAvailable: Boolean = false,
 )
 
 /** Platform-owned effects stay in the platform layer; this composable only renders state and dispatches intent. */
@@ -169,6 +182,7 @@ interface SettingsScreenActions {
     fun sendDebugLogs()
     fun stopMeetingCapture()
     fun setQuestionRoutingMode(mode: QuestionRoutingMode) = Unit
+    fun setKeepAiReady(enabled: Boolean) = Unit
     fun openVoiceEnrollment() = Unit
     fun deleteVoiceProfile() = Unit
     fun setAnswerOnlyMyVoice(enabled: Boolean) = Unit
@@ -181,6 +195,7 @@ interface SettingsScreenActions {
     /** Looks for a new Joaninha version now and says what it found. */
     fun checkForUpdate() = Unit
     fun setMediaSyncFlow(flow: GlassesSyncFlow?) = Unit
+    fun openGlassesControls() = Unit
 }
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalResourceApi::class)
@@ -192,7 +207,16 @@ fun SettingsScreen(
     actions: SettingsScreenActions,
     // Hosts that already draw the app-level navigation shell (iOS) pass false.
     showNavigationBar: Boolean = true,
+    // iOS: the voice shortcuts made by voice ("Hey Cyan, configurar comando"); Android passes none.
+    voiceShortcuts: VoiceShortcutBook? = null,
+    /** Accessible mode opens the simple settings page (AccessibleSettingsScreen) first. */
+    accessible: Boolean = AccessibleMode.isOn,
 ) {
+    var showAllSettings by rememberSaveable { mutableStateOf(false) }
+    if (accessible && !showAllSettings) {
+        AccessibleSettingsScreen(state, actions, showNavigationBar, onShowAllSettings = { showAllSettings = true }, voiceCommands = voiceShortcuts)
+        return
+    }
     Scaffold(
         contentWindowInsets = WindowInsets.safeDrawing,
         topBar = {
@@ -247,7 +271,7 @@ fun SettingsScreen(
                     title = stringResource(Res.string.settings_language),
                     subtitle = stringResource(
                         Res.string.settings_language_description,
-                        state.appLanguageLabel,
+                        localizedLanguageLabel(state.appLanguageLabel),
                     ),
                     actionLabel = stringResource(Res.string.action_change),
                     onClick = actions::openAppLanguageSelection,
@@ -264,6 +288,8 @@ fun SettingsScreen(
                     info = InfoTexts.UPDATES,
                 )
             }
+            // Continuar conversa (upstream 2.6.1): a beep and a few seconds to ask again without the wake word.
+            item { FollowUpsCard() }
             // Large type and simple screens: only who answers, appearance, language,
             // accessibility and support. The rest stays one switch away.
             if (!LargeTextMode.enabled) {
@@ -331,6 +357,17 @@ fun SettingsScreen(
                     ) {
                         DataContent(actions)
                     }
+                }
+            }
+            if (state.glassesControlsAvailable) {
+                item {
+                    QuickActionCard(
+                        title = stringResource(Res.string.settings_glasses_controls),
+                        subtitle = stringResource(Res.string.settings_glasses_controls_description),
+                        actionLabel = stringResource(Res.string.action_open),
+                        onClick = actions::openGlassesControls,
+                        testTag = "settings_glasses_controls",
+                    )
                 }
             }
             item {
@@ -754,6 +791,31 @@ private fun QuestionRoutingContent(state: SettingsUiState, actions: SettingsScre
             }
         }
     }
+    if (state.keepAiReadyAvailable) {
+        // One toggleable row, so screen readers read the label, description and switch state together.
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 56.dp)
+                .testTag("settings_keep_ai_ready")
+                .toggleable(
+                    value = state.keepAiReady,
+                    role = Role.Switch,
+                    onValueChange = actions::setKeepAiReady,
+                ),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
+                Text(stringResource(Res.string.settings_keep_ai_ready), style = MaterialTheme.typography.bodyMedium)
+                Text(
+                    stringResource(Res.string.settings_keep_ai_ready_desc),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            Switch(checked = state.keepAiReady, onCheckedChange = null)
+        }
+    }
     if (!state.voiceProfileAvailable) return
     Text(
         text = stringResource(Res.string.settings_voice_profile_title),
@@ -784,6 +846,12 @@ private fun QuestionRoutingContent(state: SettingsUiState, actions: SettingsScre
                 Text(stringResource(Res.string.settings_voice_filter), style = MaterialTheme.typography.bodyMedium)
                 Text(
                     stringResource(Res.string.settings_voice_filter_desc),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                // Routes that hand the question to another app are never checked.
+                Text(
+                    stringResource(Res.string.settings_voice_filter_unfiltered),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -969,6 +1037,33 @@ private fun SettingRow(
             }
         }
         trailing()
+    }
+}
+
+/** "Continue conversation": the shared follow-up window setting ([SpokenFollowUps]), read by Android and iOS. */
+@Composable
+private fun FollowUpsCard() {
+    var on by rememberSaveable { mutableStateOf(SpokenFollowUps.enabled()) }
+    OutlinedCard(
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("settings_follow_ups")
+            .toggleable(value = on, role = Role.Switch) { checked ->
+                on = checked
+                SpokenFollowUps.setEnabled(checked)
+            },
+    ) {
+        Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f).padding(end = 12.dp)) {
+                Text(stringResource(Res.string.settings_follow_ups), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                Text(
+                    stringResource(Res.string.settings_follow_ups_description),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            Switch(checked = on, onCheckedChange = null)
+        }
     }
 }
 

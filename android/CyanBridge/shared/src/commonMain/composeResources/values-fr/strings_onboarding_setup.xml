@@ -11,4 +11,9 @@
     <string name="onboarding_skip_all">Tout ignorer</string>
     <string name="onboarding_next">Suivant</string>
     <string name="onboarding_get_started">Commencer</string>
+    <string name="onboarding_ram_too_low">Ce téléphone a %1$s Go de mémoire. L'IA sur le téléphone demande au moins 4 Go : les questions des lunettes sont donc traitées dans le cloud, avec 10 réponses gratuites par jour.</string>
+    <string name="onboarding_optional_features_title">Fonctions facultatives</string>
+    <string name="onboarding_optional_features_desc">AutoDiary, Auto Audio, Local Agent et Pro sont facultatifs. Activez-les dans Plugins quand vous voulez.</string>
+    <string name="onboarding_optional_features_details">Chaque plugin ne demande que les autorisations nécessaires, au moment où vous l'activez.</string>
+    <string name="onboarding_voice_details">Le micro sert quand vous posez une question, dites le mot d'activation ou enregistrez une réunion. La reconnaissance vocale d'Apple transforme vos paroles en texte. Vous pouvez aussi l'autoriser plus tard.</string>
 </resources>

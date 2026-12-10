@@ -33,10 +33,6 @@
 
     <string name="onboarding_accessibility_disclosure_title">접근성 액세스 안내</string>
     <string name="onboarding_accessibility_disclosure_body">CyanBridge에는 자체 접근성 서비스가 없습니다. 화면 기억과 로컬 에이전트는 Tasker와 AutoInput을 통해 작동합니다. AutoInput의 접근성 서비스가 화면에 표시된 앱의 텍스트와 인터페이스 구조를 읽고, 로컬 에이전트가 사용자를 대신해 탭하고, 입력하고, 스크롤하고, 탐색하도록 합니다. AutoInput 접근성은 사용자가 직접 활성화하며 CyanBridge는 절대 자동으로 켜지 않습니다. 화면 콘텐츠는 화면 기억을 위해 로컬에 저장됩니다. 로컬 에이전트에 작업을 요청하면 현재 화면 콘텐츠가 선택한 AI 제공업체에서 처리될 수 있으며, 클라우드 제공업체를 선택한 경우 해당 업체가 포함될 수 있습니다. 스크린샷은 선택 사항이며 기본적으로 꺼져 있습니다. CyanBridge Local Agent Tasker 프로필에서 켤 수 있으며, 켠 뒤에는 각 계획 스크린샷이 선택한 플래너로 전송됩니다. 클라우드 또는 Pro 플래너도 포함됩니다. Tasker에서 차단한 앱은 건너뜁니다. 언제든지 AutoInput 접근성, 화면 기억 또는 로컬 에이전트를 끌 수 있습니다.</string>
-    <string name="onboarding_skip_all">모두 건너뛰기</string>
-    <string name="onboarding_back">뒤로</string>
-    <string name="onboarding_next">다음</string>
-    <string name="onboarding_get_started">시작하기</string>
     <string name="meta_diagnostics_title">Meta Ray-Ban 진단</string>
     <string name="meta_diagnostics_description">문제 조사를 위해 Joaninha가 최근 Meta DAT 상태, 오류, 기기 세부 정보 및 필터링된 logcat 항목을 수집합니다.</string>
     <string name="meta_pairing_title">Meta 안경 페어링</string>
@@ -81,4 +77,19 @@
     <string name="voice_profile_delete_title">음성 프로필을 삭제할까요?</string>
     <string name="voice_profile_delete_body">이 휴대폰에서 녹음한 문장과 음성 템플릿이 삭제됩니다.</string>
     <string name="voice_profile_delete_confirm">삭제</string>
+    <string name="plugin_voices_section">목소리</string>
+    <string name="plugin_voice_profile_hint">음성 프로필을 설정하면 CyanBridge가 내 목소리와 다른 사람의 목소리를 구분합니다.</string>
+    <string name="plugin_voice_profile_setup">음성 프로필 설정</string>
+    <string name="translator_own_voice_note">내 목소리는 번역하지 않습니다.</string>
+    <string name="captions_own_voice_note">내 목소리는 자막으로 표시하지 않습니다.</string>
+    <string name="translator_two_way">양방향 대화</string>
+    <string name="translator_two_way_desc">다른 사람의 말은 내 언어로 번역되어 내 귀에 들립니다. 내가 한 말은 상대의 언어로 번역되어 휴대전화 스피커로 나옵니다.</string>
+    <string name="translator_two_way_needs_profile">음성 프로필이 필요합니다.</string>
+    <string name="translator_two_way_needs_android13">Android 13 이상이 필요합니다.</string>
+    <string name="translator_two_way_needs_recognizer">두 언어 모두 기기 내 음성 인식이 필요합니다.</string>
+    <string name="translator_two_way_needs_language">상대의 언어를 선택하세요(자동 감지 끄기).</string>
+    <string name="onboarding_skip_all">모두 건너뛰기</string>
+    <string name="onboarding_back">뒤로</string>
+    <string name="onboarding_next">다음</string>
+    <string name="onboarding_get_started">시작하기</string>
 </resources>

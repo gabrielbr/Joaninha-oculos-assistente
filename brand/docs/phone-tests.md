@@ -1,5 +1,12 @@
 # What still needs testing on the phone
 
+## v0.1.26
+- [ ] Óculos → Câmera → **O que este botão faz?**: the guide opens and matches your glasses. Does it say what one press does?
+- [ ] Ajustes → **Continuar conversa** on: after an answer, a beep, then ask again without "Hey Cyan".
+- [ ] With nobody set to answer, a question from the glasses still says nobody answers yet (no cloud answer, no "teste grátis" offer).
+- [ ] Letras grandes on: the app looks as before (four tabs, big text), not a new simplified layout.
+- [ ] Setup on a fresh install: same steps as before (Óculos, Quem responde, Pronto).
+
 ## v0.1.25
 - [ ] Óculos with the glasses off: Procurar óculos is the first button under the status.
 - [ ] Óculos with the glasses on: Perguntar is right under the status; Desconectar is near the bottom.

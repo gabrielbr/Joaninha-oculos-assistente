@@ -11,4 +11,9 @@
     <string name="onboarding_skip_all">Omitir todo</string>
     <string name="onboarding_next">Siguiente</string>
     <string name="onboarding_get_started">Comenzar</string>
+    <string name="onboarding_ram_too_low">Este teléfono tiene %1$s GB de memoria. La IA en el teléfono necesita al menos 4 GB, así que las preguntas de las gafas se responden en la nube, con 10 respuestas gratis al día.</string>
+    <string name="onboarding_optional_features_title">Funciones opcionales</string>
+    <string name="onboarding_optional_features_desc">AutoDiary, Auto Audio, Local Agent y Pro son opcionales. Actívalos en Plugins cuando quieras.</string>
+    <string name="onboarding_optional_features_details">Cada plugin pide solo los permisos que necesita, cuando lo activas.</string>
+    <string name="onboarding_voice_details">El micrófono se usa cuando haces una pregunta, dices la palabra de activación o grabas una reunión. El reconocimiento de voz de Apple convierte tus palabras en texto. También puedes permitirlo más tarde.</string>
 </resources>

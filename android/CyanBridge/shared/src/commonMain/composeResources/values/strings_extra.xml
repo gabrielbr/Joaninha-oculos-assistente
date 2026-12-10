@@ -383,11 +383,12 @@
     <string name="dashboard_custom_provider">Local / Pro / Tasker</string>
     <string name="dashboard_test_voice">Test voice</string>
     <string name="dashboard_start_gemini_live">Start Gemini Live now</string>
-    <string name="live_tip_title">Gemini Live when you want it</string>
-    <string name="live_tip_body">The AI model on this phone answers your glasses questions. To talk with Gemini Live, just say &quot;Start live&quot; or &quot;Begin live mode&quot; to your glasses and the assistant starts it for you. You can also tap Start Gemini Live now on the Glasses screen.</string>
+    <string name="live_tip_title">Talk with Gemini Live</string>
+    <string name="live_tip_body">Say &quot;Start live&quot; to your glasses. Gemini Live is free for 25 minutes a day.</string>
+    <string name="live_tip_downloading">Answers from the AI on your phone are free and unlimited. Until it finishes downloading, questions are answered in the cloud, with 10 free answers a day.</string>
     <string name="live_tip_ok">Got it</string>
     <string name="no_local_model_title">No local model downloaded</string>
-    <string name="no_local_model_body">Local Models is selected, but no model is downloaded yet. Download one (about %1$s GB) to answer questions on your phone, or start Gemini Live from the dashboard.</string>
+    <string name="no_local_model_body">Local Models is selected, but no model is downloaded yet. Download one (about %1$s GB) to answer questions on your phone. Until then, you get 10 free cloud answers a day.</string>
     <string name="no_local_model_download">Download recommended model</string>
     <string name="no_local_model_start_live">Start Gemini Live</string>
     <string name="no_local_model_later">Later</string>
@@ -536,6 +537,7 @@
     <string name="settings_voice_profile_delete">Delete voice profile</string>
     <string name="settings_voice_model_download">Download voice model (%1$s)</string>
     <string name="settings_voice_filter_desc">Questions in other voices are not answered.</string>
+    <string name="settings_voice_filter_unfiltered">Questions sent to Tasker or the phone assistant are not checked.</string>
     <string name="settings_voice_filter">Answer only my voice</string>
     <string name="voice_enroll_agree_record">Agree and record</string>
     <string name="voice_enroll_title">Teach Joaninha your voice</string>
@@ -561,4 +563,7 @@
     <string name="voice_enroll_phrase_3">Remind me to buy fresh bread and coffee on the way home.</string>
     <string name="pro_memory_for_cloud">Use my memory with cloud models</string>
     <string name="pro_memory_for_cloud_note">Off: your user facts, today's notes and memory search results stay on this phone. On: they are sent with your questions and chats to cloud models (Pro and Tasker's Gemini) so answers can use them. The local model always uses them.</string>
+    <string name="dashboard_live_image_periodic">Photo every 30 s</string>
+    <string name="settings_follow_ups">Continue conversation</string>
+    <string name="settings_follow_ups_description">After each answer, a beep and 5 seconds to ask again without saying Hey Cyan. By voice: Hey Cyan, turn on follow-ups / turn off follow-ups.</string>
 </resources>

@@ -18,6 +18,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.fersaiyan.cyanbridge.shared.generated.resources.*
+import com.fersaiyan.cyanbridge.shared.ui.localizedLanguageLabel
 import com.fersaiyan.cyanbridge.shared.icons.AppIcon
 import com.fersaiyan.cyanbridge.shared.icons.imageVector
 import org.jetbrains.compose.resources.ExperimentalResourceApi
@@ -36,9 +37,14 @@ fun WelcomeScreen(
     var languageMenuOpen by remember { mutableStateOf(false) }
     val selectedLanguage = languageOptions.firstOrNull { it.id == selectedLanguageId }
     Scaffold(contentWindowInsets = WindowInsets.safeDrawing) { innerPadding ->
+        // Fits without scrolling on phones like the iPhone 15 (owner 2026-12-08): the parrot takes what the rest
+        // leaves, the benefits drop their second line on short screens, and the parrot goes away on very short ones.
+        BoxWithConstraints(Modifier.fillMaxSize().padding(innerPadding).consumeWindowInsets(innerPadding)) {
+        val compact = maxHeight < COMPACT_HEIGHT
+        val parrotWidth = (maxHeight - if (compact) RESERVED_COMPACT else RESERVED_FULL).coerceIn(0.dp, 260.dp)
+        val gap = if (compact) 16.dp else 24.dp
         Column(
-            Modifier.fillMaxSize().padding(innerPadding).consumeWindowInsets(innerPadding)
-                .verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 16.dp),
+            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 12.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
@@ -66,7 +72,7 @@ fun WelcomeScreen(
                                 tint = MaterialTheme.colorScheme.primary,
                             )
                             Text(
-                                selectedLanguage?.label ?: stringResource(Res.string.onboarding_language_title),
+                                selectedLanguage?.label?.let { localizedLanguageLabel(it) } ?: stringResource(Res.string.onboarding_language_title),
                                 style = MaterialTheme.typography.labelLarge,
                                 color = MaterialTheme.colorScheme.primary,
                             )
@@ -79,33 +85,35 @@ fun WelcomeScreen(
                     }
                     DropdownMenu(languageMenuOpen, { languageMenuOpen = false }) {
                         languageOptions.forEach { option ->
-                            DropdownMenuItem({ Text(option.label) }, { onLanguageSelected(option); languageMenuOpen = false })
+                            DropdownMenuItem({ Text(localizedLanguageLabel(option.label)) }, { onLanguageSelected(option); languageMenuOpen = false })
                         }
                     }
                 }
                 }
             }
-            Spacer(Modifier.height(24.dp))
-            // The Joaninha mark (decorative), in place of upstream's cyan parrot.
-            JoaninhaMark(Modifier.size(140.dp))
-            Spacer(Modifier.height(24.dp))
+            Spacer(Modifier.height(gap))
+            // The Joaninha mark (decorative), in place of upstream's cyan parrot; left out on short screens.
+            if (parrotWidth >= 110.dp) {
+                JoaninhaMark(Modifier.size(parrotWidth.coerceAtMost(140.dp)))
+                Spacer(Modifier.height(gap))
+            }
             Text(stringResource(Res.string.onboarding_welcome_title), style = MaterialTheme.typography.headlineLarge,
                 fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
             Spacer(Modifier.height(12.dp))
             Text(stringResource(Res.string.onboarding_welcome_body), style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
-            Spacer(Modifier.height(24.dp))
+            Spacer(Modifier.height(gap))
             Card(
                 Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                 shape = MaterialTheme.shapes.extraLarge,
             ) {
-                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                    WelcomeBenefit(AppIcon.Glasses, stringResource(Res.string.onboarding_benefit_bridge_title), stringResource(Res.string.onboarding_benefit_bridge_body))
-                    WelcomeBenefit(AppIcon.Microphone, stringResource(Res.string.onboarding_benefit_ai_title), stringResource(Res.string.onboarding_benefit_ai_body))
-                    WelcomeBenefit(AppIcon.Camera, stringResource(Res.string.onboarding_benefit_capture_title), stringResource(Res.string.onboarding_benefit_capture_body))
+                Column(Modifier.padding(if (compact) 12.dp else 16.dp), verticalArrangement = Arrangement.spacedBy(if (compact) 8.dp else 16.dp)) {
+                    WelcomeBenefit(AppIcon.Glasses, stringResource(Res.string.onboarding_benefit_bridge_title), stringResource(Res.string.onboarding_benefit_bridge_body).takeUnless { compact })
+                    WelcomeBenefit(AppIcon.Microphone, stringResource(Res.string.onboarding_benefit_ai_title), stringResource(Res.string.onboarding_benefit_ai_body).takeUnless { compact })
+                    WelcomeBenefit(AppIcon.Camera, stringResource(Res.string.onboarding_benefit_capture_title), stringResource(Res.string.onboarding_benefit_capture_body).takeUnless { compact })
                 }
             }
-            Spacer(Modifier.height(24.dp))
+            Spacer(Modifier.height(gap))
             Button(onStartSetup, Modifier.fillMaxWidth().height(56.dp), enabled = languageSelectionComplete,
                 shape = MaterialTheme.shapes.medium) {
                 Text(stringResource(Res.string.onboarding_start_setup), fontWeight = FontWeight.Bold)
@@ -114,19 +122,25 @@ fun WelcomeScreen(
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center)
         }
+        }
     }
 }
 
+/** Below this height the welcome card is compact; the reserved heights are what the rest of the card needs. */
+private val COMPACT_HEIGHT = 800.dp
+private val RESERVED_FULL = 640.dp
+private val RESERVED_COMPACT = 540.dp
+
 @Composable
-private fun WelcomeBenefit(icon: AppIcon, title: String, body: String) {
+private fun WelcomeBenefit(icon: AppIcon, title: String, body: String?) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-        Box(Modifier.size(46.dp).background(MaterialTheme.colorScheme.primaryContainer, CircleShape),
+        Box(Modifier.size(if (body == null) 36.dp else 46.dp).background(MaterialTheme.colorScheme.primaryContainer, CircleShape),
             contentAlignment = Alignment.Center) {
             Icon(icon.imageVector(), null, Modifier.size(24.dp), tint = MaterialTheme.colorScheme.primary)
         }
         Column(Modifier.weight(1f)) {
             Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-            Text(body, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (body != null) Text(body, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }

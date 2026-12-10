@@ -57,10 +57,6 @@
     <!-- Onboarding: Screen Capture -->
     <string name="onboarding_accessibility_disclosure_title">Accessibility access disclosure</string>
     <string name="onboarding_accessibility_disclosure_body">CyanBridge has no Accessibility service of its own. Screen Memory and the Local Agent work through Tasker and AutoInput: AutoInput\'s Accessibility service reads the text and interface structure of the app on your screen and lets the Local Agent tap, type, scroll, and navigate on your behalf. You enable AutoInput\'s Accessibility yourself; CyanBridge never turns it on. Screen content for Screen Memory is stored locally. When you ask the Local Agent to do something, the current screen content may be processed by the AI provider you selected, including a cloud provider if you chose one. Screenshots are optional and off by default. You turn them on in the CyanBridge Local Agent Tasker profile; after that, each planning screenshot goes to the planner you selected, including a cloud or Pro planner. Apps you block in Tasker are skipped. You can turn off AutoInput\'s Accessibility, Screen Memory, or the Local Agent at any time.</string>
-    <string name="onboarding_skip_all">Skip all</string>
-    <string name="onboarding_back">Back</string>
-    <string name="onboarding_next">Next</string>
-    <string name="onboarding_get_started">Get started</string>
     <string name="meta_diagnostics_title">Meta Ray-Ban diagnostics</string>
     <string name="meta_diagnostics_description">Joaninha will collect the recent Meta DAT state, errors, device details, and filtered logcat entries so the issue can be investigated.</string>
     <string name="meta_pairing_title">Pair Meta glasses</string>
@@ -108,4 +104,19 @@
     <string name="voice_profile_delete_title">Delete voice profile?</string>
     <string name="voice_profile_delete_body">This removes your recorded phrases and voice templates from this phone.</string>
     <string name="voice_profile_delete_confirm">Delete</string>
+    <string name="plugin_voices_section">Voices</string>
+    <string name="plugin_voice_profile_hint">Set up a voice profile so CyanBridge can tell your voice from other people\'s.</string>
+    <string name="plugin_voice_profile_setup">Set up voice profile</string>
+    <string name="translator_own_voice_note">Your own voice is not translated.</string>
+    <string name="captions_own_voice_note">Your own voice is not captioned.</string>
+    <string name="translator_two_way">Two-way conversation</string>
+    <string name="translator_two_way_desc">Other people are translated into your language, in your ear. What you say is translated into their language, on the phone speaker.</string>
+    <string name="translator_two_way_needs_profile">Needs a voice profile.</string>
+    <string name="translator_two_way_needs_android13">Needs Android 13 or newer.</string>
+    <string name="translator_two_way_needs_recognizer">Needs on-device speech recognition for both languages.</string>
+    <string name="translator_two_way_needs_language">Choose their language (turn off auto-detect).</string>
+    <string name="onboarding_skip_all">Skip all</string>
+    <string name="onboarding_back">Back</string>
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_get_started">Get started</string>
 </resources>

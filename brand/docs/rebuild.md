@@ -87,3 +87,14 @@ State: `shared/ui/theme/LargeTextMode.kt`, stored with the existing vision-assis
 - `DashboardSection` is the one card container on Óculos (surfaceVariant, extraLarge shape, 16 dp padding, 8 dp between rows).
 - Por voz is Neutral while `answerSetupNeeded`, so the setup button is the only strong action.
 - `ui/theme/JoaninhaSpace.kt` holds the spacing scale from the design system (4, 8, 12, 16, 24, 32), plus `screen` (16 dp around, 24 at the bottom), `screenWithFab` (96 at the bottom), `gap` (16) and `card` (16). Off-scale paddings in shared UI were snapped to the nearest step (5→4, 6→8, 10→12, 14/18/20→16, 22/28→24). `/pro/` and `/ascii/` are untouched.
+
+## Upstream CyanBridge 2.6.1 (v0.1.26)
+- Merged `upstream/main` (47611819, versionCode 43) into ours. 40 files conflicted. Rules used:
+  - String files: Joaninha wording wins, upstream's new strings are added.
+  - Setup (`OnboardingFeatureDestination`, `WelcomeDestination`): ours, because the Joaninha setup asks Quem responde instead of choosing a model. `VisionAssistanceScreen` (deleted upstream) is kept for the large-text question.
+  - Screens: upstream's structure plus our spacing scale; Ajustes keeps our order and gains `FollowUpsCard`; Óculos gains the controls guide inside the camera card.
+- **Free cloud off.** `FreeCloudRoute.active` and `loadDeferred` return false (`JOANINHA_FREE_CLOUD_OFF`). The weak-phone screen and its Settings line are not shown, because they offer free cloud. Turning it on later is one constant, plus a family-facing switch like Gemini ao vivo.
+- **Accessible mode decoupled.** Upstream's `AccessibleMode.isOn` read the same stored flag as `LargeTextMode`. It now needs a usage purpose too (blind or low vision), which only upstream's setup question sets, and Joaninha doesn't ask it.
+- Upstream's onboarding moved its texts to shared resources and deleted the app ones. Our setup still reads `R.string.onboarding_*`, so those strings (including the four button labels) are kept in app resources.
+- New visible pt strings say "Joaninha" instead of CyanBridge (firmware offer, plugin voices, Remind Me, notifications). Strings for the accessible mode and for free cloud are unreachable and left as upstream wrote them.
+- Upstream's build downloads its patched LiteRT-LM AAR from their GitHub release (sha256-checked).

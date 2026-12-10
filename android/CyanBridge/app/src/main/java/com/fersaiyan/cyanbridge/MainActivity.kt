@@ -836,6 +836,7 @@ class MainActivity : AppCompatActivity() {
             },
             appearanceSettings = appearance,
             onOpenDestination = ::navigateToDestination,
+            onSpeakText = { text -> questions.speaker.speak(text) }, // Accessible "Repeat answer" (speakVision would re-record it)
             liveVideoSlot = {
                 GlassesLiveVideoSlot(
                     dashboardState = dashboardState,
@@ -907,7 +908,6 @@ class MainActivity : AppCompatActivity() {
         // Load the glasses scan-name hints and refresh them from the website (~weekly).
         com.fersaiyan.cyanbridge.devices.GlassesCatalogClient.loadAndRefresh(this)
         com.fersaiyan.cyanbridge.localmodels.readiness.LocalModelReadinessMonitor.onAppOpened(this) // resume/prepare the model
-        // Initialize TTS
         questions.startSpeech(questionHost)
 
         // Ensure we always listen for HeyCyan reports. Meta notifications come from DAT,
@@ -928,7 +928,7 @@ class MainActivity : AppCompatActivity() {
 
     /** Was onStart: the glasses screen became visible (app in front, no screen over it). */
     private fun onGlassesStart() {
-        ProductAnalyticsLifecycle.onGlassesScreenStarted(this)
+        ProductAnalyticsLifecycle.onGlassesScreenStarted(this) { liveVoiceTip.maybeShow() }
         liveVoiceTip.maybeShow()
         if (!EventBus.getDefault().isRegistered(this)) {
             EventBus.getDefault().register(this)

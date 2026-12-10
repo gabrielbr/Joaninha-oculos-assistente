@@ -1,6 +1,20 @@
 # Changelog
 
 ## Unreleased
+- App v0.1.26: **built on CyanBridge 2.6.1**, the newest version of the app Joaninha comes from.
+  - New from CyanBridge:
+    - Óculos → Câmera has **"O que este botão faz?"**, a guide to the glasses' buttons.
+    - Ajustes has **Continuar conversa**: after an answer, a beep and 5 seconds to ask again without "Hey Cyan".
+    - "Responder só à minha voz" also works with the translator, captions and Gemini ao vivo.
+    - Remind Me notifications come through, even with the phone on silent mode.
+    - On-phone AI is faster and runs on 4 GB phones.
+    - Fixes for the glasses' sync, the hotspot and pairing.
+  - Kept as Joaninha:
+    - Setup still asks who answers (Gemini, your server, or later).
+    - "Letras grandes e telas simples" stays as it was.
+  - Left out on purpose:
+    - CyanBridge's **10 free answers a day in the cloud** are off. They would send her questions and photos to CyanBridge's server, through an anonymous account, without the family choosing it. Without someone set to answer, the glasses still say nobody answers yet.
+    - CyanBridge's new accessible mode for blind users is not offered: its setup question replaced ours, and it would take over the "Letras grandes" switch.
 - App v0.1.25: **actions in the order you use them, and the same spacing everywhere.**
   - Óculos, glasses off: **Procurar óculos** comes first, then "Escolher quem responde". Before, the app asked you to choose who answers before the glasses were even found.
   - Óculos, glasses on: Perguntar and the camera come first. **Desconectar** moved down, just above the advanced controls, so it is no longer the first button you see.

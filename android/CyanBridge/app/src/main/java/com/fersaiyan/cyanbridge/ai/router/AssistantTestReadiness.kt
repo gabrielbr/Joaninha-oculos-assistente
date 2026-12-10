@@ -145,6 +145,8 @@ object AssistantTestReadiness {
      */
     private fun proIssue(context: Context): AssistantSetupIssue? {
         if (ProSubscriptionVerifier.localStatus(context).active) return null
+        // No usable local model and no plan: the relay's free daily cloud questions (it says when they run out).
+        if (FreeCloudRoute.active(context)) return null
         return AssistantSetupIssue(
             title = "Ninguém responde às perguntas ainda",
             message = "A opção escolhida não está disponível. Escolha quem responde: o Gemini, com a sua chave, ou um servidor seu.",

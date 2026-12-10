@@ -17,18 +17,23 @@ object ProductAnalyticsLifecycle {
     /**
      * The glasses screen started: asks why the app was installed, once per process, until answered.
      * MainActivity also hosts onboarding and every other screen now, so the question follows the
-     * glasses screen, not the Activity.
+     * glasses screen, not the Activity. [onClosed] runs when the question is answered or skipped (the glasses screen's
+     * own dialogs wait for it).
      */
-    fun onGlassesScreenStarted(activity: Activity) {
+    fun onGlassesScreenStarted(activity: Activity, onClosed: () -> Unit = {}) {
         // Joaninha: analytics sharing is off by default, so asking would collect an answer that goes nowhere.
         if (
             AnalyticsPreferences.isSharingEnabled(activity) &&
             !AnalyticsPreferences.isAcquisitionComplete(activity) &&
             acquisitionPromptInFlight.compareAndSet(false, true)
         ) {
-            AcquisitionReasonDialog.show(activity)
+            AcquisitionReasonDialog.show(activity, onClosed)
         }
     }
+
+    /** The question is on screen (or about to be): other dialogs of the glasses screen wait for [onGlassesScreenStarted]'s onClosed. */
+    fun acquisitionPromptShowing(activity: Activity): Boolean =
+        acquisitionPromptInFlight.get() && !AnalyticsPreferences.isAcquisitionComplete(activity)
 }
 
 private class ProductAnalyticsLifecycleCallbacks(

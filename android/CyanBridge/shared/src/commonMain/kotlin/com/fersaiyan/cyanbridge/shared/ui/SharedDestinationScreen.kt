@@ -33,6 +33,7 @@ import com.fersaiyan.cyanbridge.shared.plugins.PluginTimeWindow
 import com.fersaiyan.cyanbridge.shared.recordings.MeetingRecordingUiState
 import com.fersaiyan.cyanbridge.shared.recordings.RecordingItem
 import com.fersaiyan.cyanbridge.shared.recordings.SyncedMediaItem
+import com.fersaiyan.cyanbridge.shared.accessibility.AccessibleMode
 import com.fersaiyan.cyanbridge.shared.accessibility.VisionAssistancePreferences
 import com.fersaiyan.cyanbridge.shared.settings.AgentProviderType
 import com.fersaiyan.cyanbridge.shared.settings.SettingsSection
@@ -45,6 +46,8 @@ import com.fersaiyan.cyanbridge.shared.plugins.PublishPluginUiState
 import com.fersaiyan.cyanbridge.shared.plugins.CommunityPluginCardData
 import com.fersaiyan.cyanbridge.shared.platform.SharedPluginsHooks
 import com.fersaiyan.cyanbridge.shared.platform.SharedSettingsHooks
+import com.fersaiyan.cyanbridge.shared.platform.SharedVoiceModelState
+import com.fersaiyan.cyanbridge.shared.platform.SharedVoiceProfileState
 import androidx.compose.runtime.collectAsState
 import com.fersaiyan.cyanbridge.shared.recordings.TranscriptDialogUiState
 import com.fersaiyan.cyanbridge.shared.recordings.TranscriptionProgressUiState
@@ -67,6 +70,7 @@ import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.launch
 import com.fersaiyan.cyanbridge.shared.generated.resources.*
 import org.jetbrains.compose.resources.ExperimentalResourceApi
+import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -83,6 +87,8 @@ fun SharedDestinationScreen(
     onOpenAppearance: () -> Unit = {},
     proSubscriptionState: ProSubscriptionUiState = ProSubscriptionUiState(),
     onProSubscriptionAction: (ProSubscriptionAction) -> String = ::unavailableProSubscriptionStatus,
+    /** The host's own Pro screens (account sign-in, status, models); null shows the unavailable placeholder. */
+    proSubscriptionContent: (@Composable (onBack: () -> Unit) -> Unit)? = null,
 ) {
     var subscriptionRoute by remember(destination) {
         mutableStateOf(SharedSubscriptionRoute.SETTINGS)
@@ -100,11 +106,18 @@ fun SharedDestinationScreen(
                     subscriptionRoute = subscriptionRoute.openSubscription()
                 },
             )
-            SharedSubscriptionRoute.PRO_SUBSCRIPTION -> SharedProSubscriptionDestination(
-                initialState = proSubscriptionState,
-                onSubscriptionAction = onProSubscriptionAction,
-                onBack = { subscriptionRoute = subscriptionRoute.closeSubscription() },
-            )
+            SharedSubscriptionRoute.PRO_SUBSCRIPTION -> {
+                val onBack = { subscriptionRoute = subscriptionRoute.closeSubscription() }
+                if (proSubscriptionContent != null) {
+                    proSubscriptionContent(onBack)
+                } else {
+                    SharedProSubscriptionDestination(
+                        initialState = proSubscriptionState,
+                        onSubscriptionAction = onProSubscriptionAction,
+                        onBack = onBack,
+                    )
+                }
+            }
         }
         AppDestination.GLASSES -> Unit
     }
@@ -418,6 +431,20 @@ private fun SharedSettingsDestination(
         )
     }
 
+    // Settings ▸ Voice profile (iOS): reload whenever the platform reports a change (enrolled, deleted, model ready).
+    val voiceProfile = SharedSettingsHooks.voiceProfile
+    val voiceRevision = voiceProfile?.revision ?: 0
+    val voiceTexts = VoiceProfileTexts(
+        none = stringResource(Res.string.settings_voice_profile_status_none),
+        enrolled = stringResource(Res.string.settings_voice_profile_status_enrolled),
+        ready = stringResource(Res.string.settings_voice_profile_status_model_ready),
+        missing = stringResource(Res.string.settings_voice_profile_status_model_missing),
+        downloading = stringResource(Res.string.settings_voice_profile_status_model_downloading),
+    )
+    LaunchedEffect(voiceProfile, voiceRevision, voiceTexts) {
+        settingsState = settingsState.withVoiceProfile(voiceProfile?.state(), voiceTexts)
+    }
+
     SettingsScreen(
         state = settingsState,
         expandedSections = expandedSections,
@@ -430,6 +457,7 @@ private fun SharedSettingsDestination(
         },
         actions = actions,
         showNavigationBar = false,
+        voiceShortcuts = SharedSettingsHooks.platform?.voiceShortcuts,
     )
 }
 
@@ -536,11 +564,69 @@ private class SharedSettingsScreenActions(
         LargeTextMode.set(enabled)
         update { it.copy(visionAssistanceEnabled = enabled) }
     }
+
+    // Settings ▸ Voice profile: the platform keeps the profile; the screen reloads on its revision.
+    override fun openVoiceEnrollment() { SharedSettingsHooks.voiceProfile?.openEnrollment() }
+    override fun setAnswerOnlyMyVoice(enabled: Boolean) {
+        SharedSettingsHooks.voiceProfile?.setFilterEnabled(enabled)
+        update { it.copy(voiceFilterEnabled = enabled) }
+    }
+    override fun downloadVoiceModel() { SharedSettingsHooks.voiceProfile?.downloadModel() }
+    override fun deleteVoiceProfile() {
+        val voice = SharedSettingsHooks.voiceProfile ?: return
+        scope.launch {
+            voice.delete(
+                title = getString(Res.string.settings_voice_profile_delete_title),
+                message = getString(Res.string.settings_voice_profile_delete_body),
+                confirm = getString(Res.string.settings_voice_profile_delete_confirm),
+                cancel = getString(Res.string.action_cancel),
+            )
+        }
+    }
+}
+
+/** Localized Settings ▸ Voice profile status lines (same texts as Android's voice_profile_status_*). */
+private data class VoiceProfileTexts(
+    val none: String,
+    val enrolled: String,
+    val ready: String,
+    val missing: String,
+    val downloading: String,
+)
+
+/** Android SettingsDestination.voiceProfileStatus: "Set up on <date>." plus the model line, or "Not set up.". */
+private fun SettingsUiState.withVoiceProfile(voice: SharedVoiceProfileState?, texts: VoiceProfileTexts): SettingsUiState {
+    if (voice == null) return copy(voiceProfileAvailable = false)
+    val status = if (!voice.enrolled) {
+        texts.none
+    } else {
+        val modelLine = when (voice.model) {
+            SharedVoiceModelState.INSTALLED -> texts.ready
+            SharedVoiceModelState.DOWNLOADING -> texts.downloading
+            SharedVoiceModelState.MISSING -> texts.missing
+        }.replace("%1\$s", voice.modelName)
+        texts.enrolled.replace("%1\$s", voice.enrolledOn.orEmpty()) + "\n" + modelLine
+    }
+    return copy(
+        voiceProfileAvailable = true,
+        voiceProfileEnrolled = voice.enrolled,
+        voiceProfileStatus = status,
+        voiceFilterEnabled = voice.filterEnabled,
+        voiceModelDownloadSize = voice.downloadSize,
+    )
 }
 
 internal const val SHARED_SETTINGS_PREFS = "cyanbridge_shared_settings"
 
 private fun loadSharedSettings(preferences: PlatformPreferences): SettingsUiState = SettingsUiState(
+    // The Pro entitlement the host stored (iOS: after account sign-in).
+    isProSubscribed = com.fersaiyan.cyanbridge.shared.prefs.ProPrefs.Subscription.let { pro ->
+        val expiresAt = pro.expiresAt.get()
+        pro.isSubscribed.get() && (expiresAt <= 0L || expiresAt > platformCurrentTimeMillis())
+    },
+    proPlan = com.fersaiyan.cyanbridge.shared.prefs.ProPrefs.Subscription.plan.get(),
+    geminiLiveAvailable = SharedSettingsHooks.platform?.geminiLiveAvailable ?: true,
+    geminiLivePeriodicPhotos = SharedSettingsHooks.platform?.geminiLivePeriodicPhotos ?: false,
     appLanguageLabel = SharedSettingsHooks.platform?.appLanguageLabel() ?: SettingsUiState().appLanguageLabel,
     providerType = AgentProviderType.valueOf(preferences.getString("provider_type", AgentProviderType.LOCAL_AGENT.name)),
     memoryMode = MemoryPrivacyMode.fromRaw(preferences.getString("memory_mode", MemoryPrivacyMode.PRIVATE_LOCAL.name)),
