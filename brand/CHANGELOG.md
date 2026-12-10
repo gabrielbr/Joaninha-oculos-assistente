@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- App v0.1.22: **"i" buttons that explain, and a way to look for updates.**
+  - Ajustes has an **Atualizações** card showing the installed version, with **Procurar**. It says when you already have the newest version, or offers the update right there. Before, the app only checked when it opened.
+  - A small "i" next to Quem responde, Atualizações, each folded section of Ajustes, and Conexão, Perguntar and Gemini ao vivo on Óculos. Tapping it explains the option in plain Portuguese, with an **Entendi** button.
+  - What "i" says about Gemini ao vivo: it is a continuous voice conversation that can see through the glasses. It does **not** use your Gemini key or Quem responde. It goes through the server of CyanBridge (the project Joaninha is built on), which makes an anonymous account for the phone, has a daily free limit, and passes voice and images to that server and to Google.
 - App v0.1.21: **small words, one red.**
   - Óculos: the red button is now **Procurar óculos** (was "Examinar").
   - Ajustes: the screen title says Ajustes, like its tab (was "Configurações").

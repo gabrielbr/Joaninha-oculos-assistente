@@ -66,3 +66,8 @@ State: `shared/ui/theme/LargeTextMode.kt`, stored with the existing vision-assis
 ## v0.1.20: last labels
 - Missing `values-pt-rBR` entries added (`strings_extra`, new `strings_plugin_ecosystems`, `device_bind_pair_meta`). Not translated: `strings_glasses_customization` (only on the Pro screen, which no longer has an entry point in normal use) and the Mentra/MemoMind app strings (other glasses brands).
 - `CommunityPluginsScreen` no longer shows `plugins_future_notice`.
+
+## Explanations and updates (v0.1.22)
+- **Atualizações** in Ajustes shows the version and has **Procurar**, which checks GitHub at once (the same check that runs on launch) and says the result: newer version offered, already up to date, or no internet.
+- **"i" buttons** (`InfoButton`, texts in `InfoTexts`) open a short plain-Portuguese explanation. They sit on Quem responde, Atualizações, the folded Ajustes sections, and on Óculos next to Conexão, Perguntar and Gemini ao vivo. They are never on the red action.
+- **Gemini ao vivo is not ours.** It gets a token from upstream's CyanBridge relay (anonymous account, daily free limit), not from the Gemini key in Quem responde. Its "i" says so.

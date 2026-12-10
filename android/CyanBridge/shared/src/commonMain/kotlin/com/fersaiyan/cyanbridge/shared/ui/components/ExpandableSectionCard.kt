@@ -52,6 +52,8 @@ fun ExpandableSectionCard(
     onToggle: () -> Unit,
     modifier: Modifier = Modifier,
     subtitle: String? = null,
+    /** A plain-words explanation behind an "i" next to the title; null shows no "i". */
+    info: String? = null,
     headerTestTag: String = "settings_section_$title",
     content: @Composable () -> Unit,
 ) {
@@ -93,6 +95,7 @@ fun ExpandableSectionCard(
                         )
                     }
                 }
+                info?.let { InfoButton(title = title, text = it) }
                 // Expressive shape morph: a rounded square while collapsed, a circle while open.
                 val badgeCorner by animateDpAsState(
                     targetValue = if (expanded) 20.dp else 12.dp,

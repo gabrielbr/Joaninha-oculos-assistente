@@ -82,6 +82,8 @@ import com.fersaiyan.cyanbridge.shared.ui.components.CyanBridgeBottomBar
 import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.jetbrains.compose.resources.stringResource
 import com.fersaiyan.cyanbridge.shared.ui.components.ExpandableSectionCard
+import com.fersaiyan.cyanbridge.shared.ui.components.InfoButton
+import com.fersaiyan.cyanbridge.shared.ui.components.InfoTexts
 import com.fersaiyan.cyanbridge.shared.ui.localizedDestinationLabel
 import com.fersaiyan.cyanbridge.shared.ui.localizedProviderLabel
 
@@ -128,6 +130,8 @@ data class SettingsUiState(
     val answerReady: Boolean = false,
     /** True when answers go to Gemini or another server, so its model list can be offered. */
     val answerUsesServer: Boolean = false,
+    /** The installed version, shown on the Atualizações card. */
+    val appVersion: String = "",
     /** HeyCyan Wi-Fi media sync is Android-only; hosts without it leave this false. */
     val mediaSyncFlowAvailable: Boolean = false,
     /** The remembered media sync flow; null asks on every Sync tap. */
@@ -172,6 +176,8 @@ interface SettingsScreenActions {
     fun openAnswerSetup() = Unit
     fun chooseAnswerModel() = Unit
     fun testAnswer() = Unit
+    /** Looks for a new Joaninha version now and says what it found. */
+    fun checkForUpdate() = Unit
     fun setMediaSyncFlow(flow: GlassesSyncFlow?) = Unit
 }
 
@@ -251,6 +257,16 @@ fun SettingsScreen(
                     testTag = "settings_language",
                 )
             }
+            item {
+                QuickActionCard(
+                    title = "Atualizações",
+                    subtitle = if (state.appVersion.isBlank()) "Procurar uma versão nova da Joaninha" else "Versão ${state.appVersion}",
+                    actionLabel = "Procurar",
+                    onClick = actions::checkForUpdate,
+                    testTag = "settings_updates",
+                    info = InfoTexts.UPDATES,
+                )
+            }
             // Large type and simple screens: only who answers, appearance, language,
             // accessibility and support. The rest stays one switch away.
             if (!LargeTextMode.enabled) {
@@ -282,6 +298,7 @@ fun SettingsScreen(
                 item {
                     ExpandableSectionCard(
                         title = stringResource(Res.string.settings_custom_ai_provider),
+                        info = InfoTexts.ADVANCED_AI,
                         expanded = SettingsSection.AI_AUTOMATION in expandedSections,
                         onToggle = { onToggleSection(SettingsSection.AI_AUTOMATION) },
                     ) {
@@ -291,6 +308,7 @@ fun SettingsScreen(
                 item {
                     ExpandableSectionCard(
                         title = stringResource(Res.string.settings_memory_privacy),
+                        info = InfoTexts.MEMORY,
                         expanded = SettingsSection.MEMORY_PRIVACY in expandedSections,
                         onToggle = { onToggleSection(SettingsSection.MEMORY_PRIVACY) },
                     ) {
@@ -300,6 +318,7 @@ fun SettingsScreen(
                 item {
                     ExpandableSectionCard(
                         title = stringResource(Res.string.settings_transcripts),
+                        info = InfoTexts.TRANSCRIPTS,
                         expanded = SettingsSection.TRANSCRIPTS in expandedSections,
                         onToggle = { onToggleSection(SettingsSection.TRANSCRIPTS) },
                     ) {
@@ -309,6 +328,7 @@ fun SettingsScreen(
                 item {
                     ExpandableSectionCard(
                         title = stringResource(Res.string.settings_data),
+                        info = InfoTexts.DATA,
                         expanded = SettingsSection.DATA in expandedSections,
                         onToggle = { onToggleSection(SettingsSection.DATA) },
                     ) {
@@ -319,6 +339,7 @@ fun SettingsScreen(
             item {
                 ExpandableSectionCard(
                     title = stringResource(Res.string.settings_accessibility),
+                    info = InfoTexts.ACCESSIBILITY,
                     expanded = SettingsSection.ACCESSIBILITY in expandedSections,
                     onToggle = { onToggleSection(SettingsSection.ACCESSIBILITY) },
                 ) {
@@ -328,6 +349,7 @@ fun SettingsScreen(
             item {
                 ExpandableSectionCard(
                     title = stringResource(Res.string.settings_support),
+                    info = InfoTexts.SUPPORT,
                     expanded = SettingsSection.SUPPORT in expandedSections,
                     onToggle = { onToggleSection(SettingsSection.SUPPORT) },
                 ) {
@@ -495,6 +517,7 @@ private fun QuickActionCard(
     actionLabel: String,
     onClick: () -> Unit,
     testTag: String,
+    info: String? = null,
 ) {
     OutlinedCard(
         modifier = Modifier
@@ -518,6 +541,7 @@ private fun QuickActionCard(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
+            info?.let { InfoButton(title = title, text = it) }
             Text(
                 actionLabel,
                 style = MaterialTheme.typography.labelLarge,
@@ -537,7 +561,10 @@ private fun AnswerSourceCard(state: SettingsUiState, actions: SettingsScreenActi
         shape = MaterialTheme.shapes.extraLarge,
     ) {
         Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text("Quem responde", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text("Quem responde", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                InfoButton(title = "Quem responde", text = InfoTexts.ANSWER_SOURCE)
+            }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 androidx.compose.material3.Icon(
                     if (state.answerReady) androidx.compose.material.icons.Icons.Outlined.Check

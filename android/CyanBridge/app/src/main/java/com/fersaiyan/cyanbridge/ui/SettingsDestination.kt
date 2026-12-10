@@ -220,6 +220,7 @@ class SettingsDestination : NavScreen(), SettingsScreenActions {
         val providerType = AutomationPrefs.getProviderType(this)
         val imageQuestionSettings = ImageQuestionPreferences.get(this)
         settingsUiState = SettingsUiState(
+            appVersion = BuildConfig.VERSION_NAME,
             isProSubscribed = ProSubscriptionPrefs.isActiveLocally(this),
             proPlan = formatPlan(ProSubscriptionPrefs.getPlan(this)),
             appLanguageLabel = AppLanguagePreferences.selected(this).displayName(this),
@@ -322,6 +323,35 @@ class SettingsDestination : NavScreen(), SettingsScreenActions {
 
     override fun openVoiceEnrollment() {
         startActivity(VoiceEnrollmentDestination.intent(this))
+    }
+
+    override fun checkForUpdate() {
+        if (!com.fersaiyan.cyanbridge.update.UpdateChecker.isSupported()) {
+            updateAlert("Esta é uma versão de teste. Ela não procura atualizações.")
+            return
+        }
+        Toast.makeText(this, "Procurando atualização…", Toast.LENGTH_SHORT).show()
+        lifecycleScope.launch {
+            when (val result = com.fersaiyan.cyanbridge.update.UpdateChecker.check(this@SettingsDestination, force = true)) {
+                is com.fersaiyan.cyanbridge.update.UpdateCheckResult.UpdateAvailable ->
+                    com.fersaiyan.cyanbridge.update.SelfUpdateController.show(activity, result.info)
+                is com.fersaiyan.cyanbridge.update.UpdateCheckResult.UpToDate ->
+                    updateAlert("A Joaninha está atualizada. Você tem a versão ${BuildConfig.VERSION_NAME}, a mais nova.")
+                is com.fersaiyan.cyanbridge.update.UpdateCheckResult.Failed ->
+                    updateAlert("Não consegui procurar agora. Confira a internet e tente de novo.")
+                else ->
+                    updateAlert("Não consegui procurar agora. Tente de novo daqui a pouco.")
+            }
+        }
+    }
+
+    private fun updateAlert(message: String) {
+        ExpressiveDialogs.alert(
+            activity = activity,
+            title = "Atualizações",
+            message = message,
+            confirm = ExpressiveDialogs.Action("Entendi"),
+        )
     }
 
     override fun deleteVoiceProfile() {

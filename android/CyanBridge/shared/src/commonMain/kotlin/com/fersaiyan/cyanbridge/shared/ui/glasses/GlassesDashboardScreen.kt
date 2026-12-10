@@ -309,7 +309,7 @@ fun GlassesDashboardScreen(
                         modifier = Modifier.padding(16.dp),
                         verticalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
-                        SectionTitle(stringResource(Res.string.dashboard_connection))
+                        SectionTitle(stringResource(Res.string.dashboard_connection), info = com.fersaiyan.cyanbridge.shared.ui.components.InfoTexts.CONNECTION)
                         // Only the actions that work in the current state: find or reconnect the
                         // glasses while they are away, a quiet Disconnect once they are connected.
                         if (state.connectionLabel.startsWith("Connected")) {
@@ -1032,7 +1032,7 @@ private fun GlassesAssistantControls(
         modifier = Modifier.testTag("glasses_assistant_controls"),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        SectionTitle(stringResource(Res.string.dashboard_ai_assistant), accented = true)
+        SectionTitle(stringResource(Res.string.dashboard_ai_assistant), accented = true, info = com.fersaiyan.cyanbridge.shared.ui.components.InfoTexts.ASK)
         // Everyday: the two ways to ask. Routing, wake-word and automation choices are expert
         // settings, shown only with "Mostrar controles avançados" (never in large-text mode).
         val expert = state.advancedExpanded && !LargeTextMode.enabled
@@ -1075,15 +1075,21 @@ private fun GlassesAssistantControls(
         )
         if (state.showStartGeminiLive && state.assistantMode == GlassesAssistantMode.CUSTOM_AI_PROVIDER) {
             // Questions answer on the phone; Live starts when asked for (the decision model's [live] route) or here.
-            OutlinedButton(
-                onClick = { onAction(GlassesDashboardAction.StartGeminiLive) },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 48.dp)
-                    .testTag("start_gemini_live"),
-                shapes = ButtonDefaults.shapes(),
-            ) {
-                Text(stringResource(Res.string.dashboard_start_gemini_live))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                OutlinedButton(
+                    onClick = { onAction(GlassesDashboardAction.StartGeminiLive) },
+                    modifier = Modifier
+                        .weight(1f)
+                        .heightIn(min = 48.dp)
+                        .testTag("start_gemini_live"),
+                    shapes = ButtonDefaults.shapes(),
+                ) {
+                    Text(stringResource(Res.string.dashboard_start_gemini_live))
+                }
+                com.fersaiyan.cyanbridge.shared.ui.components.InfoButton(
+                    title = "Conversar ao vivo com o Gemini",
+                    text = com.fersaiyan.cyanbridge.shared.ui.components.InfoTexts.GEMINI_LIVE,
+                )
             }
         }
         if (expert && state.showAiWakeWordRouting) {
@@ -2072,14 +2078,18 @@ internal fun ActionRow(
 }
 
 @Composable
-internal fun SectionTitle(text: String, accented: Boolean = false) {
-    Text(
-        text = text,
-        style = MaterialTheme.typography.labelLarge,
-        fontWeight = FontWeight.Bold,
-        // Section titles stay quiet: red is kept for the one main action on the screen.
-        color = if (accented) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
-    )
+internal fun SectionTitle(text: String, accented: Boolean = false, info: String? = null) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Text(
+            text = text,
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.Bold,
+            // Section titles stay quiet: red is kept for the one main action on the screen.
+            color = if (accented) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.weight(1f, fill = info != null),
+        )
+        info?.let { com.fersaiyan.cyanbridge.shared.ui.components.InfoButton(title = text, text = it) }
+    }
 }
 
 @Composable
