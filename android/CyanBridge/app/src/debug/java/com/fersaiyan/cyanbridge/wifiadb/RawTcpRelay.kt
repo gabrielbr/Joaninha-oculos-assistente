@@ -8,6 +8,8 @@ import java.net.ServerSocket
 import java.net.Socket
 import java.net.SocketException
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -28,6 +30,9 @@ internal class RawTcpRelay(
     private var relayJob: Job? = null
     private var relayScope: CoroutineScope? = null
 
+    /** Opens when the accept loop has returned from accept(); see [close]. */
+    private var acceptLoopExited: CountDownLatch? = null
+
     val isRunning: Boolean
         get() = synchronized(lock) { serverSocket?.isClosed == false && relayJob?.isActive == true }
 
@@ -42,8 +47,10 @@ internal class RawTcpRelay(
                 bind(InetSocketAddress(InetAddress.getByName("127.0.0.1"), listenPort))
             }
             val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+            val exited = CountDownLatch(1)
             serverSocket = server
             relayScope = scope
+            acceptLoopExited = exited
             relayJob = scope.launch {
                 try {
                     while (isActive) {
@@ -80,6 +87,7 @@ internal class RawTcpRelay(
                         }
                     }
                     if (cancelScope) scope.cancel()
+                    exited.countDown()
                 }
             }
         }
@@ -110,6 +118,7 @@ internal class RawTcpRelay(
 
     override fun close() {
         val scope: CoroutineScope?
+        val exited: CountDownLatch?
         synchronized(lock) {
             runCatching { serverSocket?.close() }
             serverSocket = null
@@ -121,8 +130,19 @@ internal class RawTcpRelay(
             relayJob = null
             scope = relayScope
             relayScope = null
+            exited = acceptLoopExited
+            acceptLoopExited = null
         }
         scope?.cancel()
+        // Closing a ServerSocket while another thread is blocked in accept() only signals that thread: the kernel
+        // keeps the port listening (and accepting into its backlog) until the thread wakes up. Wait for it, so that
+        // after close() the port is free and refuses connections, and an immediate start() can bind it again.
+        // Bounded, because callers may be on the main thread; the accept thread normally wakes within milliseconds.
+        exited?.await(CLOSE_WAIT_MS, TimeUnit.MILLISECONDS)
+    }
+
+    private companion object {
+        const val CLOSE_WAIT_MS = 1_000L
     }
 
     private fun closeSocket(socket: Socket) {
