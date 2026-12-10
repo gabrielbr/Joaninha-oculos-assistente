@@ -1,5 +1,6 @@
 package com.fersaiyan.cyanbridge.shared.ui.onboarding
 
+import com.fersaiyan.cyanbridge.shared.ui.theme.LargeTextMode
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -143,6 +144,7 @@ class OnboardingFlowViewModel(
 
     fun answerVisionAssistance(enabled: Boolean) {
         VisionAssistancePreferences.setEnabled(vision, enabled)
+        LargeTextMode.update(enabled)
         visionOffer = false
     }
 

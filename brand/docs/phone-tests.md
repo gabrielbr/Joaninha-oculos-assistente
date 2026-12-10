@@ -1,8 +1,16 @@
 # What still needs testing on the phone
 
+## v0.1.13 (rebuild): do these first
+The items further down test the v0.1.12 app, which was removed. Keep them for history.
+- [ ] **First run:** "Prefere letras grandes?" shows once. Answer Sim, then check the type is larger, Plugins is gone, and Ajustes is short. Turn it off in Ajustes, Acessibilidade.
+- [ ] **Quem responde:** choose Gemini with the key, then **Testar a resposta**: does "Tudo certo" come back? Repeat with a server on the home Wi-Fi (Ollama or LM Studio) and its model list.
+- [ ] **A real question through the glasses** after the test passes: voice and photo. If no answer comes, note what Testar a resposta says.
+- [ ] **Óculos:** disconnected shows Examinar and Reconectar; connected shows only Desconectar.
+- [ ] **Self-update** from v0.1.12 to v0.1.13: the app updates and opens without crashing (old settings remain on the phone but are not used).
+
 Nothing below has been tried on a real phone yet. Each item came from an audit: screenshots and unit tests can't check it. Do them on her Samsung A15 with the HeyCyan glasses unless the item says otherwise, then tick the box, note what happened, and link a fix if one is needed.
 
-_Last updated: v0.1.11+12._
+_Last updated: v0.1.13+14._
 
 ## Before she uses it
 - [ ] **Setup end to end** (v0.1.8 and v0.1.10): all 8 steps in order.

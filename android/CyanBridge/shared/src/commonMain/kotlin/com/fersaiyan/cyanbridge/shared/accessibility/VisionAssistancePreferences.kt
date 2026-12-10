@@ -49,4 +49,11 @@ object VisionAssistancePreferences {
     /** Offer the mode only to screen-reader users who have not answered yet; never switch it silently. */
     fun shouldOffer(preferences: PlatformPreferences, screenReaderRunning: Boolean): Boolean =
         screenReaderRunning && choice(preferences) == VisionAssistanceChoice.UNSET
+
+    /**
+     * Android first run: offer "large text and simple screens" once to everyone who has not
+     * answered yet, screen reader or not; never switch it silently.
+     */
+    fun shouldOfferLargeText(preferences: PlatformPreferences): Boolean =
+        choice(preferences) == VisionAssistanceChoice.UNSET
 }

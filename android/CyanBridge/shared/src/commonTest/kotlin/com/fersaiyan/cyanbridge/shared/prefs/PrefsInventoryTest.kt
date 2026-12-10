@@ -71,7 +71,7 @@ class PrefsInventoryTest {
         cyanbridge_shared_settings/redact_names BOOLEAN true
         cyanbridge_shared_settings/full_transcript_exports BOOLEAN false
         cyanbridge_shared_settings/default_image_question STRING ""
-        cyanbridge_product_analytics/sharing_enabled BOOLEAN true
+        cyanbridge_product_analytics/sharing_enabled BOOLEAN false
         cyanbridge_product_analytics/sharing_choice_made BOOLEAN false
         cyanbridge_product_analytics/last_heartbeat_day STRING ""
         cyanbridge_product_analytics/acquisition_complete BOOLEAN false

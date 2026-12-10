@@ -1,5 +1,6 @@
 package com.fersaiyan.cyanbridge.ui
 
+import com.fersaiyan.cyanbridge.shared.ui.theme.LargeTextMode
 import com.fersaiyan.cyanbridge.ui.nav.NavScreen
 import com.fersaiyan.cyanbridge.ui.nav.AppRoute
 import android.content.BroadcastReceiver
@@ -287,7 +288,7 @@ class SettingsDestination : NavScreen(), SettingsScreenActions {
     override fun testAnswer() = com.fersaiyan.cyanbridge.ai.setup.AnswerSetupDialogs.test(activity)
 
     override fun setVisionAssistanceEnabled(enabled: Boolean) {
-        VisionAssistancePreferences.setEnabled(visionAssistancePreferences(), enabled)
+        LargeTextMode.set(enabled)
         settingsUiState = settingsUiState.copy(visionAssistanceEnabled = enabled)
     }
 

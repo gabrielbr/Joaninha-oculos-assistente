@@ -1,5 +1,6 @@
 package com.fersaiyan.cyanbridge.shared.ui.settings
 
+import com.fersaiyan.cyanbridge.shared.ui.theme.LargeTextMode
 import androidx.compose.foundation.layout.Box
 import androidx.compose.ui.graphics.Color
 import com.fersaiyan.cyanbridge.shared.ui.ascii.ParrotMiniScene
@@ -90,7 +91,7 @@ data class SettingsUiState(
     val providerType: AgentProviderType = AgentProviderType.LOCAL_AGENT,
     val taskerIntegrationsAvailable: Boolean = false,
     val availableProviders: List<AgentProviderType> = AgentProviderAvailability.available(),
-    val defaultImageQuestion: String = "Give me a concise description of the image",
+    val defaultImageQuestion: String = "",
     val memoryMode: MemoryPrivacyMode = MemoryPrivacyMode.PRIVATE_LOCAL,
     val memoryModeAvailability: String = "",
     val memorySyncStatus: String = "",
@@ -249,65 +250,69 @@ fun SettingsScreen(
                     testTag = "settings_language",
                 )
             }
-            if (state.mediaSyncFlowAvailable) {
-                item {
-                    var choosing by rememberSaveable { mutableStateOf(false) }
-                    QuickActionCard(
-                        title = stringResource(Res.string.settings_media_sync),
-                        subtitle = stringResource(
-                            Res.string.settings_media_sync_description,
-                            mediaSyncFlowChoiceLabel(state.mediaSyncFlow),
-                        ),
-                        actionLabel = stringResource(Res.string.action_change),
-                        onClick = { choosing = true },
-                        testTag = "settings_media_sync",
-                    )
-                    if (choosing) {
-                        MediaSyncFlowDialog(
-                            selected = state.mediaSyncFlow,
-                            onSelect = { flow ->
-                                choosing = false
-                                actions.setMediaSyncFlow(flow)
-                            },
-                            onDismissRequest = { choosing = false },
+            // Large type and simple screens: only who answers, appearance, language,
+            // accessibility and support. The rest stays one switch away.
+            if (!LargeTextMode.enabled) {
+                if (state.mediaSyncFlowAvailable) {
+                    item {
+                        var choosing by rememberSaveable { mutableStateOf(false) }
+                        QuickActionCard(
+                            title = stringResource(Res.string.settings_media_sync),
+                            subtitle = stringResource(
+                                Res.string.settings_media_sync_description,
+                                mediaSyncFlowChoiceLabel(state.mediaSyncFlow),
+                            ),
+                            actionLabel = stringResource(Res.string.action_change),
+                            onClick = { choosing = true },
+                            testTag = "settings_media_sync",
                         )
+                        if (choosing) {
+                            MediaSyncFlowDialog(
+                                selected = state.mediaSyncFlow,
+                                onSelect = { flow ->
+                                    choosing = false
+                                    actions.setMediaSyncFlow(flow)
+                                },
+                                onDismissRequest = { choosing = false },
+                            )
+                        }
                     }
                 }
-            }
-            item {
-                ExpandableSectionCard(
-                    title = stringResource(Res.string.settings_custom_ai_provider),
-                    expanded = SettingsSection.AI_AUTOMATION in expandedSections,
-                    onToggle = { onToggleSection(SettingsSection.AI_AUTOMATION) },
-                ) {
-                    AiAutomationContent(state, actions)
+                item {
+                    ExpandableSectionCard(
+                        title = stringResource(Res.string.settings_custom_ai_provider),
+                        expanded = SettingsSection.AI_AUTOMATION in expandedSections,
+                        onToggle = { onToggleSection(SettingsSection.AI_AUTOMATION) },
+                    ) {
+                        AiAutomationContent(state, actions)
+                    }
                 }
-            }
-            item {
-                ExpandableSectionCard(
-                    title = stringResource(Res.string.settings_memory_privacy),
-                    expanded = SettingsSection.MEMORY_PRIVACY in expandedSections,
-                    onToggle = { onToggleSection(SettingsSection.MEMORY_PRIVACY) },
-                ) {
-                    MemoryPrivacyContent(state, actions)
+                item {
+                    ExpandableSectionCard(
+                        title = stringResource(Res.string.settings_memory_privacy),
+                        expanded = SettingsSection.MEMORY_PRIVACY in expandedSections,
+                        onToggle = { onToggleSection(SettingsSection.MEMORY_PRIVACY) },
+                    ) {
+                        MemoryPrivacyContent(state, actions)
+                    }
                 }
-            }
-            item {
-                ExpandableSectionCard(
-                    title = stringResource(Res.string.settings_transcripts),
-                    expanded = SettingsSection.TRANSCRIPTS in expandedSections,
-                    onToggle = { onToggleSection(SettingsSection.TRANSCRIPTS) },
-                ) {
-                    TranscriptsContent(state, actions)
+                item {
+                    ExpandableSectionCard(
+                        title = stringResource(Res.string.settings_transcripts),
+                        expanded = SettingsSection.TRANSCRIPTS in expandedSections,
+                        onToggle = { onToggleSection(SettingsSection.TRANSCRIPTS) },
+                    ) {
+                        TranscriptsContent(state, actions)
+                    }
                 }
-            }
-            item {
-                ExpandableSectionCard(
-                    title = stringResource(Res.string.settings_data),
-                    expanded = SettingsSection.DATA in expandedSections,
-                    onToggle = { onToggleSection(SettingsSection.DATA) },
-                ) {
-                    DataContent(actions)
+                item {
+                    ExpandableSectionCard(
+                        title = stringResource(Res.string.settings_data),
+                        expanded = SettingsSection.DATA in expandedSections,
+                        onToggle = { onToggleSection(SettingsSection.DATA) },
+                    ) {
+                        DataContent(actions)
+                    }
                 }
             }
             item {
@@ -628,7 +633,7 @@ private fun AiAutomationContent(state: SettingsUiState, actions: SettingsScreenA
                     .testTag("settings_tasker_integrations"),
                 shapes = ButtonDefaults.shapes(),
             ) {
-                Text("Tasker integrations")
+                Text("Integrações com o Tasker")
             }
         }
     } else {
@@ -837,9 +842,9 @@ private fun DataContent(actions: SettingsScreenActions) {
     ActionButton(stringResource(Res.string.settings_export_local_data), actions::exportLocalData)
     ActionButton(stringResource(Res.string.settings_import_local_data), actions::importLocalData)
     HorizontalDivider()
-    Text("Import AI conversation history", style = MaterialTheme.typography.titleSmall)
-    ActionButton("Import ChatGPT data", actions::importChatGptData)
-    ActionButton("Import Claude data", actions::importClaudeData)
+    Text("Importar conversas de outras IAs", style = MaterialTheme.typography.titleSmall)
+    ActionButton("Importar do ChatGPT", actions::importChatGptData)
+    ActionButton("Importar do Claude", actions::importClaudeData)
     ActionButton(stringResource(Res.string.settings_clear_local_data), actions::clearLocalData, destructive = true)
 }
 

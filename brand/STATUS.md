@@ -27,5 +27,7 @@ Track: C · app · Started: 2026-12-08
 | Voice guide (01 Brand/voice.md) | Gabriel | 2026-12-08 | Claude Code chat |
 | Graphic device: the dots (01 Brand/device/) | Gabriel | 2026-12-08 | Claude Code chat |
 | Stage 3 gate (identity: greyscale, 16 px, one colour) | Gabriel | 2026-12-08 | Claude Code chat |
+| Rebuild from upstream 2.6.0, keep brand and plumbing (decisions/0006) | Gabriel | 2026-12-09 | Claude Code chat |
 
 ## Open items
+- v0.1.13 rebuild: test on the phone ([docs/phone-tests.md](docs/phone-tests.md), first section).

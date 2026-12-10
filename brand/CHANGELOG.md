@@ -1,6 +1,13 @@
 # Changelog
 
 ## Unreleased
+- App v0.1.13: **a fresh start on the original app.** The app is rebuilt on upstream CyanBridge 2.6.0, keeping only the Joaninha brand (name, colours, icon, splash), self-update, analytics off and the release workflow. Her simplified home, Meus remédios, Contas and the family setup flow are gone. The old app is kept at the release tag `v0.1.12+13`. Why and what changed: [docs/rebuild.md](docs/rebuild.md), audit [audits/2026-12-09-v0.1.13-original-ui.md](audits/2026-12-09-v0.1.13-original-ui.md).
+  - **Quem responde** is the first card in Ajustes. It says who answers the questions: Gemini with your key, another OpenAI-compatible server, or models on the phone. When none is ready it says so, with one red **Escolher quem responde** button. **Testar a resposta** asks a short question and shows the real reply or the error, so "the answer never came" can be seen and fixed.
+  - Gemini answers no longer come back empty: its thinking no longer uses up the reply's length.
+  - No Pro subscription card, and no Pro choice in the provider list.
+  - **Óculos:** no moving drawing; no "Classe: Unknown"; the connection card shows **Examinar** and **Reconectar** while the glasses are away, and only a quiet **Desconectar** once they are connected. Section titles are no longer red, and a selected option is brown instead of red: red is kept for the main action.
+  - **Letras grandes e telas simples** (Ajustes, Acessibilidade). It is asked once at the first run, to everyone. When on: type 30% larger on top of the phone's own size, no Plugins tab, no advanced controls on Óculos, and Ajustes keeps only Quem responde, Aparência, Idioma, Acessibilidade and Suporte.
+  - Copy: English leftovers translated (image question, import buttons, Tasker), "Testar foto" instead of a cut-off label, and the FAQ answer about local models points to the right place. The setup headers say JOANINHA.
 - App v0.1.12: **another AI server, for testing without paying for Gemini.**
   - Setup step 5 is now **Quem responde**. Choose "Gemini, do Google" (as before) or "Outro servidor, para testes".
   - For another server, type its address (for example a computer at home running Ollama or LM Studio, `192.168.0.10:11434`) and a key only if it asks for one. **Procurar no servidor** lists what the server can answer with; one that reads photos is already picked. **Usar este** saves it.

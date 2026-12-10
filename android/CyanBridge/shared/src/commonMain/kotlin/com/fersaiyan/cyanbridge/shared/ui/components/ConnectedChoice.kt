@@ -68,6 +68,9 @@ fun ConnectedChoiceButton(
         colors = ToggleButtonDefaults.colors(
             containerColor = MaterialTheme.colorScheme.secondaryContainer,
             contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+            // Tonal selected state: the brand red is kept for the one main action per screen.
+            checkedContainerColor = MaterialTheme.colorScheme.secondary,
+            checkedContentColor = MaterialTheme.colorScheme.onSecondary,
         ),
         modifier = Modifier
             .semantics {

@@ -1,5 +1,6 @@
 package com.fersaiyan.cyanbridge.ui
 
+import com.fersaiyan.cyanbridge.shared.ui.theme.LargeTextMode
 import com.fersaiyan.cyanbridge.ui.nav.AppRoute
 import com.fersaiyan.cyanbridge.ui.nav.NavScreen
 import android.content.Context
@@ -25,14 +26,11 @@ class WelcomeDestination : NavScreen() {
         super.onCreate(savedInstanceState)
 
         val visionPreferences = visionAssistancePreferences()
-        val offerVisionAssistance = VisionAssistancePreferences.shouldOffer(
-            visionPreferences,
-            screenReaderRunning = ScreenReaderDetector.isRunning(this),
-        )
+        val offerVisionAssistance = VisionAssistancePreferences.shouldOfferLargeText(visionPreferences)
 
         if (isOnboardingCompleted(this)) {
             if (offerVisionAssistance) {
-                // A screen reader was turned on after onboarding: offer vision assistance once.
+                // Not answered yet (new install or update): offer large text once.
                 showVisionAssistanceOffer(visionPreferences)
             } else {
                 startActivity(Intent(this, MainActivity::class.java))
@@ -54,10 +52,10 @@ class WelcomeDestination : NavScreen() {
         setContent {
             if (showVisionStep) {
                 VisionAssistanceScreen(
-                    screenReaderDetected = true,
+                    screenReaderDetected = ScreenReaderDetector.isRunning(this),
                     showSetupProgress = true,
                     onConfirm = { enabled ->
-                        VisionAssistancePreferences.setEnabled(visionPreferences, enabled)
+                        LargeTextMode.set(enabled)
                         showVisionStep = false
                     },
                 )
@@ -85,10 +83,10 @@ class WelcomeDestination : NavScreen() {
     private fun showVisionAssistanceOffer(visionPreferences: PlatformPreferences) {
         setContent {
             VisionAssistanceScreen(
-                screenReaderDetected = true,
+                screenReaderDetected = ScreenReaderDetector.isRunning(this),
                 showSetupProgress = false,
                 onConfirm = { enabled ->
-                    VisionAssistancePreferences.setEnabled(visionPreferences, enabled)
+                    LargeTextMode.set(enabled)
                     startActivity(Intent(this, MainActivity::class.java))
                     finish()
                 },
@@ -102,10 +100,7 @@ class WelcomeDestination : NavScreen() {
          * was turned on since (vision assistance is offered once).
          */
         fun isNeeded(context: Context): Boolean =
-            !isOnboardingCompleted(context) || VisionAssistancePreferences.shouldOffer(
-                context.visionAssistancePreferences(),
-                screenReaderRunning = ScreenReaderDetector.isRunning(context),
-            )
+            !isOnboardingCompleted(context) || VisionAssistancePreferences.shouldOfferLargeText(context.visionAssistancePreferences())
 
         private fun isOnboardingCompleted(context: Context): Boolean {
             val prefs = context.getSharedPreferences("cyanbridge_prefs", Context.MODE_PRIVATE)

@@ -1,5 +1,6 @@
 package com.fersaiyan.cyanbridge.shared.ui
 
+import com.fersaiyan.cyanbridge.shared.ui.theme.LargeTextMode
 import com.fersaiyan.cyanbridge.shared.platform.platformLanguageTag
 import com.fersaiyan.cyanbridge.shared.settings.LocalizedPromptDefaults
 import androidx.compose.runtime.Composable
@@ -532,7 +533,7 @@ private class SharedSettingsScreenActions(
     override fun openLocalModels() { platform?.openLocalModels() }
     override fun setVisionAssistanceEnabled(enabled: Boolean) {
         // Stored apart from the other shared settings so an unrelated save never turns UNSET into DISABLED.
-        VisionAssistancePreferences.setEnabled(VisionAssistancePreferences.store(), enabled)
+        LargeTextMode.set(enabled)
         update { it.copy(visionAssistanceEnabled = enabled) }
     }
 }

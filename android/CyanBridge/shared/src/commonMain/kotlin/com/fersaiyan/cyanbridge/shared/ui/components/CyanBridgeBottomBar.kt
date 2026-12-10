@@ -1,5 +1,6 @@
 package com.fersaiyan.cyanbridge.shared.ui.components
 
+import com.fersaiyan.cyanbridge.shared.ui.theme.LargeTextMode
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ShortNavigationBar
 import androidx.compose.material3.ShortNavigationBarItem
@@ -36,7 +37,9 @@ fun CyanBridgeBottomBar(
         modifier = modifier,
         containerColor = MaterialTheme.colorScheme.surfaceContainer,
     ) {
-        AppDestination.entries.filterNot { it in hiddenDestinations }.forEach { destination ->
+        // Large type and simple screens: four tabs, without Plugins.
+        val hidden = if (LargeTextMode.enabled) hiddenDestinations + AppDestination.PLUGINS else hiddenDestinations
+        AppDestination.entries.filterNot { it in hidden }.forEach { destination ->
             val isSelected = destination == selected
             ShortNavigationBarItem(
                 selected = isSelected,
