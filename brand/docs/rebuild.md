@@ -35,3 +35,9 @@ State: `shared/ui/theme/LargeTextMode.kt`, stored with the existing vision-assis
 - The class chip only when the glasses report a class.
 - Connection: **Examinar** (red) and **Reconectar** while disconnected; a neutral **Desconectar** when connected.
 - Section titles in ink, not red; selected options in the brown secondary colour.
+
+## v0.1.14: no silent questions
+- `AnswerSetup.needsChoice` is true when a server is half set up, or when the phone's models are only the default (never picked in Quem responde). Óculos then shows the yellow card (`GlassesDashboardUiState.answerSetupNeeded`, refreshed on resume).
+- Picking "Modelos neste celular" stores `joaninha_answer_setup/phone_models_chosen`, so the card stops asking.
+- With a half-set-up server, every question entry point (buttons, wake word, photo button) speaks `SpokenPhrases.noAnswerSource` and stops.
+- `SpokenPhrases.localize` turns the fixed English lines into Portuguese inside the speaker, just before speech. Model answers are untouched.

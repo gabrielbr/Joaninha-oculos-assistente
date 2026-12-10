@@ -1,6 +1,12 @@
 # Changelog
 
 ## Unreleased
+- App v0.1.14: **no more silent questions.**
+  - Óculos shows a yellow card, **Ninguém responde às perguntas ainda**, until someone is chosen to answer (Gemini, a server of yours, or the phone's models picked on purpose). Its button opens Ajustes, where Quem responde is first.
+  - A question asked through the glasses while a server is half set up now gets a spoken reason ("Ainda não escolheram quem responde…") instead of silence.
+  - Fixed English lines the glasses spoke (didn't hear you, couldn't read the photo, phone control) now come out in Portuguese. The local-model lines point to Quem responde, and the one about "Joaninha Pro" is gone.
+  - Ajustes: dangerous actions (clear data, reset memory) have a red outline and safe ones are dark ink. Before, both were the same red. An open section's arrow is brown, not red. "Provedor de IA" is now "IA: opções avançadas", so it no longer reads like a second Quem responde.
+  - Audit: [audits/2026-12-10-v0.1.14-silent-questions.md](audits/2026-12-10-v0.1.14-silent-questions.md).
 - App v0.1.13: **a fresh start on the original app.** The app is rebuilt on upstream CyanBridge 2.6.0, keeping only the Joaninha brand (name, colours, icon, splash), self-update, analytics off and the release workflow. Her simplified home, Meus remédios, Contas and the family setup flow are gone. The old app is kept at the release tag `v0.1.12+13`. Why and what changed: [docs/rebuild.md](docs/rebuild.md), audit [audits/2026-12-09-v0.1.13-original-ui.md](audits/2026-12-09-v0.1.13-original-ui.md).
   - **Quem responde** is the first card in Ajustes. It says who answers the questions: Gemini with your key, another OpenAI-compatible server, or models on the phone. When none is ready it says so, with one red **Escolher quem responde** button. **Testar a resposta** asks a short question and shows the real reply or the error, so "the answer never came" can be seen and fixed.
   - Gemini answers no longer come back empty: its thinking no longer uses up the reply's length.

@@ -232,6 +232,12 @@ object AppPrefs {
         val visionAssistanceChoice = string("vision_assistance_choice", "UNSET")
     }
 
+    /** Joaninha: who answers questions (reader: app ai/setup/AnswerSetup). */
+    object AnswerSetup : PrefsFile("joaninha_answer_setup") {
+        /** The phone's own models were picked on purpose, so the glasses screen stops asking. */
+        val phoneModelsChosen = boolean("phone_models_chosen", false)
+    }
+
     /**
      * The Mentra SDK's record of the paired display glasses (reader: devices/mentra on Android),
      * restored with `setDefaultDevice` before `connectDefault` on launch.
@@ -247,7 +253,7 @@ object AppPrefs {
     val files: List<PrefsFile> = listOf(
         Main, IosOnboarding, Appearance, ChatAppearance, SharedChatAppearance, NoteTags, SharedSettings,
         Analytics, DeviceProfile, VersionCheck, GlassesCatalog, GlassesCensus, RelayServer, MetaPermissionRequests, SettingsSections,
-        LocalModelsSections, MetaRegistration, Accessibility, MentraSdkDevice,
+        LocalModelsSections, MetaRegistration, Accessibility, AnswerSetup, MentraSdkDevice,
     )
 }
 

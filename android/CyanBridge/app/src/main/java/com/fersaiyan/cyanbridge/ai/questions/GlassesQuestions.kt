@@ -256,8 +256,24 @@ internal class GlassesQuestions private constructor(context: Context) : Question
     // Entry points
     // ---------------------------------------------------------------------------------------------
 
+    /**
+     * Another server was turned on but is not finished (no address, key or model): every question
+     * would fail without a word. Say what to do instead, through the glasses. Returns true when blocked.
+     */
+    private fun noAnswerSourceBlocks(): Boolean {
+        if (com.fersaiyan.cyanbridge.ai.setup.AnswerSetup.source(appContext) !=
+            com.fersaiyan.cyanbridge.ai.setup.AnswerSetup.Source.NOT_READY
+        ) return false
+        val language = languageTag()
+        val line = com.fersaiyan.cyanbridge.shared.assistant.SpokenPhrases.noAnswerSource(language)
+        Log.i("AIHijack", "Question blocked: no answer source chosen")
+        speaker.speak(text = line, languageTag = language, utteranceId = "no_answer_source_${System.nanoTime()}")
+        return true
+    }
+
     /** The dashboard's Test voice button (also the MemoMind and Mentra buttons while the screen exists). */
     fun startVoiceQuestionFromUi() {
+        if (noAnswerSourceBlocks()) return
         if (host?.showAssistantSetupIfNeeded(AssistantTestKind.VOICE) == true) {
             announceSetupIssue(AssistantTestKind.VOICE, offerPro = false)
             return
@@ -280,6 +296,7 @@ internal class GlassesQuestions private constructor(context: Context) : Question
 
     /** The dashboard's Test image button. */
     fun startImageQuestionFromUi() {
+        if (noAnswerSourceBlocks()) return
         if (host?.showAssistantSetupIfNeeded(AssistantTestKind.IMAGE) == true) {
             announceSetupIssue(AssistantTestKind.IMAGE, offerPro = false)
             return
@@ -320,6 +337,7 @@ internal class GlassesQuestions private constructor(context: Context) : Question
     /** The speech engine is ready, and the route needs no setup the user must do on the screen. */
     private suspend fun blockedInBackground(kind: AssistantTestKind): Boolean {
         if (!speaker.awaitStarted()) Log.w("AIHijack", "Speech engine not ready for the background question")
+        if (noAnswerSourceBlocks()) return true
         val screen = host
         if (screen != null) {
             if (!screen.showAssistantSetupIfNeeded(kind)) return false
@@ -353,6 +371,7 @@ internal class GlassesQuestions private constructor(context: Context) : Question
     /** Wake word or AI button: a decision-model question, the voice route or a photo question. */
     fun handleAiWakeWordActivation(source: String) {
         if (host?.isAiHijackEnabled == false) return
+        if (noAnswerSourceBlocks()) return
         val route = AiWakeWordPreferences.route(appContext)
         Log.i("AIHijack", "AI wake activation source=$source route=$route")
         runOnUiThread {
@@ -402,6 +421,7 @@ internal class GlassesQuestions private constructor(context: Context) : Question
 
     /** HeyCyan's 0x02 notification: the AI photo is ready on the glasses. */
     fun onHeyCyanPhotoReady(payload: ByteArray) {
+        if (host?.isAiHijackEnabled != false && noAnswerSourceBlocks()) return
         // The glasses' AI photo button is a photo question: the same setup check as the other entry points.
         if (host?.isAiHijackEnabled != false && announceSetupIssue(AssistantTestKind.IMAGE, offerPro = true)) return
         imageCapture.onHeyCyanPhotoReady(

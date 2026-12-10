@@ -106,6 +106,7 @@ class PrefsInventoryTest {
         meta_registration/setup_choice STRING "NONE"
         meta_registration/recorded_path STRING "UNKNOWN"
         cyanbridge_accessibility/vision_assistance_choice STRING "UNSET"
+        joaninha_answer_setup/phone_models_chosen BOOLEAN false
         mentra_sdk_device/model STRING null
         mentra_sdk_device/name STRING null
         mentra_sdk_device/address STRING null

@@ -1,5 +1,6 @@
 package com.fersaiyan.cyanbridge.shared.ui.settings
 
+import androidx.compose.foundation.BorderStroke
 import com.fersaiyan.cyanbridge.shared.ui.theme.LargeTextMode
 import androidx.compose.foundation.layout.Box
 import androidx.compose.ui.graphics.Color
@@ -968,10 +969,13 @@ private fun ActionButton(
             .fillMaxWidth()
             .heightIn(min = 48.dp),
         shapes = ButtonDefaults.shapes(),
+        // In the Joaninha palette error and primary are the same red, so a safe action in red
+        // looks like a dangerous one. Safe actions are ink; dangerous ones get a red outline too.
+        border = if (destructive) BorderStroke(1.dp, MaterialTheme.colorScheme.error) else ButtonDefaults.outlinedButtonBorder(enabled),
     ) {
         Text(
             text = label,
-            color = if (destructive) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
+            color = if (destructive) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface,
         )
     }
 }

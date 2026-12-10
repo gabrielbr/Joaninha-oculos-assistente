@@ -1,5 +1,9 @@
 package com.fersaiyan.cyanbridge.ai.setup
 
+import com.fersaiyan.cyanbridge.shared.prefs.set
+import com.fersaiyan.cyanbridge.shared.prefs.get
+import com.fersaiyan.cyanbridge.shared.prefs.store
+import com.fersaiyan.cyanbridge.shared.prefs.AppPrefs
 import android.content.Context
 import com.fersaiyan.cyanbridge.agent.LocalAgentPrefs
 import com.fersaiyan.cyanbridge.ai.router.AiProviderPrefs
@@ -195,9 +199,20 @@ object AnswerSetup {
 
     /** Back to the models on this phone: the remote server stops answering. */
     fun usePhoneModels(context: Context) {
+        AppPrefs.AnswerSetup.store(context)[AppPrefs.AnswerSetup.phoneModelsChosen] = true
         RemoteOpenAiPrefs.setEnabled(context, false)
         LocalAgentPrefs.setProviderType(context, AgentProviderType.LOCAL_AGENT)
         AiProviderPrefs.setProvider(context, AiProviderType.LOCAL_MODELS)
+    }
+
+    /**
+     * True when nobody has been chosen to answer: a server that is not ready, or the phone's
+     * models by default (never picked on purpose). The glasses screen then asks to choose.
+     */
+    fun needsChoice(context: Context): Boolean = when (source(context)) {
+        Source.NOT_READY -> true
+        Source.PHONE -> !AppPrefs.AnswerSetup.store(context)[AppPrefs.AnswerSetup.phoneModelsChosen]
+        else -> false
     }
 
     /** What answers now, for the Settings card. */

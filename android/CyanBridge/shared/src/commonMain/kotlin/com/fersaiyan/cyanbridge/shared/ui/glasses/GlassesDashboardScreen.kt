@@ -1,5 +1,6 @@
 package com.fersaiyan.cyanbridge.shared.ui.glasses
 
+import com.fersaiyan.cyanbridge.shared.navigation.AppDestination
 import com.fersaiyan.cyanbridge.shared.ui.theme.LargeTextMode
 import com.fersaiyan.cyanbridge.shared.ui.ascii.DangerScene
 import com.fersaiyan.cyanbridge.shared.ui.ascii.TransferScene
@@ -278,6 +279,11 @@ fun GlassesDashboardScreen(
                         label = state.meeting.bannerLabel.ifBlank { stringResource(Res.string.dashboard_recording_active) },
                         onStop = { onAction(GlassesDashboardAction.StopMeetingCapture) },
                     )
+                }
+            }
+            if (state.answerSetupNeeded) {
+                item {
+                    AnswerSetupCard(onChoose = { onAction(GlassesDashboardAction.Navigate(AppDestination.SETTINGS)) })
                 }
             }
             item { StatusCard(state) }
@@ -612,6 +618,46 @@ private fun MeetingBanner(label: String, onStop: () -> Unit) {
             ) {
                 Text(stringResource(Res.string.dashboard_stop))
             }
+        }
+    }
+}
+
+/**
+ * Shown until someone is chosen to answer questions. Without it, a question asked through the
+ * glasses gets no answer and no reason. Amber, like other "needs attention" states; the button is
+ * tonal so the screen keeps a single red action.
+ */
+@Composable
+private fun AnswerSetupCard(onChoose: () -> Unit) {
+    Card(
+        modifier = Modifier.fillMaxWidth().testTag("dashboard_answer_setup"),
+        shape = MaterialTheme.shapes.extraLarge,
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.tertiaryContainer,
+            contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
+        ),
+    ) {
+        Column(
+            modifier = Modifier.padding(20.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text(
+                "Ninguém responde às perguntas ainda",
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+            )
+            Text(
+                "Escolha quem responde: o Gemini, com a sua chave, ou um servidor seu. Leva um minuto.",
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            Button(
+                onClick = onChoose,
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.onTertiaryContainer,
+                    contentColor = MaterialTheme.colorScheme.tertiaryContainer,
+                ),
+            ) { Text("Escolher quem responde") }
         }
     }
 }

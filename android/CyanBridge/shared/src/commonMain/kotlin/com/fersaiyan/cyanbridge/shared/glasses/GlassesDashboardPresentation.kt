@@ -14,6 +14,8 @@ import com.fersaiyan.cyanbridge.shared.plugins.NativePluginShortcutUiState
  * Wi-Fi Direct, media, and service work stay behind the screen's callbacks.
  */
 data class GlassesDashboardUiState(
+    /** Nobody is chosen to answer questions yet: the screen leads with "Escolher quem responde". */
+    val answerSetupNeeded: Boolean = false,
     val connectionLabel: String = "Disconnected",
     val deviceClassLabel: String = "Unknown",
     val batteryPercent: Int? = null,

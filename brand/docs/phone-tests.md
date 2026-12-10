@@ -1,5 +1,10 @@
 # What still needs testing on the phone
 
+## v0.1.14
+- [ ] **Fresh state:** with nobody chosen, Óculos shows the yellow card; its button opens Ajustes; after choosing and coming back, the card is gone.
+- [ ] **Half-set-up server:** choose "Outro servidor" and cancel halfway, then ask through the glasses: do they say "Ainda não escolheram quem responde…" in Portuguese?
+- [ ] **Spoken errors in Portuguese:** ask nothing after the signal and listen for "Não ouvi a pergunta…".
+
 ## v0.1.13 (rebuild): do these first
 The items further down test the v0.1.12 app, which was removed. Keep them for history.
 - [ ] **First run:** "Prefere letras grandes?" shows once. Answer Sim, then check the type is larger, Plugins is gone, and Ajustes is short. Turn it off in Ajustes, Acessibilidade.

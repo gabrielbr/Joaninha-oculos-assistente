@@ -94,7 +94,7 @@ object LocalModelReadinessCues {
 
     /** The installed model cannot answer photo questions (not a Gemma LiteRT model). */
     fun noPhotoModel(languageTag: String): String = when (languageTag.substringBefore('-').substringBefore('_').lowercase()) {
-        "pt" -> "Seu modelo de IA local não responde perguntas sobre fotos. Escolha um modelo Gemma no app CyanBridge."
+        "pt" -> "Seu modelo de IA local não responde perguntas sobre fotos. Escolha um modelo Gemma na Joaninha."
         "es" -> "Tu modelo de IA local no responde preguntas sobre fotos. Elige un modelo Gemma en la app CyanBridge."
         "de" -> "Dein lokales KI-Modell kann keine Fragen zu Fotos beantworten. Wähle in der CyanBridge-App ein Gemma-Modell."
         "fr" -> "Votre modèle d'IA local ne répond pas aux questions sur les photos. Choisissez un modèle Gemma dans l'application CyanBridge."
@@ -142,7 +142,7 @@ object LocalModelReadinessCues {
     }
 
     private fun failed(lang: String): String = when (lang) {
-        "pt" -> "O download do seu modelo de IA local não terminou. Abra o app CyanBridge para tentar de novo."
+        "pt" -> "O download do seu modelo de IA local não terminou. Abra a Joaninha para tentar de novo."
         "es" -> "La descarga de tu modelo de IA local no terminó. Abre la app CyanBridge para intentarlo de nuevo."
         "de" -> "Der Download deines lokalen KI-Modells wurde nicht abgeschlossen. Öffne die CyanBridge-App, um es erneut zu versuchen."
         "fr" -> "Le téléchargement de votre modèle d'IA local n'a pas abouti. Ouvrez l'application CyanBridge pour réessayer."
@@ -155,7 +155,7 @@ object LocalModelReadinessCues {
 
     /** Local Models is selected, nothing is downloaded, and the phone can run a model (NoLocalModelNotice). */
     private fun notSetUp(lang: String): String = when (lang) {
-        "pt" -> "Os modelos locais estão selecionados, mas nenhum foi baixado ainda. Abra o CyanBridge no celular para baixar um, ou inicie o Gemini Live pelo app."
+        "pt" -> "Ainda não escolheram quem responde. Abra a Joaninha no celular, vá em Ajustes e toque em Escolher quem responde."
         "es" -> "Los modelos locales están seleccionados, pero todavía no se ha descargado ninguno. Abre CyanBridge en tu teléfono para descargar uno, o inicia Gemini Live desde la app."
         "de" -> "Lokale Modelle sind ausgewählt, aber noch keins ist heruntergeladen. Öffne CyanBridge auf deinem Telefon, um eins herunterzuladen, oder starte Gemini Live in der App."
         "fr" -> "Les modèles locaux sont sélectionnés, mais aucun n'est encore téléchargé. Ouvrez CyanBridge sur votre téléphone pour en télécharger un, ou lancez Gemini Live depuis l'application."
@@ -167,7 +167,7 @@ object LocalModelReadinessCues {
     }
 
     private fun unsupported(lang: String): String = when (lang) {
-        "pt" -> "Este celular não consegue rodar IA no aparelho. Respostas pela nuvem precisam do CyanBridge Pro."
+        "pt" -> "Este celular não consegue rodar IA sozinho. Abra a Joaninha, vá em Ajustes e escolha o Gemini ou um servidor seu."
         "es" -> "Este teléfono no puede ejecutar IA en el dispositivo. Las respuestas en la nube necesitan CyanBridge Pro."
         "de" -> "Dieses Telefon kann keine KI auf dem Gerät ausführen. Antworten aus der Cloud brauchen CyanBridge Pro."
         "fr" -> "Ce téléphone ne peut pas exécuter d'IA sur l'appareil. Les réponses dans le cloud nécessitent CyanBridge Pro."

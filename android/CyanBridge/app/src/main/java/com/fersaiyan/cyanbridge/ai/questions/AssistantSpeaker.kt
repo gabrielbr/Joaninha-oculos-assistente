@@ -156,6 +156,11 @@ class AssistantSpeaker(context: Context) {
             Log.i("ImageQuestionAudio", "TTS language tag=$tag result=$result")
         }
         val id = utteranceId ?: "utt_${System.currentTimeMillis()}"
+        // Fixed English lines (errors, cues) come out in the app's language.
+        @Suppress("NAME_SHADOWING")
+        val text = com.fersaiyan.cyanbridge.shared.assistant.SpokenPhrases.localize(
+            text, languageTag ?: Locale.getDefault().toLanguageTag(),
+        )
         GlassesQuestionTestHooks.emit("speak", text)
         val params = streamType?.let { stream ->
             Bundle().apply { putString(TextToSpeech.Engine.KEY_PARAM_STREAM, stream.toString()) }

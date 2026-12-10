@@ -13,7 +13,7 @@
 
     <string name="settings_appearance">Aparência</string>
     <string name="settings_appearance_description">Tema, perfil de destaque, cor dinâmica e contraste</string>
-    <string name="settings_custom_ai_provider">Provedor de IA</string>
+    <string name="settings_custom_ai_provider">IA: opções avançadas</string>
     <string name="settings_memory_privacy">Privacidade da memória</string>
     <string name="settings_transcripts">Transcrições</string>
     <string name="settings_data">Dados</string>

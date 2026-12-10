@@ -100,13 +100,14 @@ fun ExpandableSectionCard(
                 )
                 Surface(
                     modifier = Modifier.size(40.dp),
+                    // Open sections use the brown secondary, not red: red is the screen's main action.
                     color = if (expanded) {
-                        MaterialTheme.colorScheme.primary
+                        MaterialTheme.colorScheme.secondary
                     } else {
                         MaterialTheme.colorScheme.secondaryContainer
                     },
                     contentColor = if (expanded) {
-                        MaterialTheme.colorScheme.onPrimary
+                        MaterialTheme.colorScheme.onSecondary
                     } else {
                         MaterialTheme.colorScheme.onSecondaryContainer
                     },
