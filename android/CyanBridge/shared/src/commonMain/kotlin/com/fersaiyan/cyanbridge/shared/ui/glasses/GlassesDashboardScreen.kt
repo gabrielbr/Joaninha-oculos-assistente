@@ -1033,6 +1033,14 @@ private fun GlassesAssistantControls(
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         SectionTitle(stringResource(Res.string.dashboard_ai_assistant), accented = true, info = com.fersaiyan.cyanbridge.shared.ui.components.InfoTexts.ASK)
+        if (state.showGlassesTapHint) {
+            Text(
+                text = "Sem pegar o celular: aperte uma vez o botão dos óculos. Eles tiram uma foto e você pergunta.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.testTag("glasses_tap_hint"),
+            )
+        }
         // Everyday: the two ways to ask. Routing, wake-word and automation choices are expert
         // settings, shown only with "Mostrar controles avançados" (never in large-text mode).
         val expert = state.advancedExpanded && !LargeTextMode.enabled
@@ -1095,7 +1103,7 @@ private fun GlassesAssistantControls(
         if (expert && state.showAiWakeWordRouting) {
             AiWakeWordRouteControls(state, onAction)
         }
-        if (expert && state.showGeminiLiveImageDelay) {
+        if (expert && state.showGeminiLiveImageDelay && state.showStartGeminiLive) {
             Text(
                 text = stringResource(Res.string.dashboard_live_image_delay),
                 style = MaterialTheme.typography.titleSmall,

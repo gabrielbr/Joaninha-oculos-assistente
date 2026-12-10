@@ -37,6 +37,7 @@ internal class GeminiLiveQuestions(
 ) {
     fun shouldUseForQuestions(providerType: AgentProviderType): Boolean {
         if (providerType != AgentProviderType.PRO_SUBSCRIPTION) return false
+        if (!com.fersaiyan.cyanbridge.ai.live.GeminiLiveGate.isEnabled(env.context)) return false
         // Owner, 2026-12-03: questions stay on the Non-live route while Walking Aid runs. Live would open its own
         // glasses stream next to Walking Aid's and listen continuously over its narration.
         if (com.fersaiyan.cyanbridge.plugins.walkingaid.WalkingAidService.isRunning()) {
@@ -68,6 +69,10 @@ internal class GeminiLiveQuestions(
      */
     fun startNow() {
         val context = env.host?.activity ?: env.appContext
+        if (!com.fersaiyan.cyanbridge.ai.live.GeminiLiveGate.isEnabled(context)) {
+            Log.i("GeminiLive", "Live start refused: Gemini ao vivo is off in Ajustes")
+            return
+        }
         val baseImagePrompt = ImageQuestionPromptResolver.baseQuestion(
             settings = ImageQuestionPreferences.get(context),
             userQuestion = null,
@@ -95,6 +100,11 @@ internal class GeminiLiveQuestions(
         openingImage: GeminiLiveOpeningImage.Pending? = null,
     ) {
         val context = env.context
+        if (!com.fersaiyan.cyanbridge.ai.live.GeminiLiveGate.isEnabled(context)) {
+            Log.i("GeminiLive", "Live route refused: Gemini ao vivo is off in Ajustes")
+            speaker.speak(com.fersaiyan.cyanbridge.ai.live.GeminiLiveGate.OFF_LINE)
+            return
+        }
         if (openingImage != null && GeminiLiveForegroundService.sessionRunning) {
             // Live already runs: the photo joins that session once it is in (a start without one would be ignored).
             env.scope.launch {

@@ -1,5 +1,10 @@
 # What still needs testing on the phone
 
+## v0.1.23
+- [ ] Óculos: no Gemini ao vivo button. Ajustes → IA: opções avançadas → turn on **Gemini ao vivo** → back on Óculos the button is there.
+- [ ] With it off, ask the glasses "vamos conversar ao vivo": she says the live chat is off.
+- [ ] The hint under Perguntar: press the glasses' button **once**. Does it take a photo and ask what you want to know? Afterwards the hint is gone. If one press does something else on your glasses, tell me which press does it.
+
 ## v0.1.22
 - [ ] Ajustes → Atualizações → **Procurar**: on the newest version it says "A Joaninha está atualizada"; with Wi-Fi off it says to check the internet.
 - [ ] Tap each "i" (Quem responde, Atualizações, the Ajustes sections, Óculos → Conexão, Perguntar, Gemini ao vivo): the text opens, reads well in large type, and **Entendi** closes it.

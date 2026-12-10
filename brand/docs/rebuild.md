@@ -71,3 +71,13 @@ State: `shared/ui/theme/LargeTextMode.kt`, stored with the existing vision-assis
 - **Atualizações** in Ajustes shows the version and has **Procurar**, which checks GitHub at once (the same check that runs on launch) and says the result: newer version offered, already up to date, or no internet.
 - **"i" buttons** (`InfoButton`, texts in `InfoTexts`) open a short plain-Portuguese explanation. They sit on Quem responde, Atualizações, the folded Ajustes sections, and on Óculos next to Conexão, Perguntar and Gemini ao vivo. They are never on the red action.
 - **Gemini ao vivo is not ours.** It gets a token from upstream's CyanBridge relay (anonymous account, daily free limit), not from the Gemini key in Quem responde. Its "i" says so.
+
+## Gemini ao vivo off by default; glasses hint (v0.1.23)
+- `AppPrefs.Main.geminiLiveEnabled` (false). `GeminiLiveGate` is checked by:
+  - the Óculos button and its image-delay control;
+  - the voice tip and the no-model dialog's Live choice;
+  - `GeminiLiveQuestions.startNow` and `launch`: the decision model's [live] route speaks `GeminiLiveGate.OFF_LINE` instead;
+  - `shouldUseForQuestions`.
+- `AppPrefs.Main.glassesButtonUsed` turns true at the first hardware AI-photo press (`ImageQuestionCapture`). Until then, Óculos shows the one-tap hint under Perguntar.
+- The owner chose "one click", because the glasses' photo press already starts a whole question: it takes the photo, then asks what you want to know.
+

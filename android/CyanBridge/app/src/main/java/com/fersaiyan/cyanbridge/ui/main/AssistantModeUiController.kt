@@ -44,7 +44,7 @@ internal class AssistantModeUiController(
         updateDashboardState { state ->
             state.copy(
                 showGeminiLiveImageDelay = true,
-                showStartGeminiLive = true,
+                showStartGeminiLive = com.fersaiyan.cyanbridge.ai.live.GeminiLiveGate.isEnabled(activity),
                 geminiLiveImageDelaySeconds = seconds,
             )
         }

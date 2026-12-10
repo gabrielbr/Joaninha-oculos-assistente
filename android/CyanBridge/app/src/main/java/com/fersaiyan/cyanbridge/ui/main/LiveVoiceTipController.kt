@@ -69,10 +69,12 @@ internal class LiveVoiceTipController(
                     Log.i(TAG, "No-local-model dialog: downloading ${offer.id}")
                     StarterModelDownload.start(context, offer)
                 },
-                onStartLive = {
-                    close()
-                    Log.i(TAG, "No-local-model dialog: starting Gemini Live")
-                    startGeminiLive()
+                onStartLive = if (!com.fersaiyan.cyanbridge.ai.live.GeminiLiveGate.isEnabled(context)) null else {
+                    {
+                        close()
+                        Log.i(TAG, "No-local-model dialog: starting Gemini Live")
+                        startGeminiLive()
+                    }
                 },
                 onLater = {
                     close()

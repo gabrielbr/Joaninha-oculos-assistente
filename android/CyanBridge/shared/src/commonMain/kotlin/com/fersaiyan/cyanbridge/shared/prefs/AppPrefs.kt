@@ -25,6 +25,15 @@ object AppPrefs {
         val liveVoiceTipShown = boolean("live_voice_tip_shown", false)
 
         /**
+         * Joaninha: Gemini ao vivo is offered (Óculos button, voice tip, "start live" requests). Off by default: it
+         * runs on upstream's relay with an anonymous account, not on the family's own key (Ajustes → IA).
+         */
+        val geminiLiveEnabled = boolean("gemini_live_enabled", false)
+
+        /** Joaninha: the glasses' photo button asked a question once, so Óculos stops showing the one-tap hint. */
+        val glassesButtonUsed = boolean("glasses_button_used", false)
+
+        /**
          * The "no local model downloaded" dialog was shown (reader: shared/localmodels/NoLocalModelNotice); reset when a
          * model is installed, so it shows again if all models are deleted later.
          */

@@ -16,6 +16,8 @@ import com.fersaiyan.cyanbridge.shared.plugins.NativePluginShortcutUiState
 data class GlassesDashboardUiState(
     /** Nobody is chosen to answer questions yet: the screen leads with "Escolher quem responde". */
     val answerSetupNeeded: Boolean = false,
+    /** Joaninha: "one tap on the glasses" hint under Perguntar, until the glasses' button was used once. */
+    val showGlassesTapHint: Boolean = false,
     val connectionLabel: String = "Disconnected",
     val deviceClassLabel: String = "Unknown",
     val batteryPercent: Int? = null,

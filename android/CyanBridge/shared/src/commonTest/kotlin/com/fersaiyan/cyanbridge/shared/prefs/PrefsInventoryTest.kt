@@ -46,6 +46,8 @@ class PrefsInventoryTest {
         cyanbridge_prefs/battery_opt_guide_remind_after LONG 0
         cyanbridge_prefs/local_first_migration_done BOOLEAN false
         cyanbridge_prefs/live_voice_tip_shown BOOLEAN false
+        cyanbridge_prefs/gemini_live_enabled BOOLEAN false
+        cyanbridge_prefs/glasses_button_used BOOLEAN false
         cyanbridge_prefs/no_local_model_dialog_shown BOOLEAN false
         cyanbridge_prefs/media_sync_flow STRING null
         cyanbridge_onboarding/welcome_done BOOLEAN false

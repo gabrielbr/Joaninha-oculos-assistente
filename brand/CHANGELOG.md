@@ -1,6 +1,11 @@
 # Changelog
 
 ## Unreleased
+- App v0.1.23: **Gemini ao vivo is off until the family turns it on, and Óculos says how to ask from the glasses.**
+  - Gemini ao vivo is hidden by default: no button on Óculos, no "say Iniciar Live" tip, no Live choice in the no-model box. A question that asks for Live gets the spoken answer "A conversa ao vivo está desligada. A família pode ligar em Ajustes."
+  - To turn it on: Ajustes → IA: opções avançadas → **Gemini ao vivo**, with an "i" that explains it uses CyanBridge's server and not your key.
+  - Under Perguntar, a hint: "Sem pegar o celular: aperte uma vez o botão dos óculos. Eles tiram uma foto e você pergunta." It goes away after the first question asked from the glasses' button.
+  - The advanced AI text no longer promises "Gemini Live grátis" or Pro.
 - App v0.1.22: **"i" buttons that explain, and a way to look for updates.**
   - Ajustes has an **Atualizações** card showing the installed version, with **Procurar**. It says when you already have the newest version, or offers the update right there. Before, the app only checked when it opened.
   - A small "i" next to Quem responde, Atualizações, each folded section of Ajustes, and Conexão, Perguntar and Gemini ao vivo on Óculos. Tapping it explains the option in plain Portuguese, with an **Entendi** button.

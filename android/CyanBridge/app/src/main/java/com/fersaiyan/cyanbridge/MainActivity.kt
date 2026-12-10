@@ -1021,7 +1021,7 @@ class MainActivity : AppCompatActivity() {
 
     /** Was onResume: the glasses screen is in front again. */
     private fun onGlassesResume() {
-        dashboardState = dashboardState.copy(answerSetupNeeded = com.fersaiyan.cyanbridge.ai.setup.AnswerSetup.needsChoice(this))
+        dashboardState = com.fersaiyan.cyanbridge.ai.live.GeminiLiveGate.refresh(this, dashboardState)
         glassesDevices.selected().onActivityResumed()
         // Tasker may have been installed or removed meanwhile: keep the cached question system turn in step.
         com.fersaiyan.cyanbridge.ai.questions.SpokenSystemTurnPrimer.onPhoneSetupMaybeChanged(this, "resume")

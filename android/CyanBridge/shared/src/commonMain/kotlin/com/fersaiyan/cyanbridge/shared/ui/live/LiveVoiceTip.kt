@@ -32,6 +32,7 @@ object LiveVoiceTip {
     ): Boolean =
         !noLocalModel &&
             store[Main.onboardingCompleted] &&
+            store[Main.geminiLiveEnabled] &&
             !store[Main.liveVoiceTipShown] &&
             assistantMode == GlassesAssistantMode.CUSTOM_AI_PROVIDER &&
             !batteryGuidePending

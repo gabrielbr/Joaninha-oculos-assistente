@@ -132,6 +132,7 @@ data class SettingsUiState(
     val answerUsesServer: Boolean = false,
     /** The installed version, shown on the Atualizações card. */
     val appVersion: String = "",
+    val geminiLiveEnabled: Boolean = false,
     /** HeyCyan Wi-Fi media sync is Android-only; hosts without it leave this false. */
     val mediaSyncFlowAvailable: Boolean = false,
     /** The remembered media sync flow; null asks on every Sync tap. */
@@ -171,6 +172,7 @@ interface SettingsScreenActions {
     fun openVoiceEnrollment() = Unit
     fun deleteVoiceProfile() = Unit
     fun setAnswerOnlyMyVoice(enabled: Boolean) = Unit
+    fun setGeminiLiveEnabled(enabled: Boolean) = Unit
     fun downloadVoiceModel() = Unit
     fun setVisionAssistanceEnabled(enabled: Boolean) = Unit
     fun openAnswerSetup() = Unit
@@ -606,6 +608,22 @@ private fun AnswerSourceCard(state: SettingsUiState, actions: SettingsScreenActi
 
 @Composable
 private fun AiAutomationContent(state: SettingsUiState, actions: SettingsScreenActions) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Column(modifier = Modifier.weight(1f)) {
+            SwitchRow(
+                label = "Gemini ao vivo",
+                checked = state.geminiLiveEnabled,
+                onCheckedChange = actions::setGeminiLiveEnabled,
+            )
+            Text(
+                "Usa um servidor de fora, não a sua chave. Desligado, o botão some de Óculos.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        InfoButton(title = "Gemini ao vivo", text = InfoTexts.GEMINI_LIVE)
+    }
+    HorizontalDivider()
     Text(
         stringResource(
             if (AgentProviderType.TASKER in state.availableProviders) {

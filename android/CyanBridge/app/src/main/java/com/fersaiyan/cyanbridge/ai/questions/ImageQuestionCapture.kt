@@ -463,6 +463,7 @@ internal class ImageQuestionCapture(
                 } else {
                     // A hardware AI-photo press starts a complete image-question
                     // turn. It must not fall through to the 0x03 voice route.
+                    com.fersaiyan.cyanbridge.ai.live.GeminiLiveGate.markGlassesButtonUsed(env.context)
                     handleGlassesImageButtonPressed(
                         triggerCapture = false,
                         sourceTag = sourceTag,

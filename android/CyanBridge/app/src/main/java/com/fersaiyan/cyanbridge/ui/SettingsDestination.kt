@@ -221,6 +221,7 @@ class SettingsDestination : NavScreen(), SettingsScreenActions {
         val imageQuestionSettings = ImageQuestionPreferences.get(this)
         settingsUiState = SettingsUiState(
             appVersion = BuildConfig.VERSION_NAME,
+            geminiLiveEnabled = com.fersaiyan.cyanbridge.ai.live.GeminiLiveGate.isEnabled(this),
             isProSubscribed = ProSubscriptionPrefs.isActiveLocally(this),
             proPlan = formatPlan(ProSubscriptionPrefs.getPlan(this)),
             appLanguageLabel = AppLanguagePreferences.selected(this).displayName(this),
@@ -323,6 +324,11 @@ class SettingsDestination : NavScreen(), SettingsScreenActions {
 
     override fun openVoiceEnrollment() {
         startActivity(VoiceEnrollmentDestination.intent(this))
+    }
+
+    override fun setGeminiLiveEnabled(enabled: Boolean) {
+        com.fersaiyan.cyanbridge.ai.live.GeminiLiveGate.setEnabled(this, enabled)
+        refreshSettingsUi()
     }
 
     override fun checkForUpdate() {

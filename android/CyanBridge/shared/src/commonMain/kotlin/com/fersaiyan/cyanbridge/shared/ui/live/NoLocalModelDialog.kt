@@ -26,7 +26,8 @@ import org.jetbrains.compose.resources.stringResource
 fun NoLocalModelDialog(
     sizeGb: String,
     onDownload: () -> Unit,
-    onStartLive: () -> Unit,
+    /** Null hides the Live choice (Joaninha: Gemini ao vivo is off). */
+    onStartLive: (() -> Unit)?,
     onLater: () -> Unit,
 ) {
     AlertDialog(
@@ -40,8 +41,10 @@ fun NoLocalModelDialog(
                 TextButton(onClick = onDownload, modifier = Modifier.testTag("no_local_model_download")) {
                     Text(stringResource(Res.string.no_local_model_download))
                 }
-                TextButton(onClick = onStartLive, modifier = Modifier.testTag("no_local_model_start_live")) {
-                    Text(stringResource(Res.string.no_local_model_start_live))
+                if (onStartLive != null) {
+                    TextButton(onClick = onStartLive, modifier = Modifier.testTag("no_local_model_start_live")) {
+                        Text(stringResource(Res.string.no_local_model_start_live))
+                    }
                 }
                 TextButton(onClick = onLater, modifier = Modifier.testTag("no_local_model_later")) {
                     Text(stringResource(Res.string.no_local_model_later))
