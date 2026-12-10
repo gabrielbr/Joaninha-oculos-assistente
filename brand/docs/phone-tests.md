@@ -1,5 +1,11 @@
 # What still needs testing on the phone
 
+## v0.1.24
+- [ ] Óculos → Mostrar controles avançados → open: the arrow is dark brown, not red.
+- [ ] Plugins with no internet: "Nenhum plugin da comunidade apareceu ainda…" instead of empty headings.
+- [ ] Mídia with no photos: a title and one line of help; the folder line reads "Pasta no celular: …".
+- [ ] Ajustes at the phone's largest font size: "Trocar" and "Testar" fit on one line.
+
 ## v0.1.23
 - [ ] Óculos: no Gemini ao vivo button. Ajustes → IA: opções avançadas → turn on **Gemini ao vivo** → back on Óculos the button is there.
 - [ ] With it off, ask the glasses "vamos conversar ao vivo": she says the live chat is off.

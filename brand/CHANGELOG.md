@@ -1,6 +1,16 @@
 # Changelog
 
 ## Unreleased
+- App v0.1.24: **a polish pass over every screen.**
+  - Óculos: the advanced-controls arrow is no longer red when open, so Por voz stays the only red button. Its label lines up with the rest of the screen. The expert choices now say "Joaninha / Tasker" (no more "Pro"), and the automation button says what it does: "Automação com Gemini ou ChatGPT pelo Tasker".
+  - Plugins: the big pink "Descubra automações" banner is gone. With no community plugins, the screen says so instead of showing three empty headings.
+  - Mídia: the empty screen has a short title and a line saying what to do, like Conversas. The folder line is a quiet caption, not a box that looked like a search field.
+  - Ajustes:
+    - the Gemini ao vivo switch, its "i" and its help sit on one line;
+    - "Testar a resposta" is now "Testar", so it no longer wraps with bigger text;
+    - "Excluir captura OCR passiva" is now "Apagar o texto lido da tela";
+    - the source-code answer explains that Joaninha is made from CyanBridge.
+  - Aparência: the red accent is called "Joaninha (vermelho)" instead of "Ciano", and the preview text no longer mentions "telas Material 3 migradas".
 - App v0.1.23: **Gemini ao vivo is off until the family turns it on, and Óculos says how to ask from the glasses.**
   - Gemini ao vivo is hidden by default: no button on Óculos, no "say Iniciar Live" tip, no Live choice in the no-model box. A question that asks for Live gets the spoken answer "A conversa ao vivo está desligada. A família pode ligar em Ajustes."
   - To turn it on: Ajustes → IA: opções avançadas → **Gemini ao vivo**, with an "i" that explains it uses CyanBridge's server and not your key.

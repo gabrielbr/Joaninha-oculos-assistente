@@ -382,9 +382,11 @@ fun GlassesDashboardScreen(
                             },
                         ),
                     ) {
-                        Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
+                        // Collapsed, the card is invisible: its label lines up with the screen's 16 dp content edge.
+                        Column(modifier = Modifier.padding(horizontal = if (state.advancedExpanded) 16.dp else 0.dp, vertical = 8.dp)) {
                             TextButton(
                                 onClick = { onAction(GlassesDashboardAction.ToggleAdvanced) },
+                                contentPadding = PaddingValues(start = 0.dp, end = 0.dp, top = 8.dp, bottom = 8.dp),
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .heightIn(min = 56.dp)
@@ -404,13 +406,14 @@ fun GlassesDashboardScreen(
                                 Spacer(Modifier.width(8.dp))
                                 Surface(
                                     modifier = Modifier.size(40.dp),
+                                    // Same badge as Ajustes' sections; red stays for the screen's one main action.
                                     color = if (state.advancedExpanded) {
-                                        MaterialTheme.colorScheme.primary
+                                        MaterialTheme.colorScheme.secondary
                                     } else {
                                         MaterialTheme.colorScheme.secondaryContainer
                                     },
                                     contentColor = if (state.advancedExpanded) {
-                                        MaterialTheme.colorScheme.onPrimary
+                                        MaterialTheme.colorScheme.onSecondary
                                     } else {
                                         MaterialTheme.colorScheme.onSecondaryContainer
                                     },

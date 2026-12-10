@@ -139,7 +139,7 @@ fun CommunityPluginsScreen(
             contentPadding = PaddingValues(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 96.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            item { PluginHero() }
+            // Joaninha: no promotional hero; the tab opens on what is installed (less-is-more, question 4).
             // Joaninha: upstream's notice about developer prizes tied to Pro users is not shown (there is no Pro here).
 
             if (taskerIntegrations.isNotEmpty()) {
@@ -197,6 +197,18 @@ fun CommunityPluginsScreen(
                 }
             }
 
+            if (plugins.isEmpty()) {
+                // Empty state instead of three headings with nothing under them.
+                item { PluginSectionLabel("Da comunidade") }
+                item {
+                    Text(
+                        text = if (isRefreshing) "Procurando plugins…" else "Nenhum plugin da comunidade apareceu ainda. Toque em atualizar, no alto, para procurar de novo.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.testTag("community_plugins_empty"),
+                    )
+                }
+            } else {
             item {
                 PeriodFilter(selectedWindow = selectedWindow, onWindowSelected = onWindowSelected)
             }
@@ -242,6 +254,7 @@ fun CommunityPluginsScreen(
                     onOpenPlugin = { onOpenCommunityPlugin(plugin) },
                 )
             }
+            }
         }
     }
 
@@ -284,30 +297,6 @@ fun CommunityPluginsScreen(
     }
 }
 
-@Composable
-private fun PluginHero() {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
-        shape = MaterialTheme.shapes.extraLarge,
-    ) {
-        Column(
-            modifier = Modifier.padding(24.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            Text(
-                text = stringResource(Res.string.plugins_hero_title),
-                style = MaterialTheme.typography.headlineSmall,
-                color = MaterialTheme.colorScheme.onPrimaryContainer,
-            )
-            Text(
-                text = stringResource(Res.string.plugins_hero_body),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onPrimaryContainer,
-            )
-        }
-    }
-}
 
 @Composable
 private fun TaskerIntegrationCard(

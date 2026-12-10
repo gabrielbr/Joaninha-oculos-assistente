@@ -73,7 +73,7 @@
 
 
     <string name="chat_deleted">Chat excluído</string>
-    <string name="synced_media_folder_hint">Exibindo arquivos de: %1$s</string>
+    <string name="synced_media_folder_hint">Pasta no celular: %1$s</string>
     <string name="synced_media_open_failed">Não foi possível abrir este item de mídia.</string>
 
     <string name="donation_intro_dialog_title">Nota de apoio ao CyanBridge via Asaas</string>

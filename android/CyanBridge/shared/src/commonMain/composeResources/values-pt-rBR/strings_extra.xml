@@ -33,7 +33,7 @@
     <string name="settings_view_plans">Ver planos</string>
     <string name="settings_provider_description">Escolha como o celular responde às perguntas dos óculos: pelo Tasker ou por um modelo de IA deste celular. Para a maioria das famílias, Quem responde, no topo de Ajustes, já basta.</string>
     <string name="settings_configure_local_models">Configurar modelos locais</string>
-    <string name="settings_delete_passive_ocr">Excluir captura OCR passiva</string>
+    <string name="settings_delete_passive_ocr">Apagar o texto lido da tela</string>
     <string name="settings_vault_status">O cofre está %1$s.</string>
     <string name="settings_vault_locked">bloqueado</string>
     <string name="settings_vault_unlocked">desbloqueado</string>
@@ -59,7 +59,7 @@
     <string name="settings_faq_data_question">Como os dados são tratados?</string>
     <string name="settings_faq_data_answer">Por padrão, os dados ficam neste telefone. Você pode exportar, importar ou limpar tudo em Dados.</string>
     <string name="settings_faq_source_question">Posso revisar o código-fonte?</string>
-    <string name="settings_faq_source_answer">Sim. O CyanBridge é open source e seu comportamento pode ser revisado no repositório do projeto.</string>
+    <string name="settings_faq_source_answer">Sim. A Joaninha é feita a partir do CyanBridge, que é de código aberto, e o código dela também está público no GitHub.</string>
 
     <string name="appearance_title">Aparência</string>
     <string name="appearance_theme">Tema</string>
@@ -72,15 +72,15 @@
     <string name="appearance_dynamic_color_description">Usar cores derivadas do tema do sistema.</string>
     <string name="appearance_dynamic_color_requires">Requer Android 12 ou mais recente.</string>
     <string name="appearance_reset">Redefinir aparência</string>
-    <string name="appearance_live_preview">Visualização ao vivo</string>
-    <string name="appearance_preview_description">Alterações de tema são aplicadas imediatamente as telas Material 3 migradas.</string>
+    <string name="appearance_live_preview">Prévia</string>
+    <string name="appearance_preview_description">As mudanças de tema aparecem na hora, aqui e no resto do app.</string>
     <string name="appearance_primary">Primária</string>
     <string name="appearance_secondary">Secundária</string>
     <string name="appearance_tertiary">Terciária</string>
     <string name="theme_follow_system">Seguir sistema</string>
     <string name="theme_light">Claro</string>
     <string name="theme_dark">Escuro</string>
-    <string name="accent_cyan">Ciano</string>
+    <string name="accent_cyan">Joaninha (vermelho)</string>
     <string name="accent_rose">Rosa</string>
     <string name="accent_mint">Menta</string>
     <string name="accent_lavender">Lavanda</string>
@@ -344,7 +344,7 @@
     <string name="dashboard_load_settings_state">Carregue as configurações para ler o estado atual</string>
     <string name="dashboard_ai_assistant">Perguntar</string>
     <string name="dashboard_phone_assistant">Assistente do telefone</string>
-    <string name="dashboard_custom_provider">Local / Pro / Tasker</string>
+    <string name="dashboard_custom_provider">Joaninha / Tasker</string>
     <string name="dashboard_test_voice">Por voz</string>
     <string name="dashboard_start_gemini_live">Conversar ao vivo com o Gemini</string>
     <string name="live_tip_title">Gemini Live quando você quiser</string>
@@ -355,7 +355,7 @@
     <string name="no_local_model_download">Baixar o modelo recomendado</string>
     <string name="no_local_model_start_live">Iniciar o Gemini Live</string>
     <string name="no_local_model_later">Depois</string>
-    <string name="dashboard_gemini_chatgpt_setup">Configuração de automação Gemini / ChatGPT</string>
+    <string name="dashboard_gemini_chatgpt_setup">Automação com Gemini ou ChatGPT pelo Tasker</string>
     <string name="dashboard_meizu_title">Meizu MYVU / Star Air</string>
     <string name="dashboard_protocol">Protocolo: %1$s</string>
     <string name="dashboard_device">Dispositivo: %1$s</string>

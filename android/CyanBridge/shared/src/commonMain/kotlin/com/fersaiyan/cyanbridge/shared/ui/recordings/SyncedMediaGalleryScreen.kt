@@ -196,20 +196,13 @@ fun SyncedMediaGalleryScreen(
                 .consumeWindowInsets(innerPadding),
         ) {
             if (selectedItems.isEmpty()) {
-                Surface(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 8.dp),
-                    color = MaterialTheme.colorScheme.secondaryContainer,
-                    contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
-                    shape = MaterialTheme.shapes.large,
-                ) {
-                    Text(
-                        text = folderHint,
-                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-                }
+                // A quiet caption, not a filled pill: the pill read as a search field.
+                Text(
+                    text = folderHint,
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
             when {
                 isLoading -> {
@@ -243,11 +236,23 @@ fun SyncedMediaGalleryScreen(
                                 verticalArrangement = Arrangement.spacedBy(16.dp),
                             ) {
                                 AsciiAnimation(PolaroidScene, Modifier.width(150.dp), ground = AsciiGround.SurfaceContainerLow)
+                                // The same shape as the empty Conversas: a short title, then what to do in body text.
+                                val empty = stringResource(Res.string.media_empty)
+                                val title = empty.substringBefore(". ", empty).trimEnd('.')
+                                val body = empty.substringAfter(". ", "")
                                 Text(
-                                    text = stringResource(Res.string.media_empty),
+                                    text = title,
                                     textAlign = TextAlign.Center,
                                     style = MaterialTheme.typography.titleLarge,
                                 )
+                                if (body.isNotBlank()) {
+                                    Text(
+                                        text = body,
+                                        textAlign = TextAlign.Center,
+                                        style = MaterialTheme.typography.bodyLarge,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                }
                             }
                         }
                     }

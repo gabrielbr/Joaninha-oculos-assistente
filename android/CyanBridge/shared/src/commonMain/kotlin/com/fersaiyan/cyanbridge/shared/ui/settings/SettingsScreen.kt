@@ -587,7 +587,7 @@ private fun AnswerSourceCard(state: SettingsUiState, actions: SettingsScreenActi
                         Text("Trocar")
                     }
                     OutlinedButton(onClick = actions::testAnswer, modifier = Modifier.weight(1f).heightIn(min = 48.dp), shapes = ButtonDefaults.shapes()) {
-                        Text("Testar a resposta")
+                        Text("Testar")
                     }
                 }
                 if (state.answerUsesServer) {
@@ -608,13 +608,10 @@ private fun AnswerSourceCard(state: SettingsUiState, actions: SettingsScreenActi
 
 @Composable
 private fun AiAutomationContent(state: SettingsUiState, actions: SettingsScreenActions) {
+    // Label and help on the left, then "i" and the switch on one line, like the other switches.
     Row(verticalAlignment = Alignment.CenterVertically) {
         Column(modifier = Modifier.weight(1f)) {
-            SwitchRow(
-                label = "Gemini ao vivo",
-                checked = state.geminiLiveEnabled,
-                onCheckedChange = actions::setGeminiLiveEnabled,
-            )
+            Text("Gemini ao vivo", style = MaterialTheme.typography.bodyMedium)
             Text(
                 "Usa um servidor de fora, não a sua chave. Desligado, o botão some de Óculos.",
                 style = MaterialTheme.typography.bodySmall,
@@ -622,6 +619,11 @@ private fun AiAutomationContent(state: SettingsUiState, actions: SettingsScreenA
             )
         }
         InfoButton(title = "Gemini ao vivo", text = InfoTexts.GEMINI_LIVE)
+        Switch(
+            checked = state.geminiLiveEnabled,
+            onCheckedChange = actions::setGeminiLiveEnabled,
+            modifier = Modifier.testTag("settings_gemini_live"),
+        )
     }
     HorizontalDivider()
     Text(

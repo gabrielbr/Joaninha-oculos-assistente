@@ -64,7 +64,7 @@ object InfoTexts {
             "• Outro servidor: uma IA rodando num computador seu, como Ollama ou LM Studio. Para quem já tem um.\n\n" +
             "• Modelos neste celular: a IA roda no próprio celular, sem internet. É mais lenta, ocupa vários GB " +
             "e erra mais.\n\n" +
-            "Testar a resposta faz uma pergunta curta e mostra o que voltou, ou o motivo do erro."
+            "Testar faz uma pergunta curta e mostra o que voltou, ou o motivo do erro."
 
     const val ASK =
         "• Por voz: toque, espere o sinal nos óculos e faça a pergunta. A resposta sai no som dos óculos.\n\n" +
