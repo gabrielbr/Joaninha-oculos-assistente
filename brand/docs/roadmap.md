@@ -9,6 +9,7 @@ Ideas and planned work. When something ships, move it into the docs.
 - v0.1.9 · The full app behind Família, decluttered: see [family-app.md](family-app.md).
 - v0.1.10 · Her flows, from the v0.1.9 flow review: reminder card on her home, Parar, "Remédio 2 de 4", the photo cue, step 7 in the setup frame, titles on Meus remédios and Contas. See [flows/her-flows.md](flows/her-flows.md).
 - v0.1.12 · Another OpenAI-compatible server (Ollama, LM Studio…) in setup step 5 and in Família, with the server's model list to pick from. See [ai-server.md](ai-server.md).
+- v0.1.21 · Procurar óculos, Ajustes title, advanced toggle in ink.
 - v0.1.20 · Last English labels on the main screens; Pro prize notice and Pro FAQ answer removed.
 - v0.1.19 · Pairing dialogs in Portuguese.
 - v0.1.18 · Modelos locais in Portuguese, without the duplicate server form.

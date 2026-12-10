@@ -390,6 +390,8 @@ fun GlassesDashboardScreen(
                                     .heightIn(min = 56.dp)
                                     .testTag("advanced_controls_toggle"),
                                 shapes = ButtonDefaults.shapes(),
+                                // Ink, not red: the screen's one red action is Procurar óculos or Por voz.
+                                colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurfaceVariant),
                             ) {
                                 Text(
                                     if (state.advancedExpanded) {

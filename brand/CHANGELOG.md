@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- App v0.1.21: **small words, one red.**
+  - Óculos: the red button is now **Procurar óculos** (was "Examinar").
+  - Ajustes: the screen title says Ajustes, like its tab (was "Configurações").
+  - "Mostrar controles avançados" is dark ink instead of red, so each screen keeps one red action.
 - App v0.1.20: **the last English labels on the main screens, and no more Pro talk.**
   - Plugins: upstream's yellow notice about prize money tied to "Pro users" is gone, and the Tasker section is in Portuguese.
   - Óculos: the live camera preview is "Ver a câmera ao vivo".

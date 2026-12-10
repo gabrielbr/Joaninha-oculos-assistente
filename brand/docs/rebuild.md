@@ -33,7 +33,7 @@ State: `shared/ui/theme/LargeTextMode.kt`, stored with the existing vision-assis
 ## Óculos
 - No ASCII drawing in the status card.
 - The class chip only when the glasses report a class.
-- Connection: **Examinar** (red) and **Reconectar** while disconnected; a neutral **Desconectar** when connected.
+- Connection: **Procurar óculos** (red; "Examinar" before v0.1.21) and **Reconectar** while disconnected; a neutral **Desconectar** when connected.
 - Section titles in ink, not red; selected options in the brown secondary colour.
 
 ## v0.1.14: no silent questions
