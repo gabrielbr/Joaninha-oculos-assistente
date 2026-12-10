@@ -1,0 +1,61 @@
+name: Unit tests
+
+# Runs the app's JVM/Robolectric unit tests (:app:testDebugUnitTest) on every push and pull request.
+# release.yml only builds the APK, so broken tests used to go unnoticed until someone ran them by hand.
+on:
+  push:
+    branches:
+      - '**'
+    paths:
+      - 'android/**'
+      - 'heycyan-core/**'
+      - '.github/workflows/unit-tests.yml'
+  pull_request:
+    paths:
+      - 'android/**'
+      - 'heycyan-core/**'
+      - '.github/workflows/unit-tests.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: unit-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: android/CyanBridge
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          submodules: recursive
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: gradle/actions/setup-gradle@v5
+
+      - name: Install Android SDK packages
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
+            "platforms;android-37.1" "build-tools;37.0.0" > /dev/null
+
+      - name: Run app unit tests
+        run: ./gradlew --no-daemon :app:testDebugUnitTest
+
+      - name: Upload test reports
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-unit-test-reports
+          path: android/CyanBridge/app/build/reports/tests/testDebugUnitTest/
+          retention-days: 14
