@@ -86,12 +86,7 @@ fun ChatListScreen(
                 title = { Text(stringResource(Res.string.notes_and_chats)) },
                 actions = {
                     PlatformKnowledgeIntegrationsTopBarAction()
-                    IconButton(onClick = onChatAppearance) {
-                        Icon(
-                            imageVector = AppIcon.Appearance.imageVector(),
-                            contentDescription = stringResource(Res.string.chat_appearance),
-                        )
-                    }
+                    // Joaninha: chat appearance lives in Ajustes > Aparência; no second path here.
                 },
             )
         },

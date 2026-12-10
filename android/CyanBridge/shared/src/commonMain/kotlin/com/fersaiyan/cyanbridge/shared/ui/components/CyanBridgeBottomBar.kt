@@ -1,6 +1,5 @@
 package com.fersaiyan.cyanbridge.shared.ui.components
 
-import com.fersaiyan.cyanbridge.shared.ui.theme.LargeTextMode
 import com.fersaiyan.cyanbridge.shared.accessibility.AccessibleMode
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Home
@@ -50,8 +49,8 @@ fun CyanBridgeBottomBar(
         // Joaninha: large type and simple screens hide Plugins too.
         val hidden = when {
             accessibleMode -> hiddenDestinations + AppDestination.MEDIA + AppDestination.PLUGINS
-            LargeTextMode.enabled -> hiddenDestinations + AppDestination.PLUGINS
-            else -> hiddenDestinations
+            // Joaninha: four tabs. Plugins is opened from Ajustes, Opções avançadas (rarely used, Q5 of less-is-more).
+            else -> hiddenDestinations + AppDestination.PLUGINS
         }
         AppDestination.entries.filterNot { it in hidden }.forEach { destination ->
             val isSelected = destination == selected

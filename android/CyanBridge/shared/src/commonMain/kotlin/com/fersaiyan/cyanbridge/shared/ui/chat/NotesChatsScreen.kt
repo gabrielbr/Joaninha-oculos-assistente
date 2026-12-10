@@ -88,7 +88,8 @@ fun NotesChatsScreen(
         topBar = {
             TopAppBar(
                 title = { Text(stringResource(Res.string.notes_and_chats)) },
-                actions = {
+                // Joaninha: chat appearance already lives in Ajustes > Aparência; one path only.
+                actions = { if (selectedTab != NotesChatsTab.CHATS) {
                     IconButton(
                         onClick = if (selectedTab == NotesChatsTab.CHATS) onChatAppearance else onOpenNotesSettings,
                         modifier = Modifier.size(48.dp),
@@ -108,7 +109,7 @@ fun NotesChatsScreen(
                             ),
                         )
                     }
-                },
+                } },
             )
         },
         bottomBar = {

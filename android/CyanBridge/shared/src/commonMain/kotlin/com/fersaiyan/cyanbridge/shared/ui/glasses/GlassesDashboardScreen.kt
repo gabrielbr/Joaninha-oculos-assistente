@@ -337,7 +337,8 @@ fun GlassesDashboardScreen(
                     )
                 }
             }
-            if (connected) item { ConnectionCard(state, onAction) }
+            // Desconectar is rare (less-is-more Q5): with the other expert controls.
+            if (connected && state.advancedExpanded && !LargeTextMode.enabled) item { ConnectionCard(state, onAction) }
             // Large type and simple screens: the advanced glasses controls stay out of the way.
             if (state.showAdvancedControls && !LargeTextMode.enabled) {
                 item {
@@ -626,7 +627,7 @@ internal fun DashboardSection(
 private fun ConnectionCard(state: GlassesDashboardUiState, onAction: (GlassesDashboardAction) -> Unit) {
     DashboardSection {
         run {
-            SectionTitle(stringResource(Res.string.dashboard_connection), info = com.fersaiyan.cyanbridge.shared.ui.components.InfoTexts.CONNECTION)
+            SectionTitle(stringResource(Res.string.dashboard_connection))
             // Only the actions that work in the current state: find or reconnect the
             // glasses while they are away, a quiet Disconnect once they are connected.
             if (state.connectionLabel.startsWith("Connected")) {
@@ -705,12 +706,7 @@ private fun StatusCard(state: GlassesDashboardUiState) {
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Text(
-                text = stringResource(Res.string.dashboard_glasses_status),
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onSecondaryContainer,
-                fontWeight = FontWeight.Bold,
-            )
+            // No "Status dos óculos" label: the screen is Óculos and the big word says the state.
             BoxWithConstraints {
                 val hasMetrics = state.showBattery || state.showStorage
                 val metricsMaxWidth = maxWidth * 0.5f
@@ -915,9 +911,11 @@ private fun CoreGlassesControls(
         if (state.showCaptureSettings) {
             WearingDetectionControl(state, onAction)
         }
-        DashboardSection {
+        // Everyday: bring what the glasses recorded to the phone. Recording from the phone is expert.
+        val expertCamera = state.advancedExpanded && !LargeTextMode.enabled
+        if (state.showMediaSync || expertCamera) DashboardSection {
         SectionTitle(stringResource(Res.string.dashboard_media_controls))
-        ActionRow(
+        if (expertCamera) ActionRow(
             primaryLabel = stringResource(Res.string.dashboard_photo),
             onPrimary = { onAction(GlassesDashboardAction.CapturePhoto) },
             secondaryLabel = if (state.showTuneBudsControls && state.isVideoRecording) {
@@ -927,7 +925,7 @@ private fun CoreGlassesControls(
             },
             onSecondary = { onAction(GlassesDashboardAction.ToggleVideo) },
         )
-        ActionRow(
+        if (expertCamera) ActionRow(
             primaryLabel = if (state.showTuneBudsControls && state.isAudioRecording) {
                 stringResource(Res.string.dashboard_stop)
             } else {
@@ -945,16 +943,8 @@ private fun CoreGlassesControls(
                 modifier = Modifier.fillMaxWidth(),
             )
         }
-        if (state.showHeyCyanControls && state.controlsGuideAvailable) {
-            ActionButton(
-                label = stringResource(Res.string.dashboard_controls_guide),
-                onClick = { onAction(GlassesDashboardAction.OpenControlsGuide) },
-                style = ActionButtonStyle.Neutral,
-                modifier = Modifier.fillMaxWidth().testTag("dashboard_controls_guide"),
-            )
         }
-        }
-        if (state.livePreview.isAvailable) DashboardSection {
+        if (state.livePreview.isAvailable && expertCamera) DashboardSection {
             SectionTitle(
                 state.livePreview.title ?: when {
                     state.showEyevueControls -> stringResource(Res.string.dashboard_eye_vue_live_preview)
@@ -1112,6 +1102,15 @@ private fun GlassesAssistantControls(
             primaryIcon = Icons.Outlined.Mic,
             secondaryIcon = Icons.Outlined.PhotoCamera,
         )
+        if (state.showHeyCyanControls && state.controlsGuideAvailable) {
+            // What each press of the glasses does: next to the hint about the glasses' button.
+            TextButton(
+                onClick = { onAction(GlassesDashboardAction.OpenControlsGuide) },
+                modifier = Modifier.heightIn(min = 48.dp).testTag("dashboard_controls_guide"),
+                shapes = ButtonDefaults.shapes(),
+                contentPadding = PaddingValues(horizontal = 0.dp, vertical = 8.dp),
+            ) { Text(stringResource(Res.string.dashboard_controls_guide)) }
+        }
         if (state.showStartGeminiLive && state.assistantMode == GlassesAssistantMode.CUSTOM_AI_PROVIDER) {
             // Questions answer on the phone; Live starts when asked for (the decision model's [live] route) or here.
             Row(verticalAlignment = Alignment.CenterVertically) {

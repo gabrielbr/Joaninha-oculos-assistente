@@ -155,20 +155,8 @@ fun SyncedMediaGalleryScreen(
                         Text(stringResource(Res.string.media_selected, selectedItems.size))
                     }
                 },
-                navigationIcon = {
-                    IconButton(onClick = {
-                        if (selectedItems.isNotEmpty()) {
-                            selectedItems = emptySet()
-                        } else {
-                            onNavigateBack()
-                        }
-                    }) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
-                            contentDescription = stringResource(Res.string.media_back),
-                        )
-                    }
-                },
+                // Joaninha: Mídia is a tab root, so no back arrow (system back still works).
+                navigationIcon = {},
                 actions = {
                     if (selectedItems.isEmpty()) {
                         IconButton(onClick = onRefresh) {

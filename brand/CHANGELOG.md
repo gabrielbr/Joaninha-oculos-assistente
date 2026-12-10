@@ -1,6 +1,12 @@
 # Changelog
 
 ## Unreleased
+- App v0.1.27: **less on every screen, one clear next step.**
+  - Setup, step 1: one button, **Procurar óculos**. It asks for Bluetooth itself, then looks for the glasses. The long Bluetooth text is gone. Step 3 no longer shows the GitHub link.
+  - Four tabs: Óculos, Conversas, Mídia, Ajustes. **Plugins** moved to Ajustes → Mostrar opções avançadas.
+  - Óculos: no "Status dos óculos" label. Recording from the phone (Foto, Vídeo, Áudio, Quantos arquivos), the live camera and Desconectar moved under "Mostrar controles avançados". "O que cada botão dos óculos faz?" now sits right under Por voz and Com foto.
+  - Ajustes shows only the everyday choices: Quem responde, **Letras grandes**, Continuar conversa, Aparência, Idioma, Atualizações and Suporte. Everything else is behind **Mostrar opções avançadas**. One "i" instead of seven.
+  - Mídia is called "Fotos e vídeos" and has no back arrow. Conversas is called "Conversas" and lost the palette icon (Aparência is in Ajustes).
 - App v0.1.26: **built on CyanBridge 2.6.1**, the newest version of the app Joaninha comes from.
   - New from CyanBridge:
     - Óculos → Câmera has **"O que este botão faz?"**, a guide to the glasses' buttons.

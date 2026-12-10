@@ -9,5 +9,5 @@
     <string name="onboarding_vision_screen_reader_note">Um leitor de tela está ligado, então já marcamos letras grandes.</string>
     <string name="settings_accessibility">Acessibilidade</string>
     <string name="settings_vision_assistance">Letras grandes e telas simples</string>
-    <string name="settings_vision_assistance_description">Letras maiores, sem a aba Plugins e só os ajustes do dia a dia. Ajuda quem enxerga pouco.</string>
+    <string name="settings_vision_assistance_description">Letras maiores e só os ajustes do dia a dia. Ajuda quem enxerga pouco.</string>
 </resources>

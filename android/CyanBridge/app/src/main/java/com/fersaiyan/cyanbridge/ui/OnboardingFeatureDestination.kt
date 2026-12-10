@@ -61,7 +61,8 @@ class OnboardingFeatureDestination : NavScreen() {
                 // CyanBridge uses app-private storage, MediaStore and SAF; All Files Access is not requested.
                 showStoragePermission = false,
                 storagePermissionGranted = true,
-                showOpenSourceContribution = featureIndex == OPEN_SOURCE_FEATURE_INDEX,
+                // The GitHub link left the last step (v0.1.27): it is for developers, not for her.
+                showOpenSourceContribution = false,
                 choices = if (featureIndex == ANSWER_STEP_INDEX) answerChoices() else emptyList(),
                 selectedChoiceId = selectedAnswerId,
                 stepIndex = featureIndex,

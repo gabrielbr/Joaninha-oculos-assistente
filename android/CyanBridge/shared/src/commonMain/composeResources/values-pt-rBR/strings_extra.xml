@@ -144,7 +144,7 @@
     <string name="media_selected">%1$d selecionados</string>
     <string name="media_share">Compartilhar</string>
     <string name="media_delete">Excluir</string>
-    <string name="media_title">Fotos e vídeos sincronizados</string>
+    <string name="media_title">Fotos e vídeos</string>
     <string name="media_back">Voltar</string>
     <string name="media_refresh">Atualizar mídia sincronizada</string>
     <string name="media_deselect_all">Desmarcar tudo</string>
@@ -328,7 +328,7 @@
     <string name="dashboard_sync_progress">Progresso da sincronização</string>
     <string name="dashboard_flow">Fluxo: %1$s</string>
     <string name="dashboard_stop_sync">Parar sincronização</string>
-    <string name="dashboard_media_controls">Câmera dos óculos</string>
+    <string name="dashboard_media_controls">Fotos e vídeos</string>
     <string name="dashboard_photo">Foto</string>
     <string name="dashboard_video">Vídeo</string>
     <string name="dashboard_audio">Áudio</string>
@@ -459,7 +459,7 @@
     <string name="device_bind_manual_protocol_title">Escolha o protocolo dos óculos</string>
     <string name="device_bind_manual_protocol_hint">Selecione o protocolo exato deste dispositivo. Para mudá-lo, emparelhe de novo.</string>
     <string name="device_bind_pair_meta">Emparelhar óculos Meta</string>
-    <string name="notes_and_chats">Notas e conversas</string>
+    <string name="notes_and_chats">Conversas</string>
     <string name="notes_chats_tab_chats">Conversas</string>
     <string name="notes_chats_tab_notes">Notas</string>
     <string name="notes_obsidian_settings">Configurações de sincronização com o Obsidian</string>
@@ -557,5 +557,5 @@
     <string name="dashboard_heycyan_live_description">Mostra a câmera dos óculos ao vivo, pelo Wi-Fi direto.</string>
     <string name="dashboard_live_image_periodic">Foto a cada 30 s</string>
     <string name="settings_follow_ups">Continuar conversa</string>
-    <string name="settings_follow_ups_description">Depois de cada resposta, um bipe e 5 segundos para perguntar de novo sem dizer Hey Cyan. Por voz: Hey Cyan, ligar continuação / desligar continuação.</string>
+    <string name="settings_follow_ups_description">Depois de cada resposta, um bipe e 5 segundos para perguntar de novo.</string>
 </resources>

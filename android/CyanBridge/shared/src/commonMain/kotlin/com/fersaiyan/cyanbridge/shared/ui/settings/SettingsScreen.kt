@@ -213,6 +213,7 @@ fun SettingsScreen(
     accessible: Boolean = AccessibleMode.isOn,
 ) {
     var showAllSettings by rememberSaveable { mutableStateOf(false) }
+    var showMore by rememberSaveable { mutableStateOf(false) }
     if (accessible && !showAllSettings) {
         AccessibleSettingsScreen(state, actions, showNavigationBar, onShowAllSettings = { showAllSettings = true }, voiceCommands = voiceShortcuts)
         return
@@ -257,6 +258,13 @@ fun SettingsScreen(
                     )
                 }
             }
+            // Letras grandes changes the most for her: a row of its own, not inside a folded section.
+            item {
+                OutlinedCard(Modifier.fillMaxWidth()) {
+                    Box(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) { AccessibilityContent(state, actions) }
+                }
+            }
+            item { FollowUpsCard() }
             item {
                 QuickActionCard(
                     title = stringResource(Res.string.settings_appearance),
@@ -285,14 +293,42 @@ fun SettingsScreen(
                     actionLabel = "Procurar",
                     onClick = actions::checkForUpdate,
                     testTag = "settings_updates",
-                    info = InfoTexts.UPDATES,
                 )
             }
-            // Continuar conversa (upstream 2.6.1): a beep and a few seconds to ask again without the wake word.
-            item { FollowUpsCard() }
-            // Large type and simple screens: only who answers, appearance, language,
-            // accessibility and support. The rest stays one switch away.
+            item {
+                ExpandableSectionCard(
+                    title = stringResource(Res.string.settings_support),
+                    expanded = SettingsSection.SUPPORT in expandedSections,
+                    onToggle = { onToggleSection(SettingsSection.SUPPORT) },
+                ) {
+                    SupportContent(actions)
+                    // FAQ lives inside Support: description, send logs, then the questions.
+                    HorizontalDivider()
+                    Text(
+                        stringResource(Res.string.settings_faq),
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                    FaqContent()
+                }
+            }
+            // Everything else is for the family's expert, behind one switch (progressive disclosure, two levels at
+            // most). Large type and simple screens never show it.
             if (!LargeTextMode.enabled) {
+                item {
+                    TextButton(
+                        onClick = { showMore = !showMore },
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("settings_more"),
+                        shapes = ButtonDefaults.shapes(),
+                        contentPadding = PaddingValues(horizontal = 0.dp, vertical = 8.dp),
+                        colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurfaceVariant),
+                    ) {
+                        Text(if (showMore) "Ocultar opções avançadas" else "Mostrar opções avançadas", Modifier.weight(1f))
+                        Icon(if (showMore) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore, contentDescription = null)
+                    }
+                }
+            }
+            if (showMore && !LargeTextMode.enabled) {
                 if (state.mediaSyncFlowAvailable) {
                     item {
                         var choosing by rememberSaveable { mutableStateOf(false) }
@@ -321,7 +357,6 @@ fun SettingsScreen(
                 item {
                     ExpandableSectionCard(
                         title = stringResource(Res.string.settings_custom_ai_provider),
-                        info = InfoTexts.ADVANCED_AI,
                         expanded = SettingsSection.AI_AUTOMATION in expandedSections,
                         onToggle = { onToggleSection(SettingsSection.AI_AUTOMATION) },
                     ) {
@@ -331,7 +366,6 @@ fun SettingsScreen(
                 item {
                     ExpandableSectionCard(
                         title = stringResource(Res.string.settings_memory_privacy),
-                        info = InfoTexts.MEMORY,
                         expanded = SettingsSection.MEMORY_PRIVACY in expandedSections,
                         onToggle = { onToggleSection(SettingsSection.MEMORY_PRIVACY) },
                     ) {
@@ -341,7 +375,6 @@ fun SettingsScreen(
                 item {
                     ExpandableSectionCard(
                         title = stringResource(Res.string.settings_transcripts),
-                        info = InfoTexts.TRANSCRIPTS,
                         expanded = SettingsSection.TRANSCRIPTS in expandedSections,
                         onToggle = { onToggleSection(SettingsSection.TRANSCRIPTS) },
                     ) {
@@ -351,51 +384,32 @@ fun SettingsScreen(
                 item {
                     ExpandableSectionCard(
                         title = stringResource(Res.string.settings_data),
-                        info = InfoTexts.DATA,
                         expanded = SettingsSection.DATA in expandedSections,
                         onToggle = { onToggleSection(SettingsSection.DATA) },
                     ) {
                         DataContent(actions)
                     }
                 }
-            }
-            if (state.glassesControlsAvailable) {
+                if (state.glassesControlsAvailable) {
+                    item {
+                        QuickActionCard(
+                            title = stringResource(Res.string.settings_glasses_controls),
+                            subtitle = stringResource(Res.string.settings_glasses_controls_description),
+                            actionLabel = stringResource(Res.string.action_open),
+                            onClick = actions::openGlassesControls,
+                            testTag = "settings_glasses_controls",
+                        )
+                    }
+                }
+                // Plugins left the tab bar (v0.1.27): rare for her, one tap away here.
                 item {
                     QuickActionCard(
-                        title = stringResource(Res.string.settings_glasses_controls),
-                        subtitle = stringResource(Res.string.settings_glasses_controls_description),
+                        title = "Plugins",
+                        subtitle = "Automações e extras da comunidade",
                         actionLabel = stringResource(Res.string.action_open),
-                        onClick = actions::openGlassesControls,
-                        testTag = "settings_glasses_controls",
+                        onClick = { actions.onDestinationSelected(AppDestination.PLUGINS) },
+                        testTag = "settings_plugins",
                     )
-                }
-            }
-            item {
-                ExpandableSectionCard(
-                    title = stringResource(Res.string.settings_accessibility),
-                    info = InfoTexts.ACCESSIBILITY,
-                    expanded = SettingsSection.ACCESSIBILITY in expandedSections,
-                    onToggle = { onToggleSection(SettingsSection.ACCESSIBILITY) },
-                ) {
-                    AccessibilityContent(state, actions)
-                }
-            }
-            item {
-                ExpandableSectionCard(
-                    title = stringResource(Res.string.settings_support),
-                    info = InfoTexts.SUPPORT,
-                    expanded = SettingsSection.SUPPORT in expandedSections,
-                    onToggle = { onToggleSection(SettingsSection.SUPPORT) },
-                ) {
-                    SupportContent(actions)
-                    // FAQ lives inside Support: description, send logs, then the questions.
-                    HorizontalDivider()
-                    Text(
-                        stringResource(Res.string.settings_faq),
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.SemiBold,
-                    )
-                    FaqContent()
                 }
             }
         }

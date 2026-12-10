@@ -1,5 +1,13 @@
 # What still needs testing on the phone
 
+## v0.1.27
+- [ ] Fresh install, setup step 1: tap **Procurar óculos**. It asks for Bluetooth, then opens the search. With Bluetooth already allowed, it opens the search at once.
+- [ ] Four tabs at the bottom. Ajustes → Mostrar opções avançadas → **Plugins** opens the plugins screen.
+- [ ] Óculos with the glasses on: Perguntar, Fotos e vídeos (only "Trazer fotos e vídeos para o celular") and the advanced switch. Foto, Vídeo and Desconectar appear after "Mostrar controles avançados".
+- [ ] "O que cada botão dos óculos faz?" under Por voz opens the button guide.
+- [ ] Ajustes: Letras grandes is the second row; "Mostrar opções avançadas" shows IA, Privacidade, Transcrições, Dados, Controles dos óculos and Plugins. With Letras grandes on, the switch is not there.
+- [ ] Mídia: no back arrow; system back still leaves. Conversas: no palette icon.
+
 ## v0.1.26
 - [ ] Óculos → Câmera → **O que este botão faz?**: the guide opens and matches your glasses. Does it say what one press does?
 - [ ] Ajustes → **Continuar conversa** on: after an answer, a beep, then ask again without "Hey Cyan".

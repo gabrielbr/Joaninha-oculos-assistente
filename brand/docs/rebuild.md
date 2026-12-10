@@ -98,3 +98,10 @@ State: `shared/ui/theme/LargeTextMode.kt`, stored with the existing vision-assis
 - Upstream's onboarding moved its texts to shared resources and deleted the app ones. Our setup still reads `R.string.onboarding_*`, so those strings (including the four button labels) are kept in app resources.
 - New visible pt strings say "Joaninha" instead of CyanBridge (firmware offer, plugin voices, Remind Me, notifications). Strings for the accessible mode and for free cloud are unreachable and left as upstream wrote them.
 - Upstream's build downloads its patched LiteRT-LM AAR from their GitHub release (sha256-checked).
+
+## Flow audit (v0.1.27)
+- `CyanBridgeBottomBar`: Plugins is always hidden (four tabs). The route still exists; Ajustes → opções avançadas opens it with `AppDestination.PLUGINS`.
+- `GlassesDashboardScreen`: `expertCamera = advancedExpanded && !LargeTextMode.enabled` gates the phone-side capture rows and the live preview. The connected Conexão card (Desconectar) needs `advancedExpanded` too. The controls guide is a `TextButton` in `GlassesAssistantControls`.
+- `SettingsScreen`: everyday rows first, then a `showMore` toggle (hidden in large text) for media sync, IA, Privacidade, Transcrições, Dados, Controles dos óculos and Plugins. The Acessibilidade section is now a plain `AccessibilityContent` card. Only Quem responde keeps an `info`.
+- Setup step 1: the Bluetooth `PermissionCard` is replaced by `FindGlassesButton`, which calls the permission request when Bluetooth is missing (the destination opens the scanner once granted). `showOpenSourceContribution` is false. The details strings for steps 1 and 3 are blank, so no details card is drawn.
+- `SyncedMediaGalleryScreen` has no navigation icon. `ChatListScreen` and `NotesChatsScreen` (chats tab) have no appearance icon.

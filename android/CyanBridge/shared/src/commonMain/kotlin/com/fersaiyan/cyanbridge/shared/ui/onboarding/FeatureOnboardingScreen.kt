@@ -181,19 +181,13 @@ fun FeatureOnboardingScreen(
                         }
                     }
                 }
+                // One action: Procurar asks for Bluetooth first when it is missing, then opens the scan.
                 if (showGlassesConnectionPermission) {
                     Spacer(Modifier.height(16.dp))
-                    PermissionCard(
-                        granted = glassesConnectionPermissionGranted,
-                        grantedText = stringResource(Res.string.onboarding_bluetooth_allowed),
-                        pendingText = stringResource(Res.string.onboarding_bluetooth_denied),
-                        buttonText = stringResource(Res.string.onboarding_allow_glasses_connection),
-                        onClick = onRequestGlassesConnectionPermission,
+                    FindGlassesButton(
+                        findGlassesLabel,
+                        if (glassesConnectionPermissionGranted) onFindGlasses else onRequestGlassesConnectionPermission,
                     )
-                    if (glassesConnectionPermissionGranted) {
-                        Spacer(Modifier.height(12.dp))
-                        FindGlassesButton(findGlassesLabel, onFindGlasses)
-                    }
                 }
                 permissionCards.forEach { card ->
                     Spacer(Modifier.height(16.dp))
@@ -237,9 +231,10 @@ fun FeatureOnboardingScreen(
 
 @Composable
 private fun FindGlassesButton(label: String, onClick: () -> Unit) {
-    Button(
+    // Tonal: Avançar is the step's one filled action.
+    FilledTonalButton(
         onClick = onClick,
-        modifier = Modifier.fillMaxWidth().height(52.dp),
+        modifier = Modifier.fillMaxWidth().height(56.dp),
         shapes = ButtonDefaults.shapes(shape = MaterialTheme.shapes.medium),
     ) {
         Icon(AppIcon.Sync.imageVector(), null, Modifier.size(20.dp))

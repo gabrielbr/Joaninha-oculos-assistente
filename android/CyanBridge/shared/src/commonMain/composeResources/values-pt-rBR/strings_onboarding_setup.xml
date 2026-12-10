@@ -1,7 +1,7 @@
 <resources>
     <string name="onboarding_glasses_connection_title">Conecte seus óculos</string>
-    <string name="onboarding_glasses_connection_desc">Permita que a Joaninha encontre e conecte seus óculos próximos.</string>
-    <string name="onboarding_glasses_connection_details">A permissão Bluetooth é usada somente para encontrar, emparelhar e se comunicar com seus óculos. Você pode continuar sem permiti-la agora e concedê-la depois ao conectar um dispositivo.</string>
+    <string name="onboarding_glasses_connection_desc">Ligue os óculos perto do celular e toque em Procurar óculos.</string>
+    <string name="onboarding_glasses_connection_details"></string>
     <string name="onboarding_local_model_title">Escolha sua IA no dispositivo</string>
     <string name="onboarding_local_model_desc">Escolha um modelo inicial. A Joaninha fará o download em segundo plano enquanto você termina a configuração.</string>
     <string name="onboarding_local_model_details">As configurações de geração são selecionadas automaticamente para o modelo, com preferência pela aceleração da GPU. Você poderá alterar ou importar modelos mais tarde em Modelos locais.</string>
@@ -11,12 +11,12 @@
     <string name="onboarding_ram_too_low">Este aparelho tem apenas %1$s GB de RAM. A IA local exige pelo menos 4 GB, portanto nenhum modelo local é compatível no momento. Você pode continuar e configurar uma IA na nuvem ou remota depois.</string>
     <string name="onboarding_open_source_title">Boas-vindas à Joaninha</string>
     <string name="onboarding_open_source_desc">Tudo pronto. Conecte seus óculos, explore os recursos e deixe a Joaninha do seu jeito.</string>
-    <string name="onboarding_open_source_details">O CyanBridge é um projeto open source feito pela comunidade e para a comunidade. Você pode consultar o código, relatar problemas, sugerir ideias ou contribuir diretamente pelo nosso repositório no GitHub.</string>
+    <string name="onboarding_open_source_details"></string>
     <string name="onboarding_bluetooth_skip_title">Continuar sem Bluetooth?</string>
     <string name="onboarding_bluetooth_skip_body">Você poderá conceder essa permissão posteriormente. Até lá, a Joaninha não conseguirá encontrar, emparelhar nem conectar seus óculos.</string>
     <string name="onboarding_bluetooth_skip_confirm">Continuar mesmo assim</string>
     <string name="onboarding_bluetooth_skip_cancel">Voltar</string>
-    <string name="onboarding_find_glasses">Procurar óculos disponíveis</string>
+    <string name="onboarding_find_glasses">Procurar óculos</string>
     <string name="onboarding_skip_all">Pular tudo</string>
     <string name="onboarding_next">Avançar</string>
     <string name="onboarding_get_started">Começar</string>
