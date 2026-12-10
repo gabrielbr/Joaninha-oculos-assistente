@@ -9,6 +9,7 @@ Ideas and planned work. When something ships, move it into the docs.
 - v0.1.9 · The full app behind Família, decluttered: see [family-app.md](family-app.md).
 - v0.1.10 · Her flows, from the v0.1.9 flow review: reminder card on her home, Parar, "Remédio 2 de 4", the photo cue, step 7 in the setup frame, titles on Meus remédios and Contas. See [flows/her-flows.md](flows/her-flows.md).
 - v0.1.12 · Another OpenAI-compatible server (Ollama, LM Studio…) in setup step 5 and in Família, with the server's model list to pick from. See [ai-server.md](ai-server.md).
+- v0.1.25 · Action order (connect → choose who answers → ask; Desconectar lower) and one spacing scale (`JoaninhaSpace`).
 - v0.1.24 · Polish pass: one red per screen on Óculos, Plugins and Mídia empty states, plain labels.
 - v0.1.23 · Gemini ao vivo off by default (switch in Ajustes → IA); one-tap glasses hint under Perguntar.
 - v0.1.22 · Atualizações → Procurar in Ajustes; "i" explanations on Ajustes sections and on Óculos (Conexão, Perguntar, Gemini ao vivo).

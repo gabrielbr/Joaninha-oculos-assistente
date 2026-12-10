@@ -38,14 +38,14 @@ fun WelcomeScreen(
     Scaffold(contentWindowInsets = WindowInsets.safeDrawing) { innerPadding ->
         Column(
             Modifier.fillMaxSize().padding(innerPadding).consumeWindowInsets(innerPadding)
-                .verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 18.dp),
+                .verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                 Column(horizontalAlignment = Alignment.End) {
                     Text(
                         stringResource(Res.string.onboarding_language_selector_label),
-                        Modifier.padding(end = 6.dp, bottom = 5.dp),
+                        Modifier.padding(end = 8.dp, bottom = 4.dp),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -56,7 +56,7 @@ fun WelcomeScreen(
                         shape = MaterialTheme.shapes.medium,
                     ) {
                         Row(
-                            Modifier.heightIn(min = 48.dp).padding(horizontal = 14.dp, vertical = 10.dp),
+                            Modifier.heightIn(min = 48.dp).padding(horizontal = 16.dp, vertical = 12.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
@@ -85,27 +85,27 @@ fun WelcomeScreen(
                 }
                 }
             }
-            Spacer(Modifier.height(28.dp))
+            Spacer(Modifier.height(24.dp))
             // The Joaninha mark (decorative), in place of upstream's cyan parrot.
             JoaninhaMark(Modifier.size(140.dp))
             Spacer(Modifier.height(24.dp))
             Text(stringResource(Res.string.onboarding_welcome_title), style = MaterialTheme.typography.headlineLarge,
                 fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
-            Spacer(Modifier.height(10.dp))
+            Spacer(Modifier.height(12.dp))
             Text(stringResource(Res.string.onboarding_welcome_body), style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
-            Spacer(Modifier.height(28.dp))
+            Spacer(Modifier.height(24.dp))
             Card(
                 Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                 shape = MaterialTheme.shapes.extraLarge,
             ) {
-                Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                     WelcomeBenefit(AppIcon.Glasses, stringResource(Res.string.onboarding_benefit_bridge_title), stringResource(Res.string.onboarding_benefit_bridge_body))
                     WelcomeBenefit(AppIcon.Microphone, stringResource(Res.string.onboarding_benefit_ai_title), stringResource(Res.string.onboarding_benefit_ai_body))
                     WelcomeBenefit(AppIcon.Camera, stringResource(Res.string.onboarding_benefit_capture_title), stringResource(Res.string.onboarding_benefit_capture_body))
                 }
             }
-            Spacer(Modifier.height(28.dp))
+            Spacer(Modifier.height(24.dp))
             Button(onStartSetup, Modifier.fillMaxWidth().height(56.dp), enabled = languageSelectionComplete,
                 shape = MaterialTheme.shapes.medium) {
                 Text(stringResource(Res.string.onboarding_start_setup), fontWeight = FontWeight.Bold)
@@ -119,7 +119,7 @@ fun WelcomeScreen(
 
 @Composable
 private fun WelcomeBenefit(icon: AppIcon, title: String, body: String) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
         Box(Modifier.size(46.dp).background(MaterialTheme.colorScheme.primaryContainer, CircleShape),
             contentAlignment = Alignment.Center) {
             Icon(icon.imageVector(), null, Modifier.size(24.dp), tint = MaterialTheme.colorScheme.primary)

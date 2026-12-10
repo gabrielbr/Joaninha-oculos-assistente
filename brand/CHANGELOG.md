@@ -1,6 +1,12 @@
 # Changelog
 
 ## Unreleased
+- App v0.1.25: **actions in the order you use them, and the same spacing everywhere.**
+  - Óculos, glasses off: **Procurar óculos** comes first, then "Escolher quem responde". Before, the app asked you to choose who answers before the glasses were even found.
+  - Óculos, glasses on: Perguntar and the camera come first. **Desconectar** moved down, just above the advanced controls, so it is no longer the first button you see.
+  - While nobody answers questions yet, **Por voz** is a calm button. The only strong button is "Escolher quem responde", the thing to do first.
+  - Perguntar, Câmera, the live camera and Conexão are now cards of the same shape, so the screen reads as a list of groups.
+  - Margins and gaps use one scale (4, 8, 12, 16, 24, 32 dp): 16 dp around every screen and between cards, on Óculos, Ajustes, Conversas, Plugins, setup and the other screens. Odd values such as 10, 14, 18, 20 and 28 dp are gone.
 - App v0.1.24: **a polish pass over every screen.**
   - Óculos: the advanced-controls arrow is no longer red when open, so Por voz stays the only red button. Its label lines up with the rest of the screen. The expert choices now say "Joaninha / Tasker" (no more "Pro"), and the automation button says what it does: "Automação com Gemini ou ChatGPT pelo Tasker".
   - Plugins: the big pink "Descubra automações" banner is gone. With no community plugins, the screen says so instead of showing three empty headings.

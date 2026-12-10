@@ -428,7 +428,7 @@ private fun ScreenCard(
         ),
         shape = MaterialTheme.shapes.extraLarge,
     ) {
-        Column(modifier = Modifier.padding(if (hero) 24.dp else 20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Column(modifier = Modifier.padding(if (hero) 24.dp else 20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             if (hero) {
                 Surface(
                     modifier = Modifier.size(52.dp),
@@ -470,7 +470,7 @@ private fun ExpandableCard(
             Row(
                 modifier = Modifier.fillMaxWidth().clickable(onClick = onToggle).padding(16.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
@@ -489,8 +489,8 @@ private fun ExpandableCard(
                 Column {
                     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                     Column(
-                        modifier = Modifier.padding(20.dp),
-                        verticalArrangement = Arrangement.spacedBy(10.dp),
+                        modifier = Modifier.padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
                         content = content,
                     )
                 }
@@ -516,7 +516,7 @@ private fun ChoiceField(
             color = MaterialTheme.colorScheme.surfaceVariant,
         ) {
             Row(
-                modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -537,7 +537,7 @@ private fun ChoiceField(
                             modifier = Modifier.fillMaxWidth().clickable {
                                 expanded = false
                                 onSelected(index)
-                            }.padding(14.dp),
+                            }.padding(16.dp),
                         )
                         if (index < options.lastIndex) HorizontalDivider()
                     }
@@ -602,7 +602,7 @@ private fun SupportingText(text: String) {
 
 @Composable
 private fun CatalogModelRow(model: LocalModelCatalogUiItem, onAction: (LocalModelsAction) -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(model.title, style = MaterialTheme.typography.titleSmall)
         SupportingText(model.details)
         SupportingText(model.status)

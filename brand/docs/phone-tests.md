@@ -1,5 +1,11 @@
 # What still needs testing on the phone
 
+## v0.1.25
+- [ ] Óculos with the glasses off: Procurar óculos is the first button under the status.
+- [ ] Óculos with the glasses on: Perguntar is right under the status; Desconectar is near the bottom.
+- [ ] Before choosing who answers: Por voz is a sand button, "Escolher quem responde" is the dark one.
+- [ ] Scroll Óculos, Ajustes, Conversas and Plugins: the edges line up and the gaps between cards look the same. On the Z Fold open, too.
+
 ## v0.1.24
 - [ ] Óculos → Mostrar controles avançados → open: the arrow is dark brown, not red.
 - [ ] Plugins with no internet: "Nenhum plugin da comunidade apareceu ainda…" instead of empty headings.

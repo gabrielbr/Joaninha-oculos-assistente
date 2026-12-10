@@ -73,7 +73,7 @@ fun FeatureOnboardingScreen(
     }
     Scaffold(contentWindowInsets = WindowInsets.safeDrawing) { insets ->
         Column(Modifier.fillMaxSize().padding(insets)) {
-            Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 18.dp)) {
+            Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 16.dp)) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Text("JOANINHA", style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
@@ -99,15 +99,15 @@ fun FeatureOnboardingScreen(
                         Modifier.size(38.dp), tint = MaterialTheme.colorScheme.primary,
                     )
                 }
-                Spacer(Modifier.height(18.dp))
+                Spacer(Modifier.height(16.dp))
                 Text(title, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
                 Spacer(Modifier.height(8.dp))
                 Text(description, style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Spacer(Modifier.height(22.dp))
+                Spacer(Modifier.height(24.dp))
                 Card(Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large,
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
-                    Text(details, Modifier.padding(20.dp), style = MaterialTheme.typography.bodyMedium)
+                    Text(details, Modifier.padding(16.dp), style = MaterialTheme.typography.bodyMedium)
                 }
                 if (deviceCapabilitySummary != null) {
                     Spacer(Modifier.height(12.dp))
@@ -125,7 +125,7 @@ fun FeatureOnboardingScreen(
                         shape = MaterialTheme.shapes.large,
                         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer),
                     ) {
-                        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(8.dp),

@@ -125,7 +125,7 @@ fun ChatListScreen(
                 AsciiAnimation(TypingScene, Modifier.width(200.dp), ground = AsciiGround.Background)
                 Text(
                     text = stringResource(Res.string.chat_no_chats),
-                    modifier = Modifier.padding(top = 20.dp),
+                    modifier = Modifier.padding(top = 16.dp),
                     style = MaterialTheme.typography.headlineSmall,
                     textAlign = TextAlign.Center,
                 )
@@ -143,8 +143,8 @@ fun ChatListScreen(
                     .fillMaxSize()
                     .padding(innerPadding)
                     .consumeWindowInsets(innerPadding),
-                contentPadding = PaddingValues(16.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
+                contentPadding = com.fersaiyan.cyanbridge.shared.ui.theme.JoaninhaSpace.screenWithFab,
+                verticalArrangement = Arrangement.spacedBy(com.fersaiyan.cyanbridge.shared.ui.theme.JoaninhaSpace.m),
             ) {
                 item {
                     Text(

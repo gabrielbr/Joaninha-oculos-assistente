@@ -56,6 +56,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -262,6 +263,7 @@ fun GlassesDashboardScreen(
         )
     }
 
+    val connected = state.connectionLabel.startsWith("Connected")
     Scaffold(
         contentWindowInsets = WindowInsets.safeDrawing,
         topBar = { TopAppBar(title = { Text(stringResource(Res.string.dashboard_title)) }) },
@@ -272,8 +274,8 @@ fun GlassesDashboardScreen(
                 .padding(innerPadding)
                 .consumeWindowInsets(innerPadding)
                 .testTag("glasses_dashboard"),
-            contentPadding = PaddingValues(start = 16.dp, top = 12.dp, end = 16.dp, bottom = 24.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+            contentPadding = com.fersaiyan.cyanbridge.shared.ui.theme.JoaninhaSpace.screen,
+            verticalArrangement = Arrangement.spacedBy(com.fersaiyan.cyanbridge.shared.ui.theme.JoaninhaSpace.gap),
         ) {
             if (state.meeting.isRecording) {
                 item {
@@ -283,54 +285,21 @@ fun GlassesDashboardScreen(
                     )
                 }
             }
+            // Actions in the order they can be done: connect the glasses, choose who answers, then ask.
+            // Disconnected, Conexão comes right under the status; connected, Desconectar is rare and moves down.
+            item { StatusCard(state) }
+            if (!connected) item { ConnectionCard(state, onAction) }
             if (state.answerSetupNeeded) {
                 item {
                     AnswerSetupCard(onChoose = { onAction(GlassesDashboardAction.Navigate(AppDestination.SETTINGS)) })
                 }
             }
-            item { StatusCard(state) }
             if (state.transfer.isVisible) {
                 item {
                     TransferCard(
                         state = state,
                         onStop = { onAction(GlassesDashboardAction.StopSync) },
                     )
-                }
-            }
-            item {
-                Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = MaterialTheme.shapes.extraLarge,
-                    colors = CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceVariant,
-                    ),
-                ) {
-                    Column(
-                        modifier = Modifier.padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(10.dp),
-                    ) {
-                        SectionTitle(stringResource(Res.string.dashboard_connection), info = com.fersaiyan.cyanbridge.shared.ui.components.InfoTexts.CONNECTION)
-                        // Only the actions that work in the current state: find or reconnect the
-                        // glasses while they are away, a quiet Disconnect once they are connected.
-                        if (state.connectionLabel.startsWith("Connected")) {
-                            ActionButton(
-                                label = stringResource(Res.string.dashboard_disconnect),
-                                onClick = { onAction(GlassesDashboardAction.Disconnect) },
-                                style = ActionButtonStyle.Neutral,
-                                modifier = Modifier.fillMaxWidth(),
-                            )
-                        } else {
-                            ActionRow(
-                                primaryLabel = stringResource(Res.string.dashboard_scan),
-                                onPrimary = { onAction(GlassesDashboardAction.Scan) },
-                                primaryStyle = ActionButtonStyle.Primary,
-                                primaryIcon = Icons.Outlined.Search,
-                                secondaryLabel = stringResource(Res.string.dashboard_reconnect),
-                                onSecondary = { onAction(GlassesDashboardAction.Reconnect) },
-                                secondaryIcon = Icons.Outlined.Autorenew,
-                            )
-                        }
-                    }
                 }
             }
             if (state.nativePluginShortcut != null) {
@@ -368,6 +337,7 @@ fun GlassesDashboardScreen(
                     )
                 }
             }
+            if (connected) item { ConnectionCard(state, onAction) }
             // Large type and simple screens: the advanced glasses controls stay out of the way.
             if (state.showAdvancedControls && !LargeTextMode.enabled) {
                 item {
@@ -609,7 +579,7 @@ private fun MeetingBanner(label: String, onStop: () -> Unit) {
         shape = MaterialTheme.shapes.extraLarge,
     ) {
         Row(
-            modifier = Modifier.padding(start = 20.dp, top = 12.dp, end = 8.dp, bottom = 12.dp),
+            modifier = Modifier.padding(start = 16.dp, top = 12.dp, end = 8.dp, bottom = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
@@ -624,6 +594,58 @@ private fun MeetingBanner(label: String, onStop: () -> Unit) {
                 shapes = ButtonDefaults.shapes(),
             ) {
                 Text(stringResource(Res.string.dashboard_stop))
+            }
+        }
+    }
+}
+
+/**
+ * One Óculos section: the same card, padding and inner gap for Conexão, Perguntar, Câmera and the live
+ * preview, so every title and button lines up 16 dp inside the card (JoaninhaSpace).
+ */
+@Composable
+internal fun DashboardSection(
+    modifier: Modifier = Modifier,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    Card(
+        modifier = modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.extraLarge,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+    ) {
+        Column(
+            modifier = Modifier.padding(com.fersaiyan.cyanbridge.shared.ui.theme.JoaninhaSpace.card),
+            verticalArrangement = Arrangement.spacedBy(com.fersaiyan.cyanbridge.shared.ui.theme.JoaninhaSpace.group),
+            content = content,
+        )
+    }
+}
+
+/** Conexão: find or reconnect while away (step 1), a quiet Disconnect once connected. */
+@Composable
+private fun ConnectionCard(state: GlassesDashboardUiState, onAction: (GlassesDashboardAction) -> Unit) {
+    DashboardSection {
+        run {
+            SectionTitle(stringResource(Res.string.dashboard_connection), info = com.fersaiyan.cyanbridge.shared.ui.components.InfoTexts.CONNECTION)
+            // Only the actions that work in the current state: find or reconnect the
+            // glasses while they are away, a quiet Disconnect once they are connected.
+            if (state.connectionLabel.startsWith("Connected")) {
+                ActionButton(
+                    label = stringResource(Res.string.dashboard_disconnect),
+                    onClick = { onAction(GlassesDashboardAction.Disconnect) },
+                    style = ActionButtonStyle.Neutral,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            } else {
+                ActionRow(
+                    primaryLabel = stringResource(Res.string.dashboard_scan),
+                    onPrimary = { onAction(GlassesDashboardAction.Scan) },
+                    primaryStyle = ActionButtonStyle.Primary,
+                    primaryIcon = Icons.Outlined.Search,
+                    secondaryLabel = stringResource(Res.string.dashboard_reconnect),
+                    onSecondary = { onAction(GlassesDashboardAction.Reconnect) },
+                    secondaryIcon = Icons.Outlined.Autorenew,
+                )
             }
         }
     }
@@ -645,7 +667,7 @@ private fun AnswerSetupCard(onChoose: () -> Unit) {
         ),
     ) {
         Column(
-            modifier = Modifier.padding(20.dp),
+            modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Text(
@@ -680,8 +702,8 @@ private fun StatusCard(state: GlassesDashboardUiState) {
         ),
     ) {
         Column(
-            modifier = Modifier.padding(20.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Text(
                 text = stringResource(Res.string.dashboard_glasses_status),
@@ -720,7 +742,7 @@ private fun StatusIdentity(
 ) {
     Column(
         modifier = modifier.testTag("dashboard_status_identity"),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Text(
             localizedConnectionLabel(state.connectionLabel),
@@ -735,7 +757,7 @@ private fun StatusIdentity(
         ) {
             Text(
                 text = stringResource(Res.string.dashboard_class, state.deviceClassLabel),
-                modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+                modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
                 style = MaterialTheme.typography.labelMedium,
             )
         }
@@ -755,8 +777,8 @@ private fun StatusMetrics(
         shape = MaterialTheme.shapes.large,
     ) {
         Column(
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             if (state.showBattery) {
                 val level = state.batteryPercent
@@ -804,7 +826,7 @@ private fun batteryIcon(percent: Int?): ImageVector = when {
 /** One status line: the icon takes the place of the bullet. */
 @Composable
 private fun MetricRow(icon: ImageVector, text: String, emphasized: Boolean = false, tint: Color? = null) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         Icon(
             imageVector = icon,
             contentDescription = null,
@@ -844,8 +866,8 @@ private fun TransferCard(
         ),
     ) {
         Column(
-            modifier = Modifier.padding(20.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Text(
                 stringResource(Res.string.dashboard_sync_progress),
@@ -887,14 +909,13 @@ private fun CoreGlassesControls(
 ) {
     Column(
         modifier = Modifier.testTag("glasses_core_controls"),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(com.fersaiyan.cyanbridge.shared.ui.theme.JoaninhaSpace.gap),
     ) {
         GlassesAssistantControls(state, onAction)
-        Spacer(Modifier.height(8.dp))
         if (state.showCaptureSettings) {
             WearingDetectionControl(state, onAction)
-            Spacer(Modifier.height(8.dp))
         }
+        DashboardSection {
         SectionTitle(stringResource(Res.string.dashboard_media_controls))
         ActionRow(
             primaryLabel = stringResource(Res.string.dashboard_photo),
@@ -924,8 +945,8 @@ private fun CoreGlassesControls(
                 modifier = Modifier.fillMaxWidth(),
             )
         }
-        if (state.livePreview.isAvailable) {
-            Spacer(Modifier.height(8.dp))
+        }
+        if (state.livePreview.isAvailable) DashboardSection {
             SectionTitle(
                 state.livePreview.title ?: when {
                     state.showEyevueControls -> stringResource(Res.string.dashboard_eye_vue_live_preview)
@@ -965,7 +986,8 @@ private fun CoreGlassesControls(
                 },
                 onPrimary = { onAction(GlassesDashboardAction.StartLivePreview) },
                 primaryEnabled = state.livePreview.canStart && !state.livePreview.isScanning,
-                primaryStyle = ActionButtonStyle.Primary,
+                // Neutral: Por voz is the screen's one red action.
+                primaryStyle = ActionButtonStyle.Neutral,
                 secondaryLabel = stringResource(Res.string.dashboard_stop),
                 onSecondary = { onAction(GlassesDashboardAction.StopLivePreview) },
                 secondaryEnabled = state.livePreview.canStop,
@@ -1031,10 +1053,7 @@ private fun GlassesAssistantControls(
     state: GlassesDashboardUiState,
     onAction: (GlassesDashboardAction) -> Unit,
 ) {
-    Column(
-        modifier = Modifier.testTag("glasses_assistant_controls"),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
+    DashboardSection(modifier = Modifier.testTag("glasses_assistant_controls")) {
         SectionTitle(stringResource(Res.string.dashboard_ai_assistant), accented = true, info = com.fersaiyan.cyanbridge.shared.ui.components.InfoTexts.ASK)
         if (state.showGlassesTapHint) {
             Text(
@@ -1080,7 +1099,8 @@ private fun GlassesAssistantControls(
             ),
             onSecondary = { onAction(GlassesDashboardAction.TestImageQuestion) },
             secondaryEnabled = state.imageQueryEnabled,
-            primaryStyle = ActionButtonStyle.Primary,
+            // While nobody answers, "Escolher quem responde" is the one main action; Por voz waits in ink.
+            primaryStyle = if (state.answerSetupNeeded) ActionButtonStyle.Neutral else ActionButtonStyle.Primary,
             primaryIcon = Icons.Outlined.Mic,
             secondaryIcon = Icons.Outlined.PhotoCamera,
         )
@@ -1207,7 +1227,7 @@ private fun AiWakeWordRouteControls(
         modifier = Modifier
             .fillMaxWidth()
             .testTag("ai_wake_word_route_controls"),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Text(
             text = stringResource(Res.string.dashboard_ai_wake_word_route),
@@ -1561,7 +1581,7 @@ private fun AdvancedControls(
 ) {
     var pendingDetailedQuality by remember { mutableStateOf<Int?>(null) }
     var developerToolsExpanded by rememberSaveable { mutableStateOf(false) }
-    Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         if (state.showAdvancedDeviceInfo) {
             Column(
                 modifier = Modifier.testTag("advanced_device_info"),
@@ -1893,7 +1913,7 @@ private fun FirmwarePatchRequestDialog(
         icon = { WarningDialogIcon() },
         title = { Text(stringResource(Res.string.dashboard_request_patch)) },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(stringResource(Res.string.dashboard_patch_body_one))
                 Text(stringResource(Res.string.dashboard_patch_body_two))
                 Text(
@@ -1989,7 +2009,7 @@ internal fun ActionButton(
     val content: @Composable () -> Unit = {
         if (icon != null) {
             Icon(icon, contentDescription = null, modifier = Modifier.size(18.dp))
-            Spacer(Modifier.width(6.dp))
+            Spacer(Modifier.width(8.dp))
         }
         Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
@@ -2120,7 +2140,7 @@ private fun StatusPill(text: String, tertiary: Boolean = false) {
     ) {
         Text(
             text = text,
-            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
             style = MaterialTheme.typography.labelMedium,
             fontWeight = FontWeight.SemiBold,
         )

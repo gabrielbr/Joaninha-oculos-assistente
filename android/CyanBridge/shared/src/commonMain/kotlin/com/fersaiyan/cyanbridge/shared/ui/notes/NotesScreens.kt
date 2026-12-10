@@ -104,7 +104,7 @@ fun MarkdownNoteEditorScreen(
             ) {
                 Text(
                     text = sourceLabel,
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
                     style = MaterialTheme.typography.labelMedium,
                 )
             }
@@ -168,7 +168,7 @@ private fun MarkdownToolbar(
         modifier = Modifier
             .fillMaxWidth()
             .horizontalScroll(rememberScrollState()),
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         EditorToolButton("H1", enabled) { onValueChange(MarkdownEditorActions.prefixCurrentLine(value, "# ")) }
         EditorToolButton("List", enabled) { onValueChange(MarkdownEditorActions.prefixCurrentLine(value, "- ")) }

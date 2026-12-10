@@ -33,7 +33,7 @@ fun BatteryOptimizationGuideScreen(
 ) {
     Scaffold(contentWindowInsets = WindowInsets.safeDrawing) { insets ->
         Column(Modifier.fillMaxSize().padding(insets)) {
-            Column(Modifier.padding(horizontal = 24.dp, vertical = 18.dp)) {
+            Column(Modifier.padding(horizontal = 24.dp, vertical = 16.dp)) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Text("JOANINHA", style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
@@ -49,20 +49,20 @@ fun BatteryOptimizationGuideScreen(
                 Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 24.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                Spacer(Modifier.height(10.dp))
+                Spacer(Modifier.height(12.dp))
                 AsciiHeroPanel(BatteryScene)
-                Spacer(Modifier.height(20.dp))
+                Spacer(Modifier.height(16.dp))
                 Text(stringResource(Res.string.onboarding_battery_headline),
                     style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
                 Spacer(Modifier.height(8.dp))
                 Text(stringResource(Res.string.onboarding_battery_body), style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Spacer(Modifier.height(22.dp))
+                Spacer(Modifier.height(24.dp))
                 Card(Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large,
                     colors = CardDefaults.cardColors(
                         containerColor = if (optimizationIgnored) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface,
                     )) {
-                    Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                         Text(
                             if (optimizationIgnored) stringResource(Res.string.onboarding_battery_disabled)
                             else stringResource(Res.string.onboarding_battery_enabled),
@@ -76,10 +76,10 @@ fun BatteryOptimizationGuideScreen(
                         }
                     }
                 }
-                Spacer(Modifier.height(14.dp))
+                Spacer(Modifier.height(16.dp))
                 Card(Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large,
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
-                    Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         Text(stringResource(Res.string.onboarding_lock_recents_title), fontWeight = FontWeight.SemiBold)
                         Text(stringResource(Res.string.onboarding_lock_recents_body), style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant)

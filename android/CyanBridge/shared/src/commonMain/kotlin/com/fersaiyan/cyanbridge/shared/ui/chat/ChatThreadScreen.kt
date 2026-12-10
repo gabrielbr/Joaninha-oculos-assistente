@@ -223,7 +223,7 @@ private fun ChatThreadStatus(
         modifier = Modifier
             .fillMaxWidth()
             .animateContentSize(animationSpec = MaterialTheme.motionScheme.fastSpatialSpec())
-            .padding(horizontal = 16.dp, vertical = 6.dp),
+            .padding(horizontal = 16.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         modelBadge?.let { label ->
@@ -375,7 +375,7 @@ private fun EmptyConversation(modifier: Modifier = Modifier) {
                 )
             }
         }
-        Spacer(Modifier.height(20.dp))
+        Spacer(Modifier.height(16.dp))
         Text(stringResource(Res.string.chat_empty_title), style = MaterialTheme.typography.headlineSmall)
         Spacer(Modifier.height(8.dp))
         Text(
@@ -433,7 +433,7 @@ private fun ChatMessageBubble(
                     ChatRichText(
                         markdown = ChatImageMarkup.stripImage(message.content),
                         color = contentColor,
-                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
                         background = background,
                     )
                 }
@@ -450,9 +450,9 @@ private fun ThinkingIndicator() {
         shape = RoundedCornerShape(topStart = 6.dp, topEnd = 24.dp, bottomStart = 24.dp, bottomEnd = 24.dp),
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             CircularProgressIndicator(
                 modifier = Modifier.size(18.dp),
@@ -483,7 +483,7 @@ private fun ChatComposer(
     Surface(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 8.dp, vertical = 6.dp),
+            .padding(horizontal = 8.dp, vertical = 8.dp),
         color = MaterialTheme.colorScheme.surfaceVariant,
         shape = RoundedCornerShape(28.dp),
         tonalElevation = 2.dp,

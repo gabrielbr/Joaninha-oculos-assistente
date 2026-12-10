@@ -235,7 +235,7 @@ private fun ChatsContent(
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(start = 16.dp, top = 4.dp, end = 16.dp, bottom = 96.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
             Text(
@@ -272,7 +272,7 @@ private fun NotesContent(
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(start = 16.dp, top = 4.dp, end = 16.dp, bottom = 96.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         items(notes, key = { "${it.source}:${it.id}:${it.externalId.orEmpty()}" }) { note ->
             Card(
@@ -311,7 +311,7 @@ private fun NotesContent(
                     if (note.summary.isNotBlank()) {
                         Text(
                             text = note.summary,
-                            modifier = Modifier.padding(top = 6.dp),
+                            modifier = Modifier.padding(top = 8.dp),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 3,
@@ -397,7 +397,7 @@ private fun EmptyState(icon: AppIcon, title: String, body: String) {
         )
         Text(
             text = title,
-            modifier = Modifier.padding(top = 20.dp),
+            modifier = Modifier.padding(top = 16.dp),
             style = MaterialTheme.typography.headlineSmall,
             textAlign = TextAlign.Center,
         )

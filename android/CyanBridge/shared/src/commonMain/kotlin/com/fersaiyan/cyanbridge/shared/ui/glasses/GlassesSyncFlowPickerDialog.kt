@@ -117,7 +117,7 @@ fun SyncFlowExperimentalTag() {
         Text(
             text = stringResource(Res.string.sync_flow_experimental),
             style = MaterialTheme.typography.labelSmall,
-            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
+            modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
         )
     }
 }

@@ -136,8 +136,8 @@ fun CommunityPluginsScreen(
                 .padding(innerPadding)
                 .consumeWindowInsets(innerPadding)
                 .testTag("community_plugins_list"),
-            contentPadding = PaddingValues(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 96.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+            contentPadding = com.fersaiyan.cyanbridge.shared.ui.theme.JoaninhaSpace.screenWithFab,
+            verticalArrangement = Arrangement.spacedBy(com.fersaiyan.cyanbridge.shared.ui.theme.JoaninhaSpace.gap),
         ) {
             // Joaninha: no promotional hero; the tab opens on what is installed (less-is-more, question 4).
             // Joaninha: upstream's notice about developer prizes tied to Pro users is not shown (there is no Pro here).
@@ -161,7 +161,7 @@ fun CommunityPluginsScreen(
                             shapes = ButtonDefaults.shapes(),
                         ) {
                             Icon(Icons.Outlined.PlayCircle, contentDescription = null)
-                            Spacer(Modifier.width(6.dp))
+                            Spacer(Modifier.width(8.dp))
                             Text("Ver vídeos de configuração do Tasker")
                         }
                     }
@@ -354,7 +354,7 @@ private fun TaskerIntegrationCard(
                     shapes = ButtonDefaults.shapes(),
                 ) {
                     Icon(Icons.Outlined.Download, contentDescription = null)
-                    Spacer(Modifier.width(6.dp))
+                    Spacer(Modifier.width(8.dp))
                     Text("Baixar perfil")
                 }
                 OutlinedButton(
@@ -365,7 +365,7 @@ private fun TaskerIntegrationCard(
                     shapes = ButtonDefaults.shapes(),
                 ) {
                     Icon(Icons.Outlined.Settings, contentDescription = null)
-                    Spacer(Modifier.width(6.dp))
+                    Spacer(Modifier.width(8.dp))
                     Text("Ajustes")
                 }
             }
@@ -388,7 +388,7 @@ private fun NativePluginCard(
     ) {
         Column(
             modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
@@ -587,7 +587,7 @@ private fun PluginCard(
     ) {
         Column(
             modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(

@@ -211,7 +211,7 @@ fun DailySummaryScreen(
                 .padding(innerPadding)
                 .consumeWindowInsets(innerPadding)
                 .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             HeroPanel(text = status, supportingText = path)
             AnimatedVisibility(
@@ -223,7 +223,7 @@ fun DailySummaryScreen(
                     modifier = Modifier.fillMaxWidth().animateContentSize(animationSpec = MaterialTheme.motionScheme.fastSpatialSpec()),
                     shape = MaterialTheme.shapes.extraLarge,
                 ) {
-                    Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(progressTitle, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                         LinearProgressIndicator(
                             progress = { progress.coerceIn(0, 100) / 100f },
@@ -260,7 +260,7 @@ private fun HeroPanel(
         shape = MaterialTheme.shapes.extraLarge,
     ) {
         Row(
-            modifier = Modifier.padding(20.dp),
+            modifier = Modifier.padding(16.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(16.dp),
         ) {

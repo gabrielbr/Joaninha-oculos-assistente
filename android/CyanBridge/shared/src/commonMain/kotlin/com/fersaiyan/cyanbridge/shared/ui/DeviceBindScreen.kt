@@ -132,7 +132,7 @@ fun DeviceBindScreen(
                 .padding(innerPadding)
                 .consumeWindowInsets(innerPadding),
             contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             item {
                 Button(
@@ -181,7 +181,7 @@ fun DeviceBindScreen(
                                     stringResource(Res.string.device_bind_empty)
                                 },
                                 style = MaterialTheme.typography.bodyLarge,
-                                modifier = Modifier.padding(horizontal = 20.dp, vertical = 24.dp),
+                                modifier = Modifier.padding(horizontal = 16.dp, vertical = 24.dp),
                             )
                         }
                     }

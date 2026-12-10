@@ -46,7 +46,7 @@ fun VisionAssistanceScreen(
     var selection by rememberSaveable { mutableStateOf(if (screenReaderDetected) true else null) }
     Scaffold(contentWindowInsets = WindowInsets.safeDrawing) { insets ->
         Column(Modifier.fillMaxSize().padding(insets)) {
-            Column(Modifier.padding(horizontal = 24.dp, vertical = 18.dp)) {
+            Column(Modifier.padding(horizontal = 24.dp, vertical = 16.dp)) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Text("JOANINHA", style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
@@ -66,10 +66,10 @@ fun VisionAssistanceScreen(
                 Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 24.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                Spacer(Modifier.height(10.dp))
+                Spacer(Modifier.height(12.dp))
                 // Decorative: hidden from TalkBack and VoiceOver like every ASCII scene.
                 AsciiHeroPanel(EyeSoundScene)
-                Spacer(Modifier.height(20.dp))
+                Spacer(Modifier.height(16.dp))
                 Text(stringResource(Res.string.onboarding_vision_title),
                     Modifier.semantics { heading() },
                     style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold,
@@ -77,7 +77,7 @@ fun VisionAssistanceScreen(
                 Spacer(Modifier.height(8.dp))
                 Text(stringResource(Res.string.onboarding_vision_body), style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
-                Spacer(Modifier.height(22.dp))
+                Spacer(Modifier.height(24.dp))
                 Column(Modifier.fillMaxWidth().selectableGroup(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     VisionAssistanceOption(
                         icon = Icons.Outlined.AccessibilityNew,
@@ -98,7 +98,7 @@ fun VisionAssistanceScreen(
                 }
                 if (screenReaderDetected) {
                     Text(stringResource(Res.string.onboarding_vision_screen_reader_note),
-                        Modifier.padding(top = 14.dp), style = MaterialTheme.typography.bodySmall,
+                        Modifier.padding(top = 16.dp), style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.primary, textAlign = TextAlign.Center)
                 }
                 Spacer(Modifier.height(12.dp))
@@ -140,9 +140,9 @@ private fun VisionAssistanceOption(
         border = BorderStroke(if (selected) 2.dp else 1.dp, outline),
     ) {
         Row(
-            Modifier.fillMaxWidth().heightIn(min = 76.dp).padding(horizontal = 18.dp, vertical = 14.dp),
+            Modifier.fillMaxWidth().heightIn(min = 76.dp).padding(horizontal = 16.dp, vertical = 16.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(14.dp),
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             Box(Modifier.size(46.dp).background(if (selected) colors.primary else colors.primaryContainer, CircleShape),
                 contentAlignment = Alignment.Center) {

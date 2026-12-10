@@ -42,7 +42,7 @@ fun ChatRichText(
 ) {
     val blocks = ChatMarkdownParser.parse(markdown)
     val math = LocalChatMathRenderer.current
-    Column(modifier = modifier, verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(6.dp)) {
+    Column(modifier = modifier, verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)) {
         blocks.forEach { block ->
             when (block) {
                 is ChatMarkdownBlock.Heading -> Text(
@@ -89,7 +89,7 @@ fun ChatRichText(
                     modifier = Modifier
                         .fillMaxWidth()
                         .background(color.copy(alpha = 0.10f), RoundedCornerShape(8.dp))
-                        .padding(10.dp),
+                        .padding(12.dp),
                 )
 
                 is ChatMarkdownBlock.Math -> if (math != null) {
@@ -102,7 +102,7 @@ fun ChatRichText(
                     modifier = Modifier
                         .fillMaxWidth()
                         .background(color.copy(alpha = 0.08f), RoundedCornerShape(8.dp))
-                        .padding(horizontal = 10.dp, vertical = 8.dp),
+                        .padding(horizontal = 12.dp, vertical = 8.dp),
                 )
             }
         }

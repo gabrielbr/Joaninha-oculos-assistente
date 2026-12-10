@@ -104,7 +104,7 @@ fun AppearanceScreen(
                 .fillMaxSize()
                 .padding(innerPadding)
                 .consumeWindowInsets(innerPadding),
-            contentPadding = PaddingValues(20.dp),
+            contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             item {
@@ -359,7 +359,7 @@ private fun PreviewCard() {
                         stringResource(Res.string.appearance_primary),
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 8.dp, vertical = 14.dp),
+                            .padding(horizontal = 8.dp, vertical = 16.dp),
                         textAlign = TextAlign.Center,
                     )
                 }
@@ -373,7 +373,7 @@ private fun PreviewCard() {
                         stringResource(Res.string.appearance_secondary),
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 8.dp, vertical = 14.dp),
+                            .padding(horizontal = 8.dp, vertical = 16.dp),
                         textAlign = TextAlign.Center,
                     )
                 }
@@ -387,7 +387,7 @@ private fun PreviewCard() {
                         stringResource(Res.string.appearance_tertiary),
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 8.dp, vertical = 14.dp),
+                            .padding(horizontal = 8.dp, vertical = 16.dp),
                         textAlign = TextAlign.Center,
                     )
                 }

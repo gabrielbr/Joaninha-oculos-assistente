@@ -474,7 +474,7 @@ private fun MeetingRecordingBanner(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(start = 20.dp, top = 14.dp, end = 12.dp, bottom = 14.dp),
+                .padding(start = 16.dp, top = 16.dp, end = 12.dp, bottom = 16.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(modifier = Modifier.weight(1f)) {
@@ -601,7 +601,7 @@ private fun RecordingCard(
     ) {
         Column(
             modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (selectionMode) {
@@ -715,7 +715,7 @@ private fun TranscriptionProgressDialog(state: TranscriptionProgressUiState) {
         ) {
             Column(
                 modifier = Modifier.padding(24.dp),
-                verticalArrangement = Arrangement.spacedBy(14.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
                 Text(state.title, style = MaterialTheme.typography.titleLarge)
                 Text(

@@ -81,3 +81,9 @@ State: `shared/ui/theme/LargeTextMode.kt`, stored with the existing vision-assis
 - `AppPrefs.Main.glassesButtonUsed` turns true at the first hardware AI-photo press (`ImageQuestionCapture`). Until then, Óculos shows the one-tap hint under Perguntar.
 - The owner chose "one click", because the glasses' photo press already starts a whole question: it takes the photo, then asks what you want to know.
 
+
+## Action order and spacing (v0.1.25)
+- `GlassesDashboardScreen` order: status → Conexão (only while disconnected) → answer setup → transfer → plugin shortcut → Perguntar → Câmera → live preview → Conexão (only while connected, with Desconectar) → advanced controls.
+- `DashboardSection` is the one card container on Óculos (surfaceVariant, extraLarge shape, 16 dp padding, 8 dp between rows).
+- Por voz is Neutral while `answerSetupNeeded`, so the setup button is the only strong action.
+- `ui/theme/JoaninhaSpace.kt` holds the spacing scale from the design system (4, 8, 12, 16, 24, 32), plus `screen` (16 dp around, 24 at the bottom), `screenWithFab` (96 at the bottom), `gap` (16) and `card` (16). Off-scale paddings in shared UI were snapped to the nearest step (5→4, 6→8, 10→12, 14/18/20→16, 22/28→24). `/pro/` and `/ascii/` are untouched.

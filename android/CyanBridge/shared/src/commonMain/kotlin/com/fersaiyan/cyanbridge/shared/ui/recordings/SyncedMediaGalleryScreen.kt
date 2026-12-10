@@ -264,8 +264,8 @@ fun SyncedMediaGalleryScreen(
                             .fillMaxWidth()
                             .weight(1f),
                         contentPadding = PaddingValues(12.dp),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
-                        verticalArrangement = Arrangement.spacedBy(10.dp),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
                         items(mediaItems, key = { "${it.id}-${it.isVideo}" }) { item ->
                             var thumbnail by remember(item.contentUriString) {

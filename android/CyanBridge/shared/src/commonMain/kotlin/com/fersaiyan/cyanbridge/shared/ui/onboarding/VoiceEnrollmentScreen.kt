@@ -104,7 +104,7 @@ fun VoiceEnrollmentScreen(
     val done = state.phase == VoiceEnrollmentPhase.DONE
     Scaffold(contentWindowInsets = WindowInsets.safeDrawing) { insets ->
         Column(Modifier.fillMaxSize().padding(insets)) {
-            Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 18.dp)) {
+            Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 16.dp)) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Text("JOANINHA", style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
@@ -322,7 +322,7 @@ private fun PhraseCard(state: VoiceEnrollmentUiState) {
         Modifier.fillMaxWidth(), shape = RoundedCornerShape(28.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
     ) {
-        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
                 stringResource(Res.string.voice_enroll_phrase_progress, state.currentIndex + 1, state.phraseCount),
                 style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary,
@@ -413,7 +413,7 @@ private fun RecordButton(
             Spacer(Modifier.width(12.dp))
         } else {
             Icon((if (listening) AppIcon.Stop else AppIcon.Microphone).imageVector(), null)
-            Spacer(Modifier.width(10.dp))
+            Spacer(Modifier.width(12.dp))
         }
         Text(
             stringResource(

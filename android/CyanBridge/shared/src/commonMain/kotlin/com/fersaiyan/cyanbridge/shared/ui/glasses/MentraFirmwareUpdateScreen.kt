@@ -191,7 +191,7 @@ fun MentraFirmwareUpdateScreen(
                 .padding(innerPadding)
                 .consumeWindowInsets(innerPadding)
                 .verticalScroll(rememberScrollState())
-                .padding(20.dp),
+                .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             if (ota.isActive) Notice(stringResource(Res.string.mentra_ota_keep_open), warning = true)

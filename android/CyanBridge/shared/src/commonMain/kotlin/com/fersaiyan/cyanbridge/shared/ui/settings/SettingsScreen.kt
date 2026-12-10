@@ -218,13 +218,8 @@ fun SettingsScreen(
                 .fillMaxSize()
                 .padding(innerPadding)
                 .consumeWindowInsets(innerPadding),
-            contentPadding = PaddingValues(
-                start = 16.dp,
-                top = 16.dp,
-                end = 16.dp,
-                bottom = 24.dp,
-            ),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+            contentPadding = com.fersaiyan.cyanbridge.shared.ui.theme.JoaninhaSpace.screen,
+            verticalArrangement = Arrangement.spacedBy(com.fersaiyan.cyanbridge.shared.ui.theme.JoaninhaSpace.gap),
         ) {
             // Joaninha: who answers comes first; it is what makes the glasses useful. No Pro subscription card.
             if (state.answerSourceTitle.isNotBlank()) {
@@ -383,7 +378,7 @@ private fun MeetingRecordingBanner(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 20.dp, vertical = 16.dp),
+                .padding(horizontal = 16.dp, vertical = 16.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(modifier = Modifier.weight(1f)) {
@@ -426,7 +421,7 @@ private fun ProSubscriptionCard(
         shape = MaterialTheme.shapes.extraLarge,
     ) {
         Column(
-            modifier = Modifier.padding(20.dp),
+            modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             Row(
@@ -532,7 +527,7 @@ private fun QuickActionCard(
             modifier = Modifier
                 .fillMaxWidth()
                 .heightIn(min = 88.dp)
-                .padding(horizontal = 20.dp, vertical = 16.dp),
+                .padding(horizontal = 16.dp, vertical = 16.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(modifier = Modifier.weight(1f)) {
@@ -562,7 +557,7 @@ private fun AnswerSourceCard(state: SettingsUiState, actions: SettingsScreenActi
         colors = androidx.compose.material3.CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
         shape = MaterialTheme.shapes.extraLarge,
     ) {
-        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("Quem responde", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
                 InfoButton(title = "Quem responde", text = InfoTexts.ANSWER_SOURCE)
