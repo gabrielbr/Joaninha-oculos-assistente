@@ -1,6 +1,12 @@
 # Changelog
 
 ## Unreleased
+- App v0.1.16: **setup asks who answers.**
+  - First-run setup is three steps instead of five: connect the glasses, **Quem responde às suas perguntas?**, and **Pronto**.
+  - The second step offers **Gemini, com a sua chave**, **Outro servidor** or **Decidir depois**. Gemini and Outro servidor open the same boxes as Ajustes, Quem responde; setup moves on once it works. Before, this step downloaded a phone model nobody had asked for.
+  - Gone from setup: the step that pitched plugins and the Pro features, and the voice-profile recording (it stays in Ajustes; without it every voice is answered).
+  - The last step says what to do next ("Coloque os óculos e pergunte algo") instead of "explore os recursos".
+  - Audit: [audits/2026-12-10-v0.1.16-setup.md](audits/2026-12-10-v0.1.16-setup.md).
 - App v0.1.15: **Óculos, connected, says what you can do.**
   - The "Assistente de IA" block is now **Perguntar**, with a red **Por voz** (microphone) and **Com foto** (camera). Before: "Testar voz" and a cut-off "Testar descrição de imagem".
   - Routing choices ("Assistente do telefone / Local / Pro / Tasker"), the wake-word action, the Gemini Live photo delay and the automation setup only show with **Mostrar controles avançados**, and never in large-text mode. Choosing Quem responde already sets the routing.

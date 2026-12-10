@@ -57,7 +57,8 @@ object AnswerSetupDialogs {
         }
     }
 
-    private fun geminiKey(activity: Activity, onChanged: () -> Unit) {
+    /** [onDone] runs when the key worked and the person closes the "Pronto" message. */
+    fun geminiKey(activity: Activity, onChanged: () -> Unit, onDone: () -> Unit = {}) {
         ExpressiveDialogs.textInput(
             activity = activity,
             title = Texts.GEMINI,
@@ -70,21 +71,29 @@ object AnswerSetupDialogs {
                 if (key.isBlank()) return@textInput Texts.KEY_EMPTY
                 val scope = (activity as? ComponentActivity)?.lifecycleScope ?: return@textInput null
                 scope.launch {
-                    val message = when (val result = AnswerSetup.saveKey(activity, key)) {
+                    val result = AnswerSetup.saveKey(activity, key)
+                    val message = when (result) {
                         is AnswerSetup.Result.Ready -> Texts.ready(result.model)
                         AnswerSetup.Result.BadKey -> Texts.BAD_KEY
                         AnswerSetup.Result.NoInternet -> Texts.OFFLINE
                         is AnswerSetup.Result.Failed -> Texts.GOOGLE_FAILED + " (" + result.detail + ")"
                     }
                     onChanged()
-                    ExpressiveDialogs.alert(activity, title = Texts.GEMINI, message = message, confirm = ExpressiveDialogs.Action(Texts.OK))
+                    val ok = result is AnswerSetup.Result.Ready
+                    ExpressiveDialogs.alert(
+                        activity,
+                        title = Texts.GEMINI,
+                        message = message,
+                        confirm = ExpressiveDialogs.Action(Texts.OK, onClick = { if (ok) onDone() }),
+                    )
                 }
                 null
             },
         )
     }
 
-    private fun server(activity: Activity, onChanged: () -> Unit) {
+    /** [onDone] runs when a model was picked and the person closes the "Pronto" message. */
+    fun server(activity: Activity, onChanged: () -> Unit, onDone: () -> Unit = {}) {
         val current = AnswerSetup.currentServer(activity).takeUnless { AnswerSetup.usesGemini(activity) }.orEmpty()
         ExpressiveDialogs.textInput(
             activity = activity,
@@ -97,13 +106,13 @@ object AnswerSetupDialogs {
             dismiss = ExpressiveDialogs.Action(Texts.CANCEL),
             onConfirm = { address ->
                 if (AnswerSetup.serverCandidates(address).isEmpty()) return@textInput Texts.ADDRESS_EMPTY
-                activity.window.decorView.post { serverKey(activity, address.trim(), keepKey = current.isNotEmpty(), onChanged) }
+                activity.window.decorView.post { serverKey(activity, address.trim(), keepKey = current.isNotEmpty(), onChanged, onDone) }
                 null
             },
         )
     }
 
-    private fun serverKey(activity: Activity, address: String, keepKey: Boolean, onChanged: () -> Unit) {
+    private fun serverKey(activity: Activity, address: String, keepKey: Boolean, onChanged: () -> Unit, onDone: () -> Unit) {
         ExpressiveDialogs.textInput(
             activity = activity,
             title = Texts.SERVER_KEY_TITLE,
@@ -119,7 +128,12 @@ object AnswerSetupDialogs {
                     pickModel(activity, AnswerSetup.listServerModels(address, key)) { base, model ->
                         AnswerSetup.saveServer(activity, base, key, model)
                         onChanged()
-                        ExpressiveDialogs.alert(activity, title = Texts.SERVER, message = Texts.ready(model), confirm = ExpressiveDialogs.Action(Texts.OK))
+                        ExpressiveDialogs.alert(
+                            activity,
+                            title = Texts.SERVER,
+                            message = Texts.ready(model),
+                            confirm = ExpressiveDialogs.Action(Texts.OK, onClick = onDone),
+                        )
                     }
                 }
                 null

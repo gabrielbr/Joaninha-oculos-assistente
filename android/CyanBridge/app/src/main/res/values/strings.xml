@@ -27,6 +27,15 @@
     <string name="onboarding_optional_features_title">Optional Features, Your Choice</string>
     <string name="onboarding_optional_features_desc">AutoDiary, Auto Audio, Local Agent, and Pro features are optional and configured from Plugins.</string>
     <string name="onboarding_optional_features_details">Start with glasses connection, then explore Plugins whenever you are ready. Each plugin explains what it does and requests only the permissions it needs when you enable it. You can review or turn off features at any time.</string>
+    <string name="onboarding_answer_title">Who answers your questions?</string>
+    <string name="onboarding_answer_desc">The glasses hear and see. Someone has to answer.</string>
+    <string name="onboarding_answer_details">You can change this whenever you want in Settings, Who answers. There you can also test the answer.</string>
+    <string name="onboarding_answer_gemini">Gemini, with your key</string>
+    <string name="onboarding_answer_gemini_desc">Free key from Google. Answers questions with and without a photo.</string>
+    <string name="onboarding_answer_server">Another server</string>
+    <string name="onboarding_answer_server_desc">Ollama, LM Studio or another OpenAI-compatible server.</string>
+    <string name="onboarding_answer_later">Decide later</string>
+    <string name="onboarding_answer_later_desc">Until then, the glasses say that nobody answers yet.</string>
     <string name="onboarding_local_model_title">Choose Your On-Device AI</string>
     <string name="onboarding_local_model_desc">Pick a starter model. Joaninha will download it in the background while you finish setup.</string>
     <string name="onboarding_local_model_details">Generation settings are selected automatically for the model and GPU acceleration is preferred. You can change or import models later in Local Models.</string>
@@ -35,9 +44,9 @@
     <string name="onboarding_ram_limited">This device has %.1f GB RAM. Only compact local AI models are recommended; larger models may be slow or close unexpectedly.</string>
     <string name="onboarding_ram_too_low">This device has only %.1f GB RAM. Local AI requires at least 4 GB, so no local model is currently compatible. You can continue and configure a cloud or remote provider later.</string>
 
-    <string name="onboarding_open_source_title">Welcome to Joaninha</string>
-    <string name="onboarding_open_source_desc">Everything is ready. Connect your glasses, explore the features, and make Joaninha yours.</string>
-    <string name="onboarding_open_source_details">CyanBridge is an open-source project built by and for the community. You can inspect the code, report issues, suggest ideas, or contribute directly through our GitHub repository.</string>
+    <string name="onboarding_open_source_title">Ready</string>
+    <string name="onboarding_open_source_desc">Put on the glasses and ask something. The answer comes in your ear.</string>
+    <string name="onboarding_open_source_details">Joaninha is built on CyanBridge, an open-source project made by its community. The code is on GitHub.</string>
     <string name="onboarding_bluetooth_skip_title">Continue without Bluetooth?</string>
     <string name="onboarding_bluetooth_skip_body">You can grant this permission later. Until then, Joaninha will not be able to find, pair with, or connect to your glasses.</string>
     <string name="onboarding_bluetooth_skip_confirm">Continue anyway</string>

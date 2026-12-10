@@ -1,5 +1,10 @@
 # What still needs testing on the phone
 
+## v0.1.16
+- [ ] **Fresh install (or clear app data):** setup shows 3 steps. On step 2 pick Gemini, paste the key, see "Pronto", tap OK: you land on the last step. Then Óculos has no yellow card.
+- [ ] On step 2 pick **Decidir depois**: Óculos shows the yellow card.
+- [ ] A wrong key on step 2 keeps you on the step with the reason.
+
 ## v0.1.15
 - [ ] **Perguntar:** with the glasses connected, tap **Por voz** and ask something; then **Com foto**. Both answer through the glasses.
 - [ ] Open **Mostrar controles avançados**: the routing chips and the wake-word choice are there.

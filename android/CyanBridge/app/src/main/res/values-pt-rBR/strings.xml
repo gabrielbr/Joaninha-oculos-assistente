@@ -25,9 +25,9 @@
     <string name="onboarding_optional_features_title">Recursos opcionais, você escolhe</string>
     <string name="onboarding_optional_features_desc">AutoDiary, Auto Audio, Local Agent e os recursos Pro são opcionais e configurados em Plugins.</string>
     <string name="onboarding_optional_features_details">Comece conectando os óculos e explore Plugins quando quiser. Cada plugin explica o que faz e solicita apenas as permissões necessárias ao ser ativado. Você pode revisar ou desativar os recursos a qualquer momento.</string>
-    <string name="onboarding_open_source_title">Boas-vindas à Joaninha</string>
-    <string name="onboarding_open_source_desc">Tudo pronto. Conecte seus óculos, explore os recursos e deixe a Joaninha do seu jeito.</string>
-    <string name="onboarding_open_source_details">O CyanBridge é um projeto open source feito pela comunidade e para a comunidade. Você pode consultar o código, relatar problemas, sugerir ideias ou contribuir diretamente pelo nosso repositório no GitHub.</string>
+    <string name="onboarding_open_source_title">Pronto</string>
+    <string name="onboarding_open_source_desc">Coloque os óculos e pergunte algo. A resposta chega no seu ouvido.</string>
+    <string name="onboarding_open_source_details">A Joaninha é feita a partir do CyanBridge, um projeto de código aberto mantido pela comunidade. O código está no GitHub.</string>
     <string name="onboarding_bluetooth_skip_title">Continuar sem Bluetooth?</string>
     <string name="onboarding_bluetooth_skip_body">Você poderá conceder essa permissão posteriormente. Até lá, a Joaninha não conseguirá encontrar, emparelhar nem conectar seus óculos.</string>
     <string name="onboarding_bluetooth_skip_confirm">Continuar mesmo assim</string>
@@ -51,6 +51,15 @@
 
 
 
+    <string name="onboarding_answer_title">Quem responde às suas perguntas?</string>
+    <string name="onboarding_answer_desc">Os óculos ouvem e veem. Alguém precisa responder.</string>
+    <string name="onboarding_answer_details">Você pode trocar quando quiser em Ajustes, Quem responde. Lá também dá para testar a resposta.</string>
+    <string name="onboarding_answer_gemini">Gemini, com a sua chave</string>
+    <string name="onboarding_answer_gemini_desc">Chave gratuita do Google. Responde perguntas com e sem foto.</string>
+    <string name="onboarding_answer_server">Outro servidor</string>
+    <string name="onboarding_answer_server_desc">Ollama, LM Studio ou outro servidor compatível com OpenAI.</string>
+    <string name="onboarding_answer_later">Decidir depois</string>
+    <string name="onboarding_answer_later_desc">Até lá, os óculos avisam que ninguém responde ainda.</string>
     <string name="onboarding_local_model_title">Escolha sua IA no dispositivo</string>
     <string name="onboarding_local_model_desc">Escolha um modelo inicial. A Joaninha fará o download em segundo plano enquanto você termina a configuração.</string>
     <string name="onboarding_local_model_details">As configurações de geração são selecionadas automaticamente para o modelo, com preferência pela aceleração da GPU. Você poderá alterar ou importar modelos mais tarde em Modelos locais.</string>

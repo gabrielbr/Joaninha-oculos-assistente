@@ -45,3 +45,8 @@ State: `shared/ui/theme/LargeTextMode.kt`, stored with the existing vision-assis
 ## v0.1.15: Perguntar
 - `GlassesAssistantControls` shows only the two ways to ask (Por voz, red; Com foto) and Gemini Live when available. The mode chips, wake-word routing, Live photo delay and automation setup need `advancedExpanded` and large text off.
 - The sync button is neutral, so the connected screen has one red action.
+
+## v0.1.16: setup asks who answers
+- `OnboardingFeatureDestination` has three steps: glasses (0), answer source (1), done (2). The starter-model download, the optional-features step and the voice-enrollment step are gone from first run.
+- Step 1 calls `AnswerSetupDialogs.geminiKey` or `.server` with an `onDone` that runs when the person closes the "Pronto" message, so setup only moves on once an answer source works. On failure they stay on the step.
+- The voice profile is still in Ajustes (`VoiceEnrollmentDestination.intent`).

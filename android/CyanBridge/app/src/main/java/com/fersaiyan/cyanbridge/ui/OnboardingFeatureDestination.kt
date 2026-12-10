@@ -1,8 +1,7 @@
 package com.fersaiyan.cyanbridge.ui
 
 import com.fersaiyan.cyanbridge.shared.ui.ascii.RadarScene
-import com.fersaiyan.cyanbridge.shared.ui.ascii.GpuScene
-import com.fersaiyan.cyanbridge.shared.ui.ascii.FeaturesScene
+import com.fersaiyan.cyanbridge.shared.icons.AppIcon
 import com.fersaiyan.cyanbridge.shared.ui.ascii.DoneScene
 import com.fersaiyan.cyanbridge.ui.nav.NavScreen
 import com.fersaiyan.cyanbridge.ui.nav.AppRoute
@@ -15,22 +14,16 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.fersaiyan.cyanbridge.MainActivity
 import com.fersaiyan.cyanbridge.R
-import com.fersaiyan.cyanbridge.localmodels.catalog.LocalModelCatalogRepository
-import com.fersaiyan.cyanbridge.localmodels.device.DeviceCapabilityService
-import com.fersaiyan.cyanbridge.localmodels.download.StarterModelDownload
+import com.fersaiyan.cyanbridge.ai.setup.AnswerSetupDialogs
 import com.fersaiyan.cyanbridge.shared.ui.onboarding.FeatureOnboardingScreen
 import com.fersaiyan.cyanbridge.shared.ui.onboarding.OnboardingChoice
-import com.fersaiyan.cyanbridge.shared.ui.onboarding.starterModelChoices
-import com.fersaiyan.cyanbridge.ui.voiceprofile.VoiceEnrollmentDestination
 import com.hjq.permissions.OnPermissionCallback
 
 class OnboardingFeatureDestination : NavScreen() {
 
     private var featureIndex = 0
     private var glassesConnectionPermissionGranted by mutableStateOf(false)
-    private var selectedModelId by mutableStateOf<String?>(null)
-    private var modelChoices = emptyList<OnboardingChoice>()
-    private var deviceRamGb = 0.0
+    private var selectedAnswerId by mutableStateOf(ANSWER_GEMINI)
     private var showBluetoothSkipWarning by mutableStateOf(false)
 
     data class OnboardingFeature(
@@ -43,18 +36,6 @@ class OnboardingFeatureDestination : NavScreen() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         featureIndex = intent.getIntExtra(EXTRA_FEATURE_INDEX, 0)
-        val ramGb = DeviceCapabilityService.totalRamGb(
-            DeviceCapabilityService.snapshot(this).totalRamBytes,
-        )
-        deviceRamGb = ramGb
-        val recommended = LocalModelCatalogRepository.recommendedStarterForRam(ramGb)
-        val storedModelId = getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-            .getString(KEY_ONBOARDING_MODEL_ID, null)
-        selectedModelId = LocalModelCatalogRepository.findById(storedModelId)
-            ?.takeIf { it.enabled && !it.comingSoon && ramGb >= it.minRamGb }
-            ?.id
-            ?: recommended?.id
-        modelChoices = starterModelChoices(ramGb)
         setupFeatureScreen()
     }
 
@@ -64,10 +45,6 @@ class OnboardingFeatureDestination : NavScreen() {
     }
 
     private fun setupFeatureScreen() {
-        if (featureIndex == VOICE_ENROLLMENT_STEP_INDEX) {
-            goToFeature(featureIndex)
-            return
-        }
         val feature = featureForStep(featureIndex) ?: run {
             finishOnboarding()
             return
@@ -85,29 +62,17 @@ class OnboardingFeatureDestination : NavScreen() {
                 showStoragePermission = false,
                 storagePermissionGranted = true,
                 showOpenSourceContribution = featureIndex == OPEN_SOURCE_FEATURE_INDEX,
-                choices = if (featureIndex == LOCAL_MODEL_FEATURE_INDEX) modelChoices else emptyList(),
-                selectedChoiceId = selectedModelId,
+                choices = if (featureIndex == ANSWER_STEP_INDEX) answerChoices() else emptyList(),
+                selectedChoiceId = selectedAnswerId,
                 stepIndex = featureIndex,
                 stepCount = STEP_COUNT,
                 hero = when (featureIndex) {
                     GLASSES_CONNECTION_FEATURE_INDEX -> RadarScene
-                    LOCAL_MODEL_FEATURE_INDEX -> GpuScene
                     OPEN_SOURCE_FEATURE_INDEX -> DoneScene
-                    else -> FeaturesScene
+                    // Not FeaturesScene: it draws upstream's plugin and Pro list.
+                    else -> null
                 },
-                deviceCapabilitySummary = if (featureIndex == LOCAL_MODEL_FEATURE_INDEX) {
-                    getString(R.string.onboarding_device_ram, deviceRamGb)
-                } else null,
-                lowMemoryWarningTitle = if (featureIndex == LOCAL_MODEL_FEATURE_INDEX && deviceRamGb < 6.0) {
-                    getString(R.string.onboarding_ram_warning_title)
-                } else null,
-                lowMemoryWarning = if (featureIndex == LOCAL_MODEL_FEATURE_INDEX && deviceRamGb < 6.0) {
-                    getString(
-                        if (deviceRamGb < 4.0) R.string.onboarding_ram_too_low
-                        else R.string.onboarding_ram_limited,
-                        deviceRamGb,
-                    )
-                } else null,
+                icon = if (featureIndex == ANSWER_STEP_INDEX) AppIcon.Chat else null,
                 showBluetoothSkipWarning = showBluetoothSkipWarning,
                 bluetoothSkipWarningTitle = getString(R.string.onboarding_bluetooth_skip_title),
                 bluetoothSkipWarningBody = getString(R.string.onboarding_bluetooth_skip_body),
@@ -133,13 +98,7 @@ class OnboardingFeatureDestination : NavScreen() {
                         startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(GITHUB_REPOSITORY_URL)))
                     }
                 },
-                onChoiceSelected = { modelId ->
-                    selectedModelId = modelId
-                    getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-                        .edit()
-                        .putString(KEY_ONBOARDING_MODEL_ID, modelId)
-                        .apply()
-                },
+                onChoiceSelected = { id -> selectedAnswerId = id },
                 onConfirmBluetoothSkip = {
                     showBluetoothSkipWarning = false
                     goToFeature(featureIndex + 1)
@@ -152,11 +111,8 @@ class OnboardingFeatureDestination : NavScreen() {
                     if (featureIndex == GLASSES_CONNECTION_FEATURE_INDEX && !glassesConnectionPermissionGranted) {
                         showBluetoothSkipWarning = true
                     } else {
-                        if (featureIndex == LOCAL_MODEL_FEATURE_INDEX) {
-                            requestDownloadNotificationsThen {
-                                startSelectedModelDownload()
-                                goToFeature(featureIndex + 1)
-                            }
+                        if (featureIndex == ANSWER_STEP_INDEX) {
+                            setUpAnswerSource()
                         } else if (featureIndex == LAST_STEP_INDEX) {
                             finishOnboarding()
                         } else {
@@ -169,13 +125,7 @@ class OnboardingFeatureDestination : NavScreen() {
     }
 
     private fun goToFeature(index: Int) {
-        startActivity(
-            if (index == VOICE_ENROLLMENT_STEP_INDEX) {
-                VoiceEnrollmentDestination.onboardingIntent(this, index, STEP_COUNT)
-            } else {
-                stepIntent(this, index)
-            },
-        )
+        startActivity(stepIntent(this, index))
         finish()
     }
 
@@ -207,47 +157,36 @@ class OnboardingFeatureDestination : NavScreen() {
         finish()
     }
 
-    private var notificationRequestInFlight = false
+    private fun answerChoices(): List<OnboardingChoice> = listOf(
+        OnboardingChoice(ANSWER_GEMINI, getString(R.string.onboarding_answer_gemini), getString(R.string.onboarding_answer_gemini_desc)),
+        OnboardingChoice(ANSWER_SERVER, getString(R.string.onboarding_answer_server), getString(R.string.onboarding_answer_server_desc)),
+        OnboardingChoice(ANSWER_LATER, getString(R.string.onboarding_answer_later), getString(R.string.onboarding_answer_later_desc)),
+    )
 
     /**
-     * The model keeps downloading (and is then prepared for this phone) after onboarding moves on, in a foreground
-     * service. Android 13+ only shows its progress notification with the notification permission, so ask here, where
-     * the download starts; onboarding continues whatever the answer.
+     * Gemini and another server open the same dialogs as Ajustes, Quem responde; setup moves on once the answer
+     * source works and the person closes the "Pronto" message. If it fails, they stay here to try again or pick
+     * "Decidir depois". A source that is already set up is kept.
      */
-    private fun requestDownloadNotificationsThen(next: () -> Unit) {
-        if (hasNotificationPermission(this) || LocalModelCatalogRepository.findById(selectedModelId) == null) {
-            next()
-            return
+    private fun setUpAnswerSource() {
+        val next = { goToFeature(featureIndex + 1) }
+        when (selectedAnswerId) {
+            ANSWER_GEMINI -> AnswerSetupDialogs.geminiKey(activity, onChanged = {}, onDone = next)
+            ANSWER_SERVER -> AnswerSetupDialogs.server(activity, onChanged = {}, onDone = next)
+            else -> next()
         }
-        if (notificationRequestInFlight) return
-        notificationRequestInFlight = true
-        requestNotificationPermission(activity, object : OnPermissionCallback {
-            override fun onGranted(permissions: MutableList<String>, all: Boolean) {
-                notificationRequestInFlight = false
-                next()
-            }
-
-            override fun onDenied(permissions: MutableList<String>, never: Boolean) {
-                notificationRequestInFlight = false
-                next()
-            }
-        })
-    }
-
-    private fun startSelectedModelDownload() {
-        val entry = LocalModelCatalogRepository.findById(selectedModelId) ?: return
-        StarterModelDownload.start(this, entry)
     }
 
     companion object {
         private const val EXTRA_FEATURE_INDEX = "feature_index"
         private const val PREFS = "cyanbridge_prefs"
-        private const val KEY_ONBOARDING_MODEL_ID = "onboarding_model_id"
         private const val GLASSES_CONNECTION_FEATURE_INDEX = 0
-        private const val LOCAL_MODEL_FEATURE_INDEX = 1
-        // Steps are FEATURES plus the voice-enrollment step, hosted by VoiceEnrollmentDestination.
-        private const val VOICE_ENROLLMENT_STEP_INDEX = 3
-        private const val OPEN_SOURCE_FEATURE_INDEX = 4
+        private const val ANSWER_STEP_INDEX = 1
+        // The voice profile is not a setup step: without it every voice is answered. It lives in Ajustes.
+        private const val OPEN_SOURCE_FEATURE_INDEX = 2
+        private const val ANSWER_GEMINI = "gemini"
+        private const val ANSWER_SERVER = "server"
+        private const val ANSWER_LATER = "later"
         private const val GITHUB_REPOSITORY_URL = "https://github.com/FerSaiyan/Alternative-HeyCyan-App-and-SDK"
 
         private val FEATURES = listOf(
@@ -259,15 +198,9 @@ class OnboardingFeatureDestination : NavScreen() {
             ),
             OnboardingFeature(
                 iconRes = R.drawable.ic_device_heycyan,
-                titleRes = R.string.onboarding_local_model_title,
-                descriptionRes = R.string.onboarding_local_model_desc,
-                detailsRes = R.string.onboarding_local_model_details,
-            ),
-            OnboardingFeature(
-                iconRes = R.drawable.ic_device_heycyan,
-                titleRes = R.string.onboarding_optional_features_title,
-                descriptionRes = R.string.onboarding_optional_features_desc,
-                detailsRes = R.string.onboarding_optional_features_details,
+                titleRes = R.string.onboarding_answer_title,
+                descriptionRes = R.string.onboarding_answer_desc,
+                detailsRes = R.string.onboarding_answer_details,
             ),
             OnboardingFeature(
                 iconRes = R.drawable.ic_device_heycyan,
@@ -277,14 +210,10 @@ class OnboardingFeatureDestination : NavScreen() {
             ),
         )
 
-        private val STEP_COUNT get() = FEATURES.size + 1
+        private val STEP_COUNT get() = FEATURES.size
         private val LAST_STEP_INDEX get() = STEP_COUNT - 1
 
-        private fun featureForStep(step: Int): OnboardingFeature? = when {
-            step < VOICE_ENROLLMENT_STEP_INDEX -> FEATURES.getOrNull(step)
-            step == VOICE_ENROLLMENT_STEP_INDEX -> null
-            else -> FEATURES.getOrNull(step - 1)
-        }
+        private fun featureForStep(step: Int): OnboardingFeature? = FEATURES.getOrNull(step)
 
         fun stepIntent(context: Context, index: Int): Intent =
             AppRoute.ONBOARDING_FEATURE.intent(context).putExtra(EXTRA_FEATURE_INDEX, index)
