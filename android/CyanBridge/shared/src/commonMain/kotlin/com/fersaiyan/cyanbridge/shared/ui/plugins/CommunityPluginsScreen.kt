@@ -140,26 +140,13 @@ fun CommunityPluginsScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             item { PluginHero() }
-            item {
-                Surface(
-                    modifier = Modifier.fillMaxWidth(),
-                    color = MaterialTheme.colorScheme.tertiaryContainer,
-                    contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
-                    shape = MaterialTheme.shapes.large,
-                ) {
-                    Text(
-                        text = stringResource(Res.string.plugins_future_notice),
-                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-                }
-            }
+            // Joaninha: upstream's notice about developer prizes tied to Pro users is not shown (there is no Pro here).
 
             if (taskerIntegrations.isNotEmpty()) {
-                item { PluginSectionLabel("Tasker integrations") }
+                item { PluginSectionLabel("Integrações com o Tasker") }
                 item {
                     Text(
-                        text = "These features keep their CyanBridge settings and AI/memory logic, but require the matching Tasker profile for Android automation or scheduling.",
+                        text = "Estes recursos precisam do perfil certo no Tasker para automatizar o Android ou agendar tarefas.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -175,7 +162,7 @@ fun CommunityPluginsScreen(
                         ) {
                             Icon(Icons.Outlined.PlayCircle, contentDescription = null)
                             Spacer(Modifier.width(6.dp))
-                            Text("Watch Tasker setup videos")
+                            Text("Ver vídeos de configuração do Tasker")
                         }
                     }
                 }
@@ -379,7 +366,7 @@ private fun TaskerIntegrationCard(
                 ) {
                     Icon(Icons.Outlined.Download, contentDescription = null)
                     Spacer(Modifier.width(6.dp))
-                    Text("Download profile")
+                    Text("Baixar perfil")
                 }
                 OutlinedButton(
                     onClick = onOpenSettings,
@@ -390,7 +377,7 @@ private fun TaskerIntegrationCard(
                 ) {
                     Icon(Icons.Outlined.Settings, contentDescription = null)
                     Spacer(Modifier.width(6.dp))
-                    Text("Settings")
+                    Text("Ajustes")
                 }
             }
         }

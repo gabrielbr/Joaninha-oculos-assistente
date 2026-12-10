@@ -74,7 +74,7 @@
     <string name="settings_faq_local_models_question">How do I set up Local Models?</string>
     <string name="settings_faq_local_models_answer">Open Local Agent from Native Plugins, then configure a model on this device.</string>
     <string name="settings_faq_subscription_question">Do I need a subscription?</string>
-    <string name="settings_faq_subscription_answer">No. Tasker and Local Models can be used without a subscription. Pro is optional.</string>
+    <string name="settings_faq_subscription_answer">No. Joaninha is free. Answers come from Gemini with your key, a server of yours, or the models on this phone.</string>
     <string name="settings_faq_data_question">How is data handled?</string>
     <string name="settings_faq_data_answer">Data stays on this phone by default. You can export, import, or clear it from Data.</string>
     <string name="settings_faq_source_question">Can I review the source?</string>

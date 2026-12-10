@@ -77,4 +77,5 @@
     <string name="meta_setup_path_label">Conexão com o Meta AI: %1$s</string>
     <string name="meta_setup_path_developer_mode">Modo de desenvolvedor</string>
     <string name="meta_setup_path_release_channel">testador convidado (canal de lançamento)</string>
+    <string name="device_bind_pair_meta">Parear óculos Meta</string>
 </resources>

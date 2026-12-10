@@ -1,6 +1,11 @@
 # Changelog
 
 ## Unreleased
+- App v0.1.20: **the last English labels on the main screens, and no more Pro talk.**
+  - Plugins: upstream's yellow notice about prize money tied to "Pro users" is gone, and the Tasker section is in Portuguese.
+  - Óculos: the live camera preview is "Ver a câmera ao vivo".
+  - Suporte: "Preciso de uma assinatura?" now answers that Joaninha is free and where answers come from.
+  - Every string on the shared screens now has a Portuguese version (the glasses-customization card is upstream's paid service and can't be reached, so it stays as is).
 - App v0.1.19: **finding the glasses, in Portuguese.**
   - Every box and short message while pairing the glasses is now in Portuguese and says Joaninha: "Verificando os óculos…", "Estes óculos não parecem…", "A Joaninha não reconhece estes óculos", "Conectar mesmo assim", the Bluetooth permission reminder, and the MYVU and Meta Ray-Ban notes (shorter, without protocol jargon).
 - App v0.1.18: **Modelos locais in Portuguese.**

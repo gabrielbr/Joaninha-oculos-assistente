@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="plugins_ecosystem_memomind_title">Plugins web MemoMind</string>
+    <string name="plugins_ecosystem_memomind_body">Plugins web feitos com o MemoMind PhoneSDK (.mmpkg). A Joaninha roda cada um isolado, só com as permissões que você der.</string>
+    <string name="plugins_ecosystem_mentra_title">Miniapps Mentra</string>
+    <string name="plugins_ecosystem_mentra_body">Miniapps da loja Mentra ou de um endereço de desenvolvedor, mostrados na tela dos óculos. Legendas e Teleprompter funcionam; o que depende da nuvem da Mentra não.</string>
+    <string name="plugins_ecosystem_experimental">Experimental</string>
+    <string name="plugins_ecosystem_open">Abrir</string>
+    <string name="plugins_ecosystem_enable">Ligar os miniapps Mentra</string>
+    <string name="plugins_ecosystem_installed">%1$d instalados</string>
+</resources>

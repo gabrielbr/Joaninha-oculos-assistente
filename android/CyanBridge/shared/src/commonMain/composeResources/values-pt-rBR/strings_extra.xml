@@ -55,7 +55,7 @@
     <string name="settings_faq_local_models_question">Como configuro os modelos locais?</string>
     <string name="settings_faq_local_models_answer">Em Ajustes, toque em Quem responde e escolha Modelos neste celular. Depois, em Plugins, abra o Local Agent e baixe um modelo.</string>
     <string name="settings_faq_subscription_question">Preciso de uma assinatura?</string>
-    <string name="settings_faq_subscription_answer">Não. Tasker e modelos locais podem ser usados sem assinatura. O Pro é opcional.</string>
+    <string name="settings_faq_subscription_answer">Não. A Joaninha é gratuita. As respostas vêm do Gemini, com a sua chave, de um servidor seu ou dos modelos deste celular.</string>
     <string name="settings_faq_data_question">Como os dados são tratados?</string>
     <string name="settings_faq_data_answer">Por padrão, os dados ficam neste telefone. Você pode exportar, importar ou limpar tudo em Dados.</string>
     <string name="settings_faq_source_question">Posso revisar o código-fonte?</string>
@@ -550,4 +550,8 @@
     <string name="voice_enroll_phrase_3">Me lembre de comprar pão fresco e café no caminho de casa.</string>
     <string name="pro_memory_for_cloud">Usar minha memória com modelos na nuvem</string>
     <string name="pro_memory_for_cloud_note">Desligado: seus fatos pessoais, as notas de hoje e os resultados da busca na memória ficam neste celular. Ligado: eles são enviados com suas perguntas e chats aos modelos na nuvem (Pro e o Gemini do Tasker) para que as respostas possam usá-los. O modelo local sempre os usa.</string>
+    <string name="dashboard_tunebuds_live_preview">Ver ao vivo nos TuneBuds</string>
+    <string name="dashboard_tunebuds_live_description">Liga os óculos ao hotspot do celular e mostra a câmera ao vivo.</string>
+    <string name="dashboard_heycyan_live_preview">Ver a câmera ao vivo</string>
+    <string name="dashboard_heycyan_live_description">Mostra a câmera dos óculos ao vivo, pelo Wi-Fi direto.</string>
 </resources>

@@ -62,3 +62,7 @@ State: `shared/ui/theme/LargeTextMode.kt`, stored with the existing vision-assis
 
 ## v0.1.19: pairing in Portuguese
 - `DeviceBindDestination` dialogs and toasts are Portuguese literals. The scan screen (`DeviceBindScreen`) already used translated resources.
+
+## v0.1.20: last labels
+- Missing `values-pt-rBR` entries added (`strings_extra`, new `strings_plugin_ecosystems`, `device_bind_pair_meta`). Not translated: `strings_glasses_customization` (only on the Pro screen, which no longer has an entry point in normal use) and the Mentra/MemoMind app strings (other glasses brands).
+- `CommunityPluginsScreen` no longer shows `plugins_future_notice`.
