@@ -1,5 +1,7 @@
 package com.fersaiyan.cyanbridge.shared.ui.onboarding
 
+import androidx.compose.foundation.layout.size
+import com.fersaiyan.cyanbridge.shared.ui.components.JoaninhaMark
 import com.fersaiyan.cyanbridge.shared.ui.ascii.ParrotWelcomeScene
 import com.fersaiyan.cyanbridge.shared.ui.ascii.AsciiAnimation
 import androidx.compose.foundation.background
@@ -84,8 +86,8 @@ fun WelcomeScreen(
                 }
             }
             Spacer(Modifier.height(28.dp))
-            // The CyanBridge parrot in halftone dots: decodes in, blinks, puts its shades on (decorative).
-            AsciiAnimation(ParrotWelcomeScene, Modifier.widthIn(max = 260.dp).fillMaxWidth(0.78f))
+            // The Joaninha mark (decorative), in place of upstream's cyan parrot.
+            JoaninhaMark(Modifier.size(140.dp))
             Spacer(Modifier.height(24.dp))
             Text(stringResource(Res.string.onboarding_welcome_title), style = MaterialTheme.typography.headlineLarge,
                 fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
@@ -98,8 +100,8 @@ fun WelcomeScreen(
                 shape = MaterialTheme.shapes.extraLarge,
             ) {
                 Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
-                    WelcomeBenefit(AppIcon.Sync, stringResource(Res.string.onboarding_benefit_bridge_title), stringResource(Res.string.onboarding_benefit_bridge_body))
-                    WelcomeBenefit(AppIcon.Model, stringResource(Res.string.onboarding_benefit_ai_title), stringResource(Res.string.onboarding_benefit_ai_body))
+                    WelcomeBenefit(AppIcon.Glasses, stringResource(Res.string.onboarding_benefit_bridge_title), stringResource(Res.string.onboarding_benefit_bridge_body))
+                    WelcomeBenefit(AppIcon.Microphone, stringResource(Res.string.onboarding_benefit_ai_title), stringResource(Res.string.onboarding_benefit_ai_body))
                     WelcomeBenefit(AppIcon.Camera, stringResource(Res.string.onboarding_benefit_capture_title), stringResource(Res.string.onboarding_benefit_capture_body))
                 }
             }

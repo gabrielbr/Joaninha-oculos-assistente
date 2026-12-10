@@ -1,5 +1,9 @@
 # What still needs testing on the phone
 
+## v0.1.15
+- [ ] **Perguntar:** with the glasses connected, tap **Por voz** and ask something; then **Com foto**. Both answer through the glasses.
+- [ ] Open **Mostrar controles avançados**: the routing chips and the wake-word choice are there.
+
 ## v0.1.14
 - [ ] **Fresh state:** with nobody chosen, Óculos shows the yellow card; its button opens Ajustes; after choosing and coming back, the card is gone.
 - [ ] **Half-set-up server:** choose "Outro servidor" and cancel halfway, then ask through the glasses: do they say "Ainda não escolheram quem responde…" in Portuguese?

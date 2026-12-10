@@ -41,3 +41,7 @@ State: `shared/ui/theme/LargeTextMode.kt`, stored with the existing vision-assis
 - Picking "Modelos neste celular" stores `joaninha_answer_setup/phone_models_chosen`, so the card stops asking.
 - With a half-set-up server, every question entry point (buttons, wake word, photo button) speaks `SpokenPhrases.noAnswerSource` and stops.
 - `SpokenPhrases.localize` turns the fixed English lines into Portuguese inside the speaker, just before speech. Model answers are untouched.
+
+## v0.1.15: Perguntar
+- `GlassesAssistantControls` shows only the two ways to ask (Por voz, red; Com foto) and Gemini Live when available. The mode chips, wake-word routing, Live photo delay and automation setup need `advancedExpanded` and large text off.
+- The sync button is neutral, so the connected screen has one red action.

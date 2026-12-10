@@ -1,5 +1,7 @@
 package com.fersaiyan.cyanbridge.shared.ui.glasses
 
+import androidx.compose.material.icons.outlined.PhotoCamera
+import androidx.compose.material.icons.outlined.Mic
 import com.fersaiyan.cyanbridge.shared.navigation.AppDestination
 import com.fersaiyan.cyanbridge.shared.ui.theme.LargeTextMode
 import com.fersaiyan.cyanbridge.shared.ui.ascii.DangerScene
@@ -913,7 +915,7 @@ private fun CoreGlassesControls(
             ActionButton(
                 label = stringResource(Res.string.dashboard_sync_wifi),
                 onClick = { onAction(GlassesDashboardAction.StartSync) },
-                style = ActionButtonStyle.Primary,
+                style = ActionButtonStyle.Neutral,
                 modifier = Modifier.fillMaxWidth(),
             )
         }
@@ -1029,7 +1031,10 @@ private fun GlassesAssistantControls(
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         SectionTitle(stringResource(Res.string.dashboard_ai_assistant), accented = true)
-        ConnectedChoiceRow {
+        // Everyday: the two ways to ask. Routing, wake-word and automation choices are expert
+        // settings, shown only with "Mostrar controles avançados" (never in large-text mode).
+        val expert = state.advancedExpanded && !LargeTextMode.enabled
+        if (expert) ConnectedChoiceRow {
             AssistantModeChip(
                 label = stringResource(Res.string.dashboard_phone_assistant),
                 mode = GlassesAssistantMode.PHONE_ASSISTANT,
@@ -1062,6 +1067,9 @@ private fun GlassesAssistantControls(
             ),
             onSecondary = { onAction(GlassesDashboardAction.TestImageQuestion) },
             secondaryEnabled = state.imageQueryEnabled,
+            primaryStyle = ActionButtonStyle.Primary,
+            primaryIcon = Icons.Outlined.Mic,
+            secondaryIcon = Icons.Outlined.PhotoCamera,
         )
         if (state.showStartGeminiLive && state.assistantMode == GlassesAssistantMode.CUSTOM_AI_PROVIDER) {
             // Questions answer on the phone; Live starts when asked for (the decision model's [live] route) or here.
@@ -1076,10 +1084,10 @@ private fun GlassesAssistantControls(
                 Text(stringResource(Res.string.dashboard_start_gemini_live))
             }
         }
-        if (state.showAiWakeWordRouting) {
+        if (expert && state.showAiWakeWordRouting) {
             AiWakeWordRouteControls(state, onAction)
         }
-        if (state.showGeminiLiveImageDelay) {
+        if (expert && state.showGeminiLiveImageDelay) {
             Text(
                 text = stringResource(Res.string.dashboard_live_image_delay),
                 style = MaterialTheme.typography.titleSmall,
@@ -1112,7 +1120,7 @@ private fun GlassesAssistantControls(
                 }
             }
         }
-        if (state.showExternalAutomationSetup) {
+        if (expert && state.showExternalAutomationSetup) {
             OutlinedButton(
                 onClick = { onAction(GlassesDashboardAction.OpenExternalImageAutomationDiagnostics) },
                 modifier = Modifier

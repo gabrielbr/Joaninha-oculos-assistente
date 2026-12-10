@@ -1,6 +1,12 @@
 # Changelog
 
 ## Unreleased
+- App v0.1.15: **Óculos, connected, says what you can do.**
+  - The "Assistente de IA" block is now **Perguntar**, with a red **Por voz** (microphone) and **Com foto** (camera). Before: "Testar voz" and a cut-off "Testar descrição de imagem".
+  - Routing choices ("Assistente do telefone / Local / Pro / Tasker"), the wake-word action, the Gemini Live photo delay and the automation setup only show with **Mostrar controles avançados**, and never in large-text mode. Choosing Quem responde already sets the routing.
+  - Plainer labels: "Câmera dos óculos" (was Controles de mídia), "Quantos arquivos" (Quantidade), "Saber quando estão no rosto" (Detecção de uso), "Conversar ao vivo com o Gemini", "Trazer fotos e vídeos para o celular" (Sincronizar dados por Wi-Fi), which is no longer red.
+  - The welcome screen shows the ladybug instead of upstream's cyan parrot, with glasses and microphone icons, and says what Joaninha does ("Pergunte pelos óculos. Ouça a resposta.") instead of CyanBridge's "Uma ponte inteligente", and the battery step says why it matters in one line.
+  - Empty Conversas and Mídia now say what to do: questions from the glasses show up in Conversas; photos arrive with **Trazer fotos e vídeos para o celular**.
 - App v0.1.14: **no more silent questions.**
   - Óculos shows a yellow card, **Ninguém responde às perguntas ainda**, until someone is chosen to answer (Gemini, a server of yours, or the phone's models picked on purpose). Its button opens Ajustes, where Quem responde is first.
   - A question asked through the glasses while a server is half set up now gets a spoken reason ("Ainda não escolheram quem responde…") instead of silence.
