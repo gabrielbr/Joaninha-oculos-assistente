@@ -1,5 +1,8 @@
 # What still needs testing on the phone
 
+## v0.1.19
+- [ ] Óculos → Examinar, tap your glasses: "Verificando os óculos…" and "Conectando como HeyCyan." in Portuguese.
+
 ## v0.1.18
 - [ ] Ajustes → Quem responde → Modelos neste celular, then open Modelos locais: everything in Portuguese, no "Remote model server".
 

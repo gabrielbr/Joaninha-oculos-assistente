@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- App v0.1.19: **finding the glasses, in Portuguese.**
+  - Every box and short message while pairing the glasses is now in Portuguese and says Joaninha: "Verificando os óculos…", "Estes óculos não parecem…", "A Joaninha não reconhece estes óculos", "Conectar mesmo assim", the Bluetooth permission reminder, and the MYVU and Meta Ray-Ban notes (shorter, without protocol jargon).
 - App v0.1.18: **Modelos locais in Portuguese.**
   - The Modelos locais screen (reached from Quem responde) is translated: Modelo em uso, Desempenho, Como o assistente responde, Modelos recomendados, Opções avançadas, and its buttons and dialogs.
   - Its "Remote model server" form is gone: it was a second way to set what Quem responde → Outro servidor sets, and it showed a saved Gemini key in plain view.

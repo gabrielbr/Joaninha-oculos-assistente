@@ -169,19 +169,19 @@ class DeviceBindDestination : NavScreen() {
         )
         ExpressiveDialogs.alert(
             activity = activity,
-            title = "Switch from $label to Meta Ray-Ban?",
-            message = "CyanBridge is set up for your $label glasses$name. Meta Ray-Ban glasses pair through the Meta AI " +
-                "app and are named \"Ray-Ban Meta…\" or \"Oakley Meta…\". If you switch, CyanBridge stops connecting to " +
-                "your $label glasses until you select them again.",
-            confirm = ExpressiveDialogs.Action("Keep $label") {
+            title = "Trocar os óculos $label pelos Meta Ray-Ban?",
+            message = "A Joaninha está ligada aos seus óculos $label$name. Os Meta Ray-Ban se conectam pelo app Meta AI " +
+                "e aparecem como \"Ray-Ban Meta…\" ou \"Oakley Meta…\". Se trocar, a Joaninha deixa de se conectar aos " +
+                "óculos $label até você escolhê-los de novo.",
+            confirm = ExpressiveDialogs.Action("Manter $label") {
                 Log.i(TAG, "Kept $family glasses instead of Meta setup")
                 finish()
             },
-            neutral = ExpressiveDialogs.Action("Set up Meta Ray-Ban") {
+            neutral = ExpressiveDialogs.Action("Configurar Meta Ray-Ban") {
                 Log.i(TAG, "Switching from $family glasses to Meta setup")
                 openMetaPairing()
             },
-            dismiss = ExpressiveDialogs.Action("Cancel"),
+            dismiss = ExpressiveDialogs.Action("Cancelar"),
         )
     }
 
@@ -273,7 +273,7 @@ class DeviceBindDestination : NavScreen() {
 
     private fun canConnect(): Boolean {
         if (hasBluetooth(this)) return true
-        Toast.makeText(this, "Bluetooth permission is required to connect", Toast.LENGTH_SHORT).show()
+        Toast.makeText(this, "Permita o Bluetooth para conectar os óculos", Toast.LENGTH_SHORT).show()
         requestBluetoothPermission(activity, PermissionCallback())
         return false
     }
@@ -328,24 +328,24 @@ class DeviceBindDestination : NavScreen() {
      */
     private fun warnLooksLikeOtherGlasses(connection: DeviceBindConnection, device: ScannedDevice, suggested: DeviceClass) {
         val chosen = connection.deviceClass
-        val name = device.advertisedName?.takeIf { it.isNotBlank() } ?: "These glasses"
+        val name = device.advertisedName?.takeIf { it.isNotBlank() } ?: "Estes óculos"
         val suggestedName = if (suggested == DeviceClass.HEY_CYAN) "HeyCyan / AQC" else suggested.displayName()
         val chosenHint = when (chosen) {
             DeviceClass.META_RAYBAN ->
-                " Meta Ray-Ban glasses connect through the Meta AI app and are named \"Ray-Ban Meta…\" or \"Oakley Meta…\"."
-            DeviceClass.MEIZU_MYVU -> " MYVU glasses are named \"MYVU…\" or \"Star Air…\"."
+                " Os Meta Ray-Ban se conectam pelo app Meta AI e aparecem como \"Ray-Ban Meta…\" ou \"Oakley Meta…\"."
+            DeviceClass.MEIZU_MYVU -> " Os óculos MYVU aparecem como \"MYVU…\" ou \"Star Air…\"."
             else -> ""
         }
         ExpressiveDialogs.alert(
             activity = activity,
-            title = "These glasses don't look like ${chosen.displayName()}",
-            message = "\"$name\" looks like $suggestedName glasses.$chosenHint",
-            confirm = ExpressiveDialogs.Action("Connect as $suggestedName") {
+            title = "Estes óculos não parecem ${chosen.displayName()}",
+            message = "\"$name\" parecem óculos $suggestedName.$chosenHint",
+            confirm = ExpressiveDialogs.Action("Conectar como $suggestedName") {
                 val switched = connection.copy(deviceClass = suggested, aqcMode = false)
                 if (suggested in DeviceBindViewModel.CONSUMER_PROTOCOLS) connect(switched) else connectNow(switched)
             },
-            neutral = ExpressiveDialogs.Action("Keep ${chosen.displayName()}") { connectNow(connection) },
-            dismiss = ExpressiveDialogs.Action("Cancel"),
+            neutral = ExpressiveDialogs.Action("Manter ${chosen.displayName()}") { connectNow(connection) },
+            dismiss = ExpressiveDialogs.Action("Cancelar"),
         )
     }
 
@@ -360,7 +360,7 @@ class DeviceBindDestination : NavScreen() {
      */
     private fun checkProtocolThenConnect(connection: DeviceBindConnection, device: ScannedDevice) {
         protocolCheckRunning = true
-        Toast.makeText(this, "Checking the glasses' protocol…", Toast.LENGTH_SHORT).show()
+        Toast.makeText(this, "Verificando os óculos…", Toast.LENGTH_SHORT).show()
         lifecycleScope.launch {
             val result = try {
                 com.fersaiyan.cyanbridge.devices.GattServiceProbe.probe(this@DeviceBindDestination, device.macAddress)
@@ -393,7 +393,7 @@ class DeviceBindDestination : NavScreen() {
                     DeviceProfileStore.setAqcMode(this@DeviceBindDestination, device.macAddress, true)
                     Toast.makeText(
                         this@DeviceBindDestination,
-                        "AQC glasses (${detection?.firmware.orEmpty()}): AQC mode on, media sync over their hotspot.",
+                        "Óculos AQC (${detection?.firmware.orEmpty()}): modo AQC ligado; fotos e vídeos vêm pela rede Wi-Fi dos óculos.",
                         Toast.LENGTH_LONG,
                     ).show()
                     connectNow(connection.copy(aqcMode = true))
@@ -402,18 +402,18 @@ class DeviceBindDestination : NavScreen() {
                     val name = if (decision.aqc) "AQC" else detected.displayName()
                     ExpressiveDialogs.alert(
                         activity = activity,
-                        title = "These glasses use the $name protocol",
-                        message = "You chose ${chosen.displayName()}, but the glasses' Bluetooth services are " +
-                            "$name's" + (detection?.firmware?.let { " (firmware $it)" } ?: "") +
-                            ", so ${chosen.displayName()} commands would not reach them.",
-                        confirm = ExpressiveDialogs.Action("Connect as $name") {
+                        title = "Estes óculos usam o protocolo $name",
+                        message = "Você escolheu ${chosen.displayName()}, mas o Bluetooth dos óculos é do tipo " +
+                            name + (detection?.firmware?.let { " (firmware $it)" } ?: "") +
+                            ". Os comandos de ${chosen.displayName()} não chegariam até eles.",
+                        confirm = ExpressiveDialogs.Action("Conectar como $name") {
                             if (detected == DeviceClass.HEY_CYAN) {
                                 DeviceProfileStore.setAqcMode(this@DeviceBindDestination, device.macAddress, decision.aqc)
                             }
                             connectNow(connection.copy(deviceClass = detected, aqcMode = decision.aqc))
                         },
-                        neutral = ExpressiveDialogs.Action("Keep ${chosen.displayName()}") { connectNow(connection) },
-                        dismiss = ExpressiveDialogs.Action("Cancel"),
+                        neutral = ExpressiveDialogs.Action("Manter ${chosen.displayName()}") { connectNow(connection) },
+                        dismiss = ExpressiveDialogs.Action("Cancelar"),
                     )
                 }
                 PairingAction.ASK_UNKNOWN -> if (chosen == DeviceClass.META_RAYBAN) {
@@ -421,12 +421,12 @@ class DeviceBindDestination : NavScreen() {
                 } else {
                     ExpressiveDialogs.alert(
                         activity = activity,
-                        title = "CyanBridge does not recognise these glasses",
-                        message = "Their Bluetooth services match none of the glasses CyanBridge supports (HeyCyan, " +
-                            "AQC, EyeVue, TuneBuds, MoYoung, MYVU, MemoMind), so ${chosen.displayName()} commands will " +
-                            "most likely be ignored and media sync will not start.",
-                        confirm = ExpressiveDialogs.Action("Connect anyway") { connectNow(connection) },
-                        dismiss = ExpressiveDialogs.Action("Cancel"),
+                        title = "A Joaninha não reconhece estes óculos",
+                        message = "O Bluetooth deles não combina com nenhum dos óculos que a Joaninha conhece (HeyCyan, " +
+                            "AQC, EyeVue, TuneBuds, MoYoung, MYVU, MemoMind). Os comandos de ${chosen.displayName()} " +
+                            "provavelmente serão ignorados e as fotos não serão trazidas.",
+                        confirm = ExpressiveDialogs.Action("Conectar mesmo assim") { connectNow(connection) },
+                        dismiss = ExpressiveDialogs.Action("Cancelar"),
                     )
                 }
             }
@@ -450,7 +450,7 @@ class DeviceBindDestination : NavScreen() {
             DeviceClass.HEY_CYAN -> {
                 BleOperateManager.getInstance().connectDirectly(device.macAddress)
                 val label = if (DeviceProfileStore.isAqcMode(this, device.macAddress)) "AQC (HeyCyan protocol)" else "HeyCyan"
-                Toast.makeText(this@DeviceBindDestination, "Connecting as $label.", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@DeviceBindDestination, "Conectando como $label.", Toast.LENGTH_SHORT).show()
                 // HeyCyan connection completion is observed via BluetoothEvent;
                 // finish now to return to dashboard where AutoPair/status will follow.
                 finish()
@@ -458,19 +458,19 @@ class DeviceBindDestination : NavScreen() {
 
             DeviceClass.EYEVUE -> {
                 EyevueManager.getInstance(this).connect(device.macAddress, device.advertisedName)
-                Toast.makeText(this@DeviceBindDestination, "Connecting to EyeVue.", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@DeviceBindDestination, "Conectando aos EyeVue.", Toast.LENGTH_SHORT).show()
                 finish()
             }
 
             DeviceClass.TUNEBUDS -> {
                 TuneBudsManager.getInstance(this).connect(device.connectionAddress, device.advertisedName)
-                Toast.makeText(this@DeviceBindDestination, "Connecting to TuneBuds.", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@DeviceBindDestination, "Conectando aos TuneBuds.", Toast.LENGTH_SHORT).show()
                 finish()
             }
 
             DeviceClass.MOYOUNG_W620 -> {
                 MoyoungW620Manager.getInstance(this).connect(device.macAddress, device.advertisedName)
-                Toast.makeText(this@DeviceBindDestination, "Connecting as MoYoung / W620.", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@DeviceBindDestination, "Conectando como MoYoung / W620.", Toast.LENGTH_SHORT).show()
                 finish()
             }
 
@@ -514,12 +514,12 @@ class DeviceBindDestination : NavScreen() {
 
             DeviceClass.GENERIC_AUDIO -> {
                 saveSelectedProfile(device, DeviceClass.GENERIC_AUDIO, userOverridden = true)
-                Toast.makeText(this, "Audio device selected.", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Aparelho de áudio escolhido.", Toast.LENGTH_SHORT).show()
                 finish()
             }
 
             // Should not happen; the pairing choices only expose the classes above.
-            else -> Toast.makeText(this, "Unknown device type.", Toast.LENGTH_SHORT).show()
+            else -> Toast.makeText(this, "Tipo de aparelho desconhecido.", Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -629,14 +629,14 @@ class DeviceBindDestination : NavScreen() {
         if (!bonded) {
             ExpressiveDialogs.alert(
                 activity,
-                title = "Pair MYVU in Android first",
-                message = "The upstream MYVU client expects a Classic Bluetooth bond before opening its RFCOMM relay. " +
-                    "Pair the glasses in Android Bluetooth settings, then force-stop the official MYVU app because the glasses accept only one app connection at a time.",
-                dismiss = ExpressiveDialogs.Action("Cancel"),
-                neutral = ExpressiveDialogs.Action("Bluetooth settings") {
+                title = "Primeiro pareie os MYVU no Android",
+                message = "Pareie os óculos nas configurações de Bluetooth do Android. Depois force a parada do app MYVU oficial: " +
+                    "os óculos aceitam só um app por vez.",
+                dismiss = ExpressiveDialogs.Action("Cancelar"),
+                neutral = ExpressiveDialogs.Action("Configurações de Bluetooth") {
                     startActivity(Intent(Settings.ACTION_BLUETOOTH_SETTINGS))
                 },
-                confirm = ExpressiveDialogs.Action("Connect anyway") { startMeizuMyvuConnection(device.macAddress) },
+                confirm = ExpressiveDialogs.Action("Conectar mesmo assim") { startMeizuMyvuConnection(device.macAddress) },
             )
             return
         }
@@ -647,7 +647,7 @@ class DeviceBindDestination : NavScreen() {
         MeizuMyvuManager.getInstance(this).connect(address, this, userInitiated = true)
         Toast.makeText(
             this,
-            "Connecting to Meizu MYVU. Force-stop the official MYVU app while using CyanBridge.",
+            "Conectando aos Meizu MYVU. Force a parada do app MYVU oficial enquanto usa a Joaninha.",
             Toast.LENGTH_LONG,
         ).show()
         finish()
@@ -823,7 +823,7 @@ class DeviceBindDestination : NavScreen() {
             super.onDenied(permissions, never)
             Toast.makeText(
                 this@DeviceBindDestination,
-                "Bluetooth permission is required to find and connect to glasses",
+                "Permita o Bluetooth para encontrar e conectar os óculos",
                 Toast.LENGTH_LONG,
             ).show()
             if (never) XXPermissions.startPermissionActivity(this@DeviceBindDestination, permissions)

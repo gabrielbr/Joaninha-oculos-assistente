@@ -59,3 +59,6 @@ State: `shared/ui/theme/LargeTextMode.kt`, stored with the existing vision-assis
 
 ## v0.1.18: Modelos locais
 - `LocalModelsConfigureScreen` strings are Portuguese literals, like the rest of the Joaninha-specific UI. The remote-server card is removed from the screen (state and actions stay, unused), because `AnswerSetup` writes the same `RemoteOpenAiPrefs`.
+
+## v0.1.19: pairing in Portuguese
+- `DeviceBindDestination` dialogs and toasts are Portuguese literals. The scan screen (`DeviceBindScreen`) already used translated resources.
