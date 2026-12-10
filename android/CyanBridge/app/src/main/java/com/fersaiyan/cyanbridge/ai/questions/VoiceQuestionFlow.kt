@@ -142,7 +142,7 @@ internal class VoiceQuestionFlow(
             Toast.makeText(context, "A voice question is already active", Toast.LENGTH_SHORT).show()
             return
         }
-        foreground.begin("Listening for glasses voice question")
+        foreground.begin("Ouvindo a sua pergunta")
         // Wake up screen if locked
         foreground.wakeScreen()
 
@@ -397,7 +397,7 @@ internal class VoiceQuestionFlow(
             Log.i("AIHijack", "Spoken decision question ignored: another question is active")
             return
         }
-        foreground.begin("Listening for question")
+        foreground.begin("Ouvindo a sua pergunta")
         val provider = spokenQuestionProvider()
         val ports = AndroidSpokenQuestionPorts(
             env = env,

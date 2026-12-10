@@ -20,7 +20,9 @@ object ProductAnalyticsLifecycle {
      * glasses screen, not the Activity.
      */
     fun onGlassesScreenStarted(activity: Activity) {
+        // Joaninha: analytics sharing is off by default, so asking would collect an answer that goes nowhere.
         if (
+            AnalyticsPreferences.isSharingEnabled(activity) &&
             !AnalyticsPreferences.isAcquisitionComplete(activity) &&
             acquisitionPromptInFlight.compareAndSet(false, true)
         ) {

@@ -1,5 +1,10 @@
 # What still needs testing on the phone
 
+## v0.1.17
+- [ ] With nobody chosen, tap **Por voz**: the box is in Portuguese and **Escolher quem responde** opens the choice.
+- [ ] During a question, pull down the status bar: "Joaninha: respondendo".
+- [ ] A fresh install does not ask "What brought you to CyanBridge?".
+
 ## v0.1.16
 - [ ] **Fresh install (or clear app data):** setup shows 3 steps. On step 2 pick Gemini, paste the key, see "Pronto", tap OK: you land on the last step. Then Óculos has no yellow card.
 - [ ] On step 2 pick **Decidir depois**: Óculos shows the yellow card.

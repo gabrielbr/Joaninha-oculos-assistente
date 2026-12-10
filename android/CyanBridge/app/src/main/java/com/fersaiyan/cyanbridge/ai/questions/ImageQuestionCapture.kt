@@ -162,7 +162,7 @@ internal class ImageQuestionCapture(
             return
         }
         foreground.prepareForLockScreen()
-        foreground.begin("Capturing image from glasses")
+        foreground.begin("Tirando a foto pelos óculos")
 
         if (triggerCapture) {
             val permit = guard.acquireBackgroundGlassesCommand("AI image capture") ?: return
@@ -289,14 +289,14 @@ internal class ImageQuestionCapture(
             flow().clearPendingVoiceImageQuestion(sourceTag)
             return
         }
-        foreground.begin("Walking Aid frame for a question")
+        foreground.begin("Tirando a foto pelos óculos")
         pendingOfferSpokenQuestion = false
         flow().startParallelAudioQuestionIfEligible(offerSpokenQuestion)
         flow().onImageReadyForQuestion(copy.absolutePath, ImageQuestionSource.HIGH_QUALITY, 0L)
     }
 
     private fun captureTestPhoto(sourceTag: String, offerSpokenQuestion: Boolean) {
-        foreground.begin("Capturing test photo")
+        foreground.begin("Tirando a foto de teste")
         pendingOfferSpokenQuestion = false
         flow().startParallelAudioQuestionIfEligible(offerSpokenQuestion)
         val startedAt = System.currentTimeMillis()

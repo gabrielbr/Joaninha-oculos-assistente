@@ -11,11 +11,13 @@ import android.os.Build
 import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
-import com.fersaiyan.cyanbridge.ui.nav.AppRoute
+import com.fersaiyan.cyanbridge.MainActivity
+import com.fersaiyan.cyanbridge.R
 
 /**
  * A phone that can't run any on-device model gets no automatic free Gemini Live: a glasses question there says why,
- * and this notification offers the Pro benefits screen. A notification, not a dialog or a started screen: the question
+ * and this notification opens Joaninha, where Óculos shows the yellow card that leads to Quem responde (Joaninha has
+ * no Pro plan; the name is kept from upstream). A notification, not a dialog or a started screen: the question
  * usually comes from the glasses with the phone in a pocket, where a dialog waits unseen (and Android does not let a
  * background app open a screen). One notice, replaced on the next question, silent.
  */
@@ -33,19 +35,18 @@ object ProOfferNotice {
         }
         val manager = context.getSystemService(NotificationManager::class.java) ?: return
         manager.createNotificationChannel(
-            NotificationChannel(CHANNEL_ID, "CyanBridge Pro", NotificationManager.IMPORTANCE_LOW),
+            NotificationChannel(CHANNEL_ID, "Quem responde", NotificationManager.IMPORTANCE_LOW),
         )
         val openPro = PendingIntent.getActivity(
             context,
             NOTIFICATION_ID,
-            AppRoute.PRO_SUBSCRIPTION.intent(context).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+            Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
-        val text = "This phone can't run on-device AI. Cloud answers need CyanBridge Pro. You can still start " +
-            "Gemini Live from the Glasses screen."
+        val text = "Toque para escolher quem responde: o Gemini, com a sua chave, ou um servidor seu."
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
-            .setSmallIcon(android.R.drawable.ic_dialog_info)
-            .setContentTitle("Answers on this phone need Pro")
+            .setSmallIcon(R.drawable.ic_stat_joaninha)
+            .setContentTitle("Ninguém responde às perguntas ainda")
             .setContentText(text)
             .setStyle(NotificationCompat.BigTextStyle().bigText(text))
             .setContentIntent(openPro)

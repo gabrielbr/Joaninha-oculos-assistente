@@ -50,3 +50,9 @@ State: `shared/ui/theme/LargeTextMode.kt`, stored with the existing vision-assis
 - `OnboardingFeatureDestination` has three steps: glasses (0), answer source (1), done (2). The starter-model download, the optional-features step and the voice-enrollment step are gone from first run.
 - Step 1 calls `AnswerSetupDialogs.geminiKey` or `.server` with an `onDone` that runs when the person closes the "Pronto" message, so setup only moves on once an answer source works. On failure they stay on the step.
 - The voice profile is still in Ajustes (`VoiceEnrollmentDestination.intent`).
+
+## v0.1.17: Portuguese everywhere
+- `AssistantSetupDestination.PRO_SUBSCRIPTION` is replaced by `ANSWER_SETUP`, which opens `AnswerSetupDialogs.open`. Nobody chosen, an unsupported phone or a lapsed Pro route all lead there; download progress and failures still open Modelos locais.
+- `ProOfferNotice` keeps its name but opens `MainActivity` with Portuguese text.
+- `SpokenPhrases` covers the microphone-busy and background-blocked lines.
+- The acquisition survey only shows when analytics sharing is on (off by default).

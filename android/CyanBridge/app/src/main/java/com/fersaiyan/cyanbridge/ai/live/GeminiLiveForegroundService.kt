@@ -55,7 +55,7 @@ class GeminiLiveForegroundService : Service(), GeminiLiveClient.Listener {
     private var startedAtMs = 0L
     private var isListening = false
     private var visionStatus = "Glasses vision: waiting"
-    private var currentDetail = "Connecting to Gemini Live"
+    private var currentDetail = "Conectando ao Gemini ao vivo"
     private val questionTurns = LiveQuestionTurnQueue()
     /** One sender in arrival order, so an image and its prompt never interleave with the next question. */
     private val questionTurnDispatcher = Dispatchers.IO.limitedParallelism(1)
@@ -167,7 +167,7 @@ class GeminiLiveForegroundService : Service(), GeminiLiveClient.Listener {
                 // Reset per-session flags
                 terminalAnnouncementIssued = false
                 isListening = false
-                currentDetail = if (intent.getBooleanExtra(EXTRA_USE_RELAY, false)) "Connecting to CyanBridge Live relay" else "Connecting to Gemini Live"
+                currentDetail = "Conectando ao Gemini ao vivo"
                 updateNotification()
                 client?.start(language, imagePrompt)
                 Log.i(TAG, "Live service started language=$language initialImage=${turn.hasImage} useRelay=${intent.getBooleanExtra(EXTRA_USE_RELAY, false)}")
@@ -278,7 +278,7 @@ class GeminiLiveForegroundService : Service(), GeminiLiveClient.Listener {
 
         val notification = NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_stat_joaninha)
-            .setContentTitle("Gemini Live • CyanBridge")
+            .setContentTitle("Gemini ao vivo • Joaninha")
             .setContentText(contentText)
             .setStyle(NotificationCompat.BigTextStyle().bigText(contentText + if (isListening) "\nMicrophone: on  $visionStatus" else "\nMicrophone: off"))
             .setContentIntent(openIntent)
@@ -364,17 +364,17 @@ class GeminiLiveForegroundService : Service(), GeminiLiveClient.Listener {
                     if (sessionClient.sendImage(image)) {
                         visionController?.onManualImageSent()
                         visionStatus = "Glasses vision: manual AI-photo queued"
-                        currentDetail = "Image queued for Gemini Live"
+                        currentDetail = "Foto enviada ao Gemini"
                     } else {
                         visionStatus = "Glasses vision: image was not queued"
-                        currentDetail = "Live connection is not ready for an image"
+                        currentDetail = "A conversa ainda não está pronta para fotos"
                     }
                     if (client === sessionClient && isListening) updateNotification()
                 }.onFailure { error ->
                     captureError = error
                     Log.w(TAG, "Hardware image capture failed", error)
                     if (client === sessionClient && isListening) {
-                        currentDetail = error.message ?: "Glasses image capture failed"
+                        currentDetail = error.message ?: "Não consegui tirar a foto pelos óculos"
                         updateNotification()
                     }
                 }
@@ -422,12 +422,12 @@ class GeminiLiveForegroundService : Service(), GeminiLiveClient.Listener {
     }
 
     override fun onInterrupted() {
-        currentDetail = "Gemini was interrupted. Listening for you."
+        currentDetail = "Gemini interrompido. Pode falar."
         updateNotification()
     }
 
     override fun onNetworkChanged(available: Boolean) {
-        currentDetail = if (available) "Network: connected" else "Network: lost, reconnecting"
+        currentDetail = if (available) "Internet conectada" else "Sem internet, tentando de novo"
         updateNotification()
     }
 

@@ -483,7 +483,7 @@ internal class QuestionMicrophone(
         const val SESSION_OWNER = "AudioQuestionRecorder"
         const val MICROPHONE_BUSY = "The microphone is busy; please ask again"
         const val BACKGROUND_MICROPHONE_BLOCKED =
-            "Android blocked the microphone while CyanBridge was in the background. Open CyanBridge and ask again."
+            "Android blocked the microphone while Joaninha was in the background. Open Joaninha and ask again."
 
         /**
          * The question's own timing: up to 3 s for the glasses' communication device (or a legacy SCO

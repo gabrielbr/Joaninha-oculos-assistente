@@ -6,6 +6,7 @@ import androidx.appcompat.app.AppCompatActivity
 import com.fersaiyan.cyanbridge.ai.image.ExternalAssistantAutomationInspector
 import com.fersaiyan.cyanbridge.ai.image.ExternalAssistantAutomationPolicy
 import com.fersaiyan.cyanbridge.ai.router.AssistantSetupDestination
+import com.fersaiyan.cyanbridge.ai.setup.AnswerSetupDialogs
 import com.fersaiyan.cyanbridge.ai.router.AssistantTestKind
 import com.fersaiyan.cyanbridge.ai.router.AssistantTestReadiness
 import com.fersaiyan.cyanbridge.shared.ai.GlassesAssistantRoute
@@ -23,13 +24,13 @@ internal class AssistantSetupGate(
                 activity = activity,
                 title = issue.title,
                 message = issue.message,
-                dismiss = ExpressiveDialogs.Action("Not now"),
+                dismiss = ExpressiveDialogs.Action("Agora não"),
                 confirm = ExpressiveDialogs.Action(issue.actionLabel) {
-                    val destination = when (issue.destination) {
-                        AssistantSetupDestination.LOCAL_MODELS -> AppRoute.LOCAL_MODELS
-                        AssistantSetupDestination.PRO_SUBSCRIPTION -> AppRoute.PRO_SUBSCRIPTION
+                    when (issue.destination) {
+                        AssistantSetupDestination.LOCAL_MODELS -> activity.startActivity(AppRoute.LOCAL_MODELS.intent(activity))
+                        AssistantSetupDestination.ANSWER_SETUP ->
+                            activity.window.decorView.post { AnswerSetupDialogs.open(activity) {} }
                     }
-                    activity.startActivity(destination.intent(activity))
                 },
             )
             return true
@@ -39,10 +40,10 @@ internal class AssistantSetupGate(
             if (reason != null) {
                 ExpressiveDialogs.alert(
                     activity = activity,
-                    title = "Tasker setup required",
+                    title = "Falta configurar o Tasker",
                     message = reason,
-                    dismiss = ExpressiveDialogs.Action("Not now"),
-                    confirm = ExpressiveDialogs.Action("Open setup") {
+                    dismiss = ExpressiveDialogs.Action("Agora não"),
+                    confirm = ExpressiveDialogs.Action("Abrir configuração") {
                         activity.startActivity(AppRoute.EXTERNAL_ASSISTANT_SETUP.intent(activity))
                     },
                 )

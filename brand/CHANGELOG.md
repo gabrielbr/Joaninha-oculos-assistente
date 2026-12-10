@@ -1,6 +1,14 @@
 # Changelog
 
 ## Unreleased
+- App v0.1.17: **Portuguese everywhere you look or listen, and no more Pro.**
+  - Tapping **Por voz** or **Com foto** before anyone answers now says "Ninguém responde às perguntas ainda" with **Escolher quem responde**, which opens the same choice as Ajustes. Before, an English box sent you to Local Models or to "View Pro plans". Every message in that box is now in Portuguese.
+  - The phone's status bar during a question says "Joaninha: respondendo" and what is happening ("Ouvindo a sua pergunta", "Tirando a foto pelos óculos") instead of "CyanBridge AI question".
+  - The notification "Answers on this phone need Pro" is now "Ninguém responde às perguntas ainda", and it opens Joaninha instead of a Pro page.
+  - Gemini ao vivo's notification is in Portuguese and says Joaninha.
+  - A busy or blocked microphone is said in Portuguese through the glasses.
+  - The English "What brought you to CyanBridge?" question no longer appears: Joaninha shares no usage data, so the answer went nowhere.
+  - Audit: [audits/2026-12-10-v0.1.17-portuguese.md](audits/2026-12-10-v0.1.17-portuguese.md).
 - App v0.1.16: **setup asks who answers.**
   - First-run setup is three steps instead of five: connect the glasses, **Quem responde às suas perguntas?**, and **Pronto**.
   - The second step offers **Gemini, com a sua chave**, **Outro servidor** or **Decidir depois**. Gemini and Outro servidor open the same boxes as Ajustes, Quem responde; setup moves on once it works. Before, this step downloaded a phone model nobody had asked for.

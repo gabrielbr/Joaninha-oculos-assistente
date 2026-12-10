@@ -20,7 +20,8 @@ enum class AssistantTestKind {
 
 enum class AssistantSetupDestination {
     LOCAL_MODELS,
-    PRO_SUBSCRIPTION,
+    /** Ajustes, Quem responde: Gemini, another server or the phone's models. */
+    ANSWER_SETUP,
 }
 
 data class AssistantSetupIssue(
@@ -42,6 +43,9 @@ data class AssistantSetupIssue(
 }
 
 object AssistantTestReadiness {
+    const val ANSWER_ACTION = "Escolher quem responde"
+    const val LOCAL_ACTION = "Abrir Modelos locais"
+
     /** Fast metadata-only preflight. Model loading and warmup remain first-use operations. */
     fun blockingIssue(
         context: Context,
@@ -74,10 +78,10 @@ object AssistantTestReadiness {
         }
         if (settings.modelRuntime != LocalModelRuntime.LITERT) {
             return AssistantSetupIssue(
-                title = "Configure local image AI",
-                message = "AI image questions require Local Runtime = LiteRT. Open Local Models and change the selected model's runtime.",
-                actionLabel = "Open Local Models",
-                destination = AssistantSetupDestination.LOCAL_MODELS,
+                title = "Este modelo não lê fotos",
+                message = "O modelo escolhido neste celular responde só por voz. Para perguntas com foto, escolha o Gemini ou um servidor seu em Quem responde.",
+                actionLabel = ANSWER_ACTION,
+                destination = AssistantSetupDestination.ANSWER_SETUP,
                 noPhotoModel = true,
             )
         }
@@ -85,10 +89,10 @@ object AssistantTestReadiness {
             .lowercase(Locale.US)
         if (!modelHint.contains("gemma")) {
             return AssistantSetupIssue(
-                title = "Select an image-capable model",
-                message = "Choose a Gemma LiteRT model for local AI image questions. Other local models can still answer voice questions.",
-                actionLabel = "Open Local Models",
-                destination = AssistantSetupDestination.LOCAL_MODELS,
+                title = "Este modelo não lê fotos",
+                message = "O modelo escolhido neste celular responde só por voz. Para perguntas com foto, escolha um modelo Gemma em Modelos locais, ou o Gemini em Quem responde.",
+                actionLabel = ANSWER_ACTION,
+                destination = AssistantSetupDestination.ANSWER_SETUP,
                 noPhotoModel = true,
             )
         }
@@ -98,40 +102,39 @@ object AssistantTestReadiness {
     private fun readinessIssue(readiness: LocalModelReadiness): AssistantSetupIssue? = when (readiness) {
         LocalModelReadiness.Ready -> null
         LocalModelReadiness.NotSelected -> AssistantSetupIssue(
-            title = "Set up Local Models",
-            message = "Download or import a local model and select it before testing AI questions. The model is loaded only when you start a question, not during this check.",
-            actionLabel = "Open Local Models",
-            destination = AssistantSetupDestination.LOCAL_MODELS,
+            title = "Ninguém responde às perguntas ainda",
+            message = "Escolha quem responde: o Gemini, com a sua chave, ou um servidor seu. Leva um minuto.",
+            actionLabel = ANSWER_ACTION,
+            destination = AssistantSetupDestination.ANSWER_SETUP,
             readiness = readiness,
         )
         is LocalModelReadiness.Downloading -> AssistantSetupIssue(
-            title = "Local model downloading",
-            message = "Your local AI model is still downloading" +
-                (readiness.percent?.let { " ($it%)" } ?: "") + ". Questions work once it is ready; try again in a few minutes.",
-            actionLabel = "Open Local Models",
+            title = "O modelo ainda está baixando",
+            message = "O modelo deste celular ainda está baixando" +
+                (readiness.percent?.let { " ($it%)" } ?: "") + ". As perguntas funcionam quando terminar. Tente de novo em alguns minutos.",
+            actionLabel = LOCAL_ACTION,
             destination = AssistantSetupDestination.LOCAL_MODELS,
             readiness = readiness,
         )
         LocalModelReadiness.Verifying, LocalModelReadiness.Preparing -> AssistantSetupIssue(
-            title = "Local model almost ready",
-            message = "Your local AI model is being checked and prepared for this phone. Try again in a minute or two.",
-            actionLabel = "Open Local Models",
+            title = "O modelo está quase pronto",
+            message = "O modelo deste celular está sendo preparado. Tente de novo em um ou dois minutos.",
+            actionLabel = LOCAL_ACTION,
             destination = AssistantSetupDestination.LOCAL_MODELS,
             readiness = readiness,
         )
         is LocalModelReadiness.Failed -> AssistantSetupIssue(
-            title = "Local model download didn't finish",
-            message = "The local AI model download didn't finish (${readiness.reason}). Open Local Models to download it again.",
-            actionLabel = "Open Local Models",
+            title = "O download do modelo não terminou",
+            message = "O modelo deste celular não terminou de baixar (${readiness.reason}). Baixe de novo em Modelos locais, ou escolha o Gemini em Quem responde.",
+            actionLabel = LOCAL_ACTION,
             destination = AssistantSetupDestination.LOCAL_MODELS,
             readiness = readiness,
         )
         LocalModelReadiness.Unsupported -> AssistantSetupIssue(
-            title = "On-device AI not available",
-            message = "This phone can't run on-device AI models. Cloud answers need CyanBridge Pro. " +
-                "You can still start Gemini Live from the Glasses screen.",
-            actionLabel = "View Pro plans",
-            destination = AssistantSetupDestination.PRO_SUBSCRIPTION,
+            title = "Este celular não roda modelos próprios",
+            message = "Escolha quem responde: o Gemini, com a sua chave, ou um servidor seu.",
+            actionLabel = ANSWER_ACTION,
+            destination = AssistantSetupDestination.ANSWER_SETUP,
             readiness = readiness,
         )
     }
@@ -143,10 +146,10 @@ object AssistantTestReadiness {
     private fun proIssue(context: Context): AssistantSetupIssue? {
         if (ProSubscriptionVerifier.localStatus(context).active) return null
         return AssistantSetupIssue(
-            title = "Pro subscription required",
-            message = "The selected Pro provider has no active subscription. Choose Local Models instead or activate a Pro plan.",
-            actionLabel = "View Pro plans",
-            destination = AssistantSetupDestination.PRO_SUBSCRIPTION,
+            title = "Ninguém responde às perguntas ainda",
+            message = "A opção escolhida não está disponível. Escolha quem responde: o Gemini, com a sua chave, ou um servidor seu.",
+            actionLabel = ANSWER_ACTION,
+            destination = AssistantSetupDestination.ANSWER_SETUP,
         )
     }
 }

@@ -59,7 +59,7 @@ class AiQuestionForegroundService : Service() {
             .apply { setReferenceCounted(false) }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             getSystemService(NotificationManager::class.java).createNotificationChannel(
-                NotificationChannel(CHANNEL_ID, "AI questions", NotificationManager.IMPORTANCE_LOW),
+                NotificationChannel(CHANNEL_ID, "Perguntas", NotificationManager.IMPORTANCE_LOW),
             )
         }
     }
@@ -75,7 +75,7 @@ class AiQuestionForegroundService : Service() {
             return START_NOT_STICKY
         }
 
-        val status = intent.getStringExtra(EXTRA_STATUS).orEmpty().ifBlank { "Processing glasses question" }
+        val status = intent.getStringExtra(EXTRA_STATUS).orEmpty().ifBlank { "Respondendo a pergunta dos óculos" }
         startForegroundSafely(status)
         if (startHandled()) {
             // The question ended before the service started: it may stop only now it is in the foreground.
@@ -162,7 +162,7 @@ class AiQuestionForegroundService : Service() {
         )
         val notification = NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_stat_joaninha)
-            .setContentTitle("CyanBridge AI question")
+            .setContentTitle("Joaninha: respondendo")
             .setContentText(status)
             .setContentIntent(openApp)
             .setCategory(NotificationCompat.CATEGORY_SERVICE)

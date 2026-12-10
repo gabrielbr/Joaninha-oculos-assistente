@@ -22,6 +22,10 @@ object SpokenPhrases {
         "I couldn't search the web: there's no internet connection." to "Não consegui pesquisar: o celular está sem internet.",
         "Connect to HeyCyan over Bluetooth first." to "Primeiro conecte os óculos pelo Bluetooth.",
         "No response received. Denied." to "Não ouvi resposta. Recusado.",
+        "The microphone is busy; please ask again" to "O microfone está ocupado. Pergunte de novo.",
+        "The microphone is busy; try again" to "O microfone está ocupado. Pergunte de novo.",
+        "Android blocked the microphone while Joaninha was in the background. Open Joaninha and ask again." to
+            "O Android bloqueou o microfone com a Joaninha fechada. Abra a Joaninha e pergunte de novo.",
     )
 
     /** Shown and spoken when a question comes in but nobody was chosen to answer it. */

@@ -440,7 +440,7 @@ internal class ImageQuestionFlow(
             imageQueryInProgress.set(false)
             return false
         }
-        foreground.begin("Analyzing glasses image")
+        foreground.begin("Olhando a foto dos óculos")
         foreground.armLocalModelLoadCue()
         lastImageQueryAtMs = now
         return true

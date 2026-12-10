@@ -54,7 +54,7 @@ class LocalAgentApprovalVoiceSession(
     }
 
     suspend fun askAndListen(prompt: String, timeoutMs: Long = DEFAULT_LISTEN_TIMEOUT_MS): String? {
-        AiQuestionForegroundService.start(appContext, "Waiting for spoken Local Agent approval")
+        AiQuestionForegroundService.start(appContext, "Esperando a sua confirmação por voz")
         return try {
             LocalAgentPrefs.setLastApprovalVoicePrompt(appContext, prompt)
             // Preserve the last received answer while speaking a clarification.

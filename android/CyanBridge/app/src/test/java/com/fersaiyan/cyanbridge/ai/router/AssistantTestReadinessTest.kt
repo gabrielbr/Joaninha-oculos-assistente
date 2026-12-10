@@ -36,15 +36,16 @@ class AssistantTestReadinessTest {
     }
 
     @Test
-    fun localVoiceWithoutModelOpensLocalModelSetup() {
+    fun localVoiceWithoutModelOpensAnswerSetup() {
         val issue = AssistantTestReadiness.blockingIssue(
             context,
             GlassesAssistantRoute.LOCAL,
             AssistantTestKind.VOICE,
         )
 
-        assertEquals(AssistantSetupDestination.LOCAL_MODELS, issue?.destination)
-        assertEquals("Open Local Models", issue?.actionLabel)
+        // Nobody answers yet: the same place as the yellow card on Óculos, Quem responde.
+        assertEquals(AssistantSetupDestination.ANSWER_SETUP, issue?.destination)
+        assertEquals("Escolher quem responde", issue?.actionLabel)
     }
 
     @Test
