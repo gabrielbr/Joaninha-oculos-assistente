@@ -1,5 +1,7 @@
 package com.fersaiyan.cyanbridge.shared.ui.theme
 
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ColorScheme
@@ -263,7 +265,12 @@ fun CyanBridgeExpressiveTheme(
     content: @Composable () -> Unit,
 ) {
     val reduceMotion = rememberSystemReducedMotion()
-    CompositionLocalProvider(LocalReducedMotion provides reduceMotion) {
+    // Large type scales on top of the phone's own font size, so it adds to the system setting.
+    val density = LocalDensity.current
+    val scaledDensity = if (LargeTextMode.enabled) {
+        Density(density.density, density.fontScale * LargeTextMode.FONT_SCALE)
+    } else density
+    CompositionLocalProvider(LocalReducedMotion provides reduceMotion, LocalDensity provides scaledDensity) {
         MaterialExpressiveTheme(
             colorScheme = colorScheme,
             motionScheme = cyanBridgeMotionScheme(reduceMotion),

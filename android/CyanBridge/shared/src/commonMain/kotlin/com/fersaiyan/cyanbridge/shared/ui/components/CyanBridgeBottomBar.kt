@@ -1,5 +1,6 @@
 package com.fersaiyan.cyanbridge.shared.ui.components
 
+import com.fersaiyan.cyanbridge.shared.ui.theme.LargeTextMode
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ShortNavigationBar
 import androidx.compose.material3.ShortNavigationBarItem
@@ -17,17 +18,13 @@ import com.fersaiyan.cyanbridge.shared.ui.localizedDestinationLabel
  * its colors no longer change between tabs. Items keep the tab role and the visible label, which
  * TalkBack and VoiceOver read; icons are decorative.
  */
-/** Tabs left out of the family bar; they stay reachable from Configurações. */
-val FAMILY_HIDDEN_TABS: Set<AppDestination> = setOf(AppDestination.CHATS, AppDestination.PLUGINS)
-
 @Composable
 fun CyanBridgeBottomBar(
     selected: AppDestination,
     onSelect: (AppDestination) -> Unit,
     modifier: Modifier = Modifier,
-    // Tabs the host does not offer. Joaninha keeps Óculos, Mídia and Configurações; Chats and
-    // Plugins open from rows in Configurações.
-    hiddenDestinations: Set<AppDestination> = FAMILY_HIDDEN_TABS,
+    // Tabs the host does not offer (iOS hides Plugins).
+    hiddenDestinations: Set<AppDestination> = emptySet(),
 ) {
     val colors = ShortNavigationBarItemDefaults.colors(
         selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -40,7 +37,9 @@ fun CyanBridgeBottomBar(
         modifier = modifier,
         containerColor = MaterialTheme.colorScheme.surfaceContainer,
     ) {
-        AppDestination.entries.filterNot { it in hiddenDestinations }.forEach { destination ->
+        // Large type and simple screens: four tabs, without Plugins.
+        val hidden = if (LargeTextMode.enabled) hiddenDestinations + AppDestination.PLUGINS else hiddenDestinations
+        AppDestination.entries.filterNot { it in hidden }.forEach { destination ->
             val isSelected = destination == selected
             ShortNavigationBarItem(
                 selected = isSelected,

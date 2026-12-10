@@ -1,0 +1,37 @@
+# The v0.1.13 rebuild
+
+_Shipped in v0.1.13. Audit: [../audits/2026-12-09-v0.1.13-original-ui.md](../audits/2026-12-09-v0.1.13-original-ui.md)._
+
+## Why
+Tested on the phone, v0.1.12 felt broken: questions got no answer, and the screens were confusing. Rather than patch the simplified app further, the app starts again from upstream CyanBridge 2.6.0 (commit `38195394`), the version this project forked.
+
+## What was kept
+- The brand: name, colours (`theme/JoaninhaColors.kt`), icon, splash, notification icon, and everything in `brand/`.
+- Plumbing: self-update from GitHub releases, analytics off, the release and signing-check workflows.
+- The Gemini fix: Gemini's thinking no longer uses up `max_tokens` (`shared/ai/OpenAiCompatible.kt`).
+- The OpenAI-compatible server option, moved from the old setup into Ajustes (`ai/setup/AnswerSetup.kt`, `AnswerSetupDialogs.kt`).
+
+## What was removed
+Her simplified home, Meus remédios, Contas, the PIN-protected Família area and the 8-step family setup. Their docs (meus-remedios.md, contas.md, family-app.md, flows/) describe v0.1.12 and earlier; the code is at the tag `v0.1.12+13`.
+
+## Who it is for now
+An adult who uses the glasses, with an option for low vision: **Letras grandes e telas simples**.
+
+## Quem responde (Ajustes)
+The first card in Ajustes. It shows who answers and whether that is ready.
+- **Escolher quem responde** (red, when nothing is ready) or **Trocar**: Gemini with your Google key, another OpenAI-compatible server (address, optional key, then a model from the server's list; one that reads photos is pre-picked), or models on the phone.
+- **Testar a resposta** sends "Responda apenas: Tudo certo." and shows the reply or the error.
+- **Escolher o modelo** appears when a server or Gemini is in use.
+- Models on the phone count as not ready until one is downloaded (Plugins, Local Agent).
+
+## Letras grandes e telas simples
+State: `shared/ui/theme/LargeTextMode.kt`, stored with the existing vision-assistance choice (on the device only, never synced).
+- Asked once at the first run to everyone (`VisionAssistancePreferences.shouldOfferLargeText`). With a screen reader on, "Sim" is pre-selected. iOS keeps the screen-reader-only offer.
+- When on, the theme multiplies the phone's font scale by 1.3, the bottom bar hides Plugins, Óculos hides the advanced controls, and Ajustes shows only Quem responde, Aparência, Idioma, Acessibilidade and Suporte.
+- Turn it off in Ajustes, Acessibilidade.
+
+## Óculos
+- No ASCII drawing in the status card.
+- The class chip only when the glasses report a class.
+- Connection: **Examinar** (red) and **Reconectar** while disconnected; a neutral **Desconectar** when connected.
+- Section titles in ink, not red; selected options in the brown secondary colour.

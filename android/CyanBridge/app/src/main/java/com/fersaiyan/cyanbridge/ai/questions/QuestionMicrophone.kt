@@ -201,7 +201,6 @@ internal class QuestionMicrophone(
                 // screen of the app is visible; it is normally up by now. SDK streams do not.
                 val foreground = if (stream == null) AiQuestionForegroundService.awaitMicrophoneAccess() else null
                 if (foreground != null) Log.i("ImageQuestionAudio", "Question foreground microphone=$foreground")
-                com.fersaiyan.cyanbridge.simple.JoaninhaActivity.listening()
                 audioFile = try {
                     AudioQuestionRecorder(appContext).record(session, timeoutMs, joined.inputDevice, stream)
                 } catch (silenced: MicrophoneSilencedException) {
@@ -210,8 +209,6 @@ internal class QuestionMicrophone(
                     // Without a question service (an image follow-up after the answer) it stays "not heard".
                     if (foreground == MicrophoneAccess.NOT_STARTED) null else error(BACKGROUND_MICROPHONE_BLOCKED)
                 }
-                if (audioFile != null) com.fersaiyan.cyanbridge.simple.JoaninhaActivity.thinking()
-                else com.fersaiyan.cyanbridge.simple.JoaninhaActivity.idle()
                 if (audioFile != null && releaseRouteInBackground()) {
                     // The closing beep and leaving the headset (SCO) route (~0.5 s, it blocks its thread) run in
                     // the background while the question goes on (recorder already closed: the beep cannot be

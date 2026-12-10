@@ -150,7 +150,7 @@ private fun QuestionPhotoSource.captureNative(
             withContext(Dispatchers.Main) {
                 requests.clearPendingQuestion(sourceTag)
                 requests.finishForegroundWork()
-                com.fersaiyan.cyanbridge.simple.QuietToast.makeText(context, failureMessage(error), Toast.LENGTH_LONG).show()
+                Toast.makeText(context, failureMessage(error), Toast.LENGTH_LONG).show()
             }
         } finally {
             transferDone()
@@ -168,7 +168,7 @@ internal class EyevueQuestionPhoto(private val manager: () -> EyevueManager) : Q
         val manager = manager()
         if (!manager.isConnected()) {
             requests.clearPendingQuestion(sourceTag)
-            com.fersaiyan.cyanbridge.simple.QuietToast.makeText(requests.context, "Connect Eyevue glasses first.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(requests.context, "Connect Eyevue glasses first.", Toast.LENGTH_SHORT).show()
             return
         }
         captureNative(
@@ -210,7 +210,7 @@ internal class TuneBudsQuestionPhoto(
         val manager = manager()
         if (!manager.isConnected()) {
             requests.clearPendingQuestion(sourceTag)
-            com.fersaiyan.cyanbridge.simple.QuietToast.makeText(requests.context, "Connect TuneBuds glasses first.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(requests.context, "Connect TuneBuds glasses first.", Toast.LENGTH_SHORT).show()
             return
         }
         captureNative(
@@ -233,7 +233,7 @@ internal class TuneBudsQuestionPhoto(
         val context = requests.context
         if (!manager.isConnected()) {
             requests.clearPendingQuestion(sourceTag)
-            com.fersaiyan.cyanbridge.simple.QuietToast.makeText(context, "Connect TuneBuds glasses first.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, "Connect TuneBuds glasses first.", Toast.LENGTH_SHORT).show()
             return
         }
         if (!busy.compareAndSet(false, true)) {
@@ -312,7 +312,7 @@ internal class TuneBudsQuestionPhoto(
                 withContext(Dispatchers.Main) {
                     requests.clearPendingQuestion(sourceTag)
                     requests.finishForegroundWork()
-                    com.fersaiyan.cyanbridge.simple.QuietToast.makeText(
+                    Toast.makeText(
                         context,
                         error.message ?: "TuneBuds high-resolution capture failed",
                         Toast.LENGTH_LONG,
@@ -340,7 +340,7 @@ internal class MentraQuestionPhoto(context: Context) : QuestionPhotoSource {
         val context = requests.context
         if (MentraLiveManager.instanceOrNull()?.ready != true) {
             requests.clearPendingQuestion(sourceTag)
-            com.fersaiyan.cyanbridge.simple.QuietToast.makeText(context, R.string.mentra_not_ready, Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, R.string.mentra_not_ready, Toast.LENGTH_SHORT).show()
             return
         }
         captureNative(

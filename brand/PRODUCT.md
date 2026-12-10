@@ -2,6 +2,8 @@
 
 _For apps and websites (Stage 1). Agents and the impeccable skill read this as the product context._
 
+> **Since v0.1.13** the app is the original CyanBridge with the Joaninha brand, for an adult who uses the glasses, with an optional **Letras grandes e telas simples** mode for low vision ([docs/rebuild.md](docs/rebuild.md)). The simplified home, Meus remédios and Contas described below were removed; the rules under "must never do" still hold.
+
 - **Who uses it:** one older adult in Brazil with low vision. She can't read small print or see details; she hears well. A family caregiver sets the app up and changes settings behind a PIN.
 - **The job they hire it for:** *When I can't see something clearly (a medicine box, a bill, a letter, the room), I want to ask out loud and hear a short answer, so I can manage on my own.* Also: know which medicine to take and whether she already took it; read a bill and copy its Pix or boleto code for her bank app; hand off to Gemini on her phone (WhatsApp, calls).
 - **Where and how:** at home, mostly; phone held in one hand or lying on a table; glasses on. Often she won't look at the screen at all: the glasses' button and speech carry most of it. When she does look, it's at arm's length with poor vision. Short, frequent uses through the day.

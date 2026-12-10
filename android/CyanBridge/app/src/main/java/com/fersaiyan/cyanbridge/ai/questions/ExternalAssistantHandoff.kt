@@ -69,13 +69,9 @@ internal class ExternalAssistantHandoff(
 
         val capability = ExternalAssistantAutomationInspector.inspect(context)
         val msg = ExternalAssistantAutomationPolicy.imageBlockingReason(capability) ?: return false
-        if (com.fersaiyan.cyanbridge.simple.SimpleModeGate.hidesFamilyScreens(context)) {
-            com.fersaiyan.cyanbridge.simple.SimpleModeGate.sayNotReady(context)
-            return true
-        }
         val activity = env.host?.activity
         if (capability.phoneLocked || activity == null) {
-            com.fersaiyan.cyanbridge.simple.QuietToast.makeText(context, msg, Toast.LENGTH_LONG).show()
+            Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
             speaker.speak(msg)
             return true
         }
@@ -138,7 +134,7 @@ internal class ExternalAssistantHandoff(
             val capability = ExternalAssistantAutomationInspector.inspect(context)
             val blockingReason = ExternalAssistantAutomationPolicy.voiceBlockingReason(capability)
             if (blockingReason != null) {
-                com.fersaiyan.cyanbridge.simple.QuietToast.makeText(context, blockingReason, Toast.LENGTH_LONG).show()
+                Toast.makeText(context, blockingReason, Toast.LENGTH_LONG).show()
                 speaker.speak(blockingReason)
                 return@launch
             }
@@ -165,7 +161,7 @@ internal class ExternalAssistantHandoff(
         } catch (e: Exception) {
             Log.e("AIHijack", "Failed to trigger phone assistant: ${e.message}")
             env.runOnUiThread {
-                com.fersaiyan.cyanbridge.simple.QuietToast.makeText(context, "No phone assistant is configured", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, "No phone assistant is configured", Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -238,21 +234,21 @@ internal class ExternalAssistantHandoff(
         val context = context
         val capability = ExternalAssistantAutomationInspector.inspect(context)
         ExternalAssistantAutomationPolicy.imageBlockingReason(capability)?.let { reason ->
-            com.fersaiyan.cyanbridge.simple.QuietToast.makeText(context, reason, Toast.LENGTH_LONG).show()
+            Toast.makeText(context, reason, Toast.LENGTH_LONG).show()
             speaker.speak(reason)
             return
         }
         val stagedFile = stageImageForShare(File(imagePath))
         if (stagedFile == null) {
             Log.e("ImageQuestion", "External handoff image is unavailable: $imagePath")
-            com.fersaiyan.cyanbridge.simple.QuietToast.makeText(context, "The image file is unavailable for the phone assistant.", Toast.LENGTH_LONG).show()
+            Toast.makeText(context, "The image file is unavailable for the phone assistant.", Toast.LENGTH_LONG).show()
             return
         }
         val imageUri = runCatching {
             FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", stagedFile)
         }.getOrElse { error ->
             Log.e("ImageQuestion", "Could not create image content URI", error)
-            com.fersaiyan.cyanbridge.simple.QuietToast.makeText(context, "Could not share the image with the phone assistant.", Toast.LENGTH_LONG).show()
+            Toast.makeText(context, "Could not share the image with the phone assistant.", Toast.LENGTH_LONG).show()
             return
         }
         val question = ImageQuestionPromptResolver.resolve(
@@ -309,7 +305,7 @@ internal class ExternalAssistantHandoff(
             assistantMode = selectedImageAutomationTarget().label,
         )
 
-        com.fersaiyan.cyanbridge.simple.QuietToast.makeText(
+        Toast.makeText(
             context,
             "Using Tasker AutoInput fallback for ${capability.target.label}.",
             Toast.LENGTH_LONG,
@@ -324,7 +320,7 @@ internal class ExternalAssistantHandoff(
             ExternalImageAutomationStage.ANSWER_READY -> {
                 if (session.followUpPromptShown || activity.isFinishing || activity.isDestroyed) return
                 ExternalImageAutomationStore.markFollowUpPromptShown(activity)
-                com.fersaiyan.cyanbridge.simple.QuietToast.makeText(
+                Toast.makeText(
                     activity,
                     "${selectedImageAutomationTarget().label} owns response playback.",
                     Toast.LENGTH_SHORT,
@@ -333,7 +329,7 @@ internal class ExternalAssistantHandoff(
 
             ExternalImageAutomationStage.FAILED -> {
                 session.state.error?.takeIf { it.isNotBlank() }?.let { error ->
-                    com.fersaiyan.cyanbridge.simple.QuietToast.makeText(activity, "Assistant automation failed: $error", Toast.LENGTH_LONG).show()
+                    Toast.makeText(activity, "Assistant automation failed: $error", Toast.LENGTH_LONG).show()
                 }
             }
 

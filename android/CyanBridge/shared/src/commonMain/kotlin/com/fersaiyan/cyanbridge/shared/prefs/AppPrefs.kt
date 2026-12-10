@@ -244,21 +244,10 @@ object AppPrefs {
         val projectName = optionalString("project_name")
     }
 
-    /**
-     * Joaninha simple mode: the big-button home she sees. The full app sits behind the family PIN.
-     * The PIN is a light gate against accidental taps, not a secret, so the file is not encrypted.
-     */
-    object Simple : PrefsFile("joaninha_simple") {
-        val enabled = boolean("enabled", true)
-        val caregiverPin = string("caregiver_pin", "")
-        /** Speech rate for every spoken answer and phrase; 1.0 is the engine's normal speed. */
-        val speechRate = float("speech_rate", 0.85f)
-    }
-
     val files: List<PrefsFile> = listOf(
         Main, IosOnboarding, Appearance, ChatAppearance, SharedChatAppearance, NoteTags, SharedSettings,
         Analytics, DeviceProfile, VersionCheck, GlassesCatalog, GlassesCensus, RelayServer, MetaPermissionRequests, SettingsSections,
-        LocalModelsSections, MetaRegistration, Accessibility, MentraSdkDevice, Simple,
+        LocalModelsSections, MetaRegistration, Accessibility, MentraSdkDevice,
     )
 }
 

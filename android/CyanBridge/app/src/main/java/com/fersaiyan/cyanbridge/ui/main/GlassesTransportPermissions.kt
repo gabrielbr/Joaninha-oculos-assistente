@@ -26,7 +26,7 @@ internal class GlassesTransportPermissions(host: MainScreenHost) : MainScreenCon
                 if (all) {
                     onGranted()
                 } else {
-                    com.fersaiyan.cyanbridge.simple.QuietToast.makeText(
+                    Toast.makeText(
                         activity,
                         "Bluetooth permission is required for $feature",
                         Toast.LENGTH_LONG,
@@ -36,7 +36,7 @@ internal class GlassesTransportPermissions(host: MainScreenHost) : MainScreenCon
 
             override fun onDenied(permissions: MutableList<String>, never: Boolean) {
                 super.onDenied(permissions, never)
-                com.fersaiyan.cyanbridge.simple.QuietToast.makeText(
+                Toast.makeText(
                     activity,
                     "Bluetooth permission is required for $feature",
                     Toast.LENGTH_LONG,
@@ -85,7 +85,7 @@ internal class GlassesTransportPermissions(host: MainScreenHost) : MainScreenCon
                             transportPermissionFeature = dashboardState.transportPermissionFeature,
                         )
                     }
-                    com.fersaiyan.cyanbridge.simple.QuietToast.makeText(
+                    Toast.makeText(
                         activity,
                         "Nearby devices or Location permission is required",
                         Toast.LENGTH_LONG,
@@ -96,7 +96,7 @@ internal class GlassesTransportPermissions(host: MainScreenHost) : MainScreenCon
             override fun onDenied(permissions: MutableList<String>, never: Boolean) {
                 super.onDenied(permissions, never)
                 updateDashboardState { state -> state.copy(showTransportPermissionDialog = false) }
-                com.fersaiyan.cyanbridge.simple.QuietToast.makeText(
+                Toast.makeText(
                     activity,
                     "Nearby devices or Location permission is required",
                     Toast.LENGTH_LONG,

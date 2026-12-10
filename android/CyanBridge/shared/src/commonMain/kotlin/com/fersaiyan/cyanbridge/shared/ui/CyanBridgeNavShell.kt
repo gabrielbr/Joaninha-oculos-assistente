@@ -18,7 +18,7 @@ fun CyanBridgeNavShell(
     currentDestination: AppDestination,
     onNavigate: (AppDestination) -> Unit,
     // Tabs the host does not offer (iOS hides Plugins).
-    hiddenDestinations: Set<AppDestination> = com.fersaiyan.cyanbridge.shared.ui.components.FAMILY_HIDDEN_TABS,
+    hiddenDestinations: Set<AppDestination> = emptySet(),
     content: @Composable (AppDestination) -> Unit,
 ) {
     Scaffold(

@@ -29,6 +29,14 @@ class VisionAssistancePreferencesTest {
     }
 
     @Test
+    fun androidOffersLargeTextOnceToEveryone() {
+        val prefs = freshPreferences("large_text")
+        assertTrue(VisionAssistancePreferences.shouldOfferLargeText(prefs))
+        VisionAssistancePreferences.setEnabled(prefs, false)
+        assertFalse(VisionAssistancePreferences.shouldOfferLargeText(prefs))
+    }
+
+    @Test
     fun settingsToggleRoundTrips() {
         val prefs = freshPreferences("toggle")
         VisionAssistancePreferences.setEnabled(prefs, true)

@@ -103,7 +103,7 @@ internal class VoiceQuestionFlow(
         if (isGlassesCommandBlocked("voice-query command")) return
         if (isImageQuestionWorkActive()) {
             Log.i("AIHijack", "Ignoring voice query while an image question is active")
-            com.fersaiyan.cyanbridge.simple.QuietToast.makeText(context, "An image question is already active", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, "An image question is already active", Toast.LENGTH_SHORT).show()
             return
         }
         cancelLocalStreamingSpeech("new voice query")
@@ -139,7 +139,7 @@ internal class VoiceQuestionFlow(
         val voiceQueryToken = Any()
         if (!voiceQueryInProgress.compareAndSet(null, voiceQueryToken)) {
             Log.i("AIHijack", "Ignoring duplicate voice query while another query is active")
-            com.fersaiyan.cyanbridge.simple.QuietToast.makeText(context, "A voice question is already active", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, "A voice question is already active", Toast.LENGTH_SHORT).show()
             return
         }
         foreground.begin("Listening for glasses voice question")
@@ -155,7 +155,7 @@ internal class VoiceQuestionFlow(
             }
         }
 
-        com.fersaiyan.cyanbridge.simple.QuietToast.makeText(context, "Listening for voice query…", Toast.LENGTH_SHORT).show()
+        Toast.makeText(context, "Listening for voice query…", Toast.LENGTH_SHORT).show()
 
         fun processVoicePrompt(prompt: String) {
             if (prompt.isBlank()) {
@@ -163,7 +163,7 @@ internal class VoiceQuestionFlow(
                 return
             }
 
-            com.fersaiyan.cyanbridge.simple.QuietToast.makeText(context, "Asking: $prompt", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, "Asking: $prompt", Toast.LENGTH_SHORT).show()
 
             env.scope.launch(Dispatchers.IO) {
                 try {
@@ -366,7 +366,7 @@ internal class VoiceQuestionFlow(
     }
 
     private fun microphoneRequiredToast(context: Context) {
-        com.fersaiyan.cyanbridge.simple.QuietToast.makeText(context, "Microphone permission is required for voice questions", Toast.LENGTH_SHORT).show()
+        Toast.makeText(context, "Microphone permission is required for voice questions", Toast.LENGTH_SHORT).show()
     }
 
     /**

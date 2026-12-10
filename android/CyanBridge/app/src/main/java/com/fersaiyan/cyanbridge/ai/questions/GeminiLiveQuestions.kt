@@ -158,7 +158,7 @@ internal class GeminiLiveQuestions(
                 }
             } catch (error: Exception) {
                 Log.e("GeminiLive", "Could not start Live foreground service", error)
-                com.fersaiyan.cyanbridge.simple.QuietToast.makeText(launchContext, "Could not start Gemini Live.", Toast.LENGTH_LONG).show()
+                Toast.makeText(launchContext, "Could not start Gemini Live.", Toast.LENGTH_LONG).show()
                 // Fallback to legacy activity path
                 try {
                     launchContext.startActivity(

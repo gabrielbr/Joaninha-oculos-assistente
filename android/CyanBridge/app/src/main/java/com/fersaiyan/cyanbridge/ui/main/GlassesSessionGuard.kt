@@ -33,7 +33,7 @@ internal class GlassesSessionGuard(
         val activeSession = GlassesSessionCoordinator.currentSession()
         if (activeSession == null) {
             Log.w("GlassesSession", "Could not acquire ${session.label} session; a one-shot glasses command is still active")
-            com.fersaiyan.cyanbridge.simple.QuietToast.makeText(
+            Toast.makeText(
                 context,
                 "Waiting for the current glasses command to finish.",
                 Toast.LENGTH_SHORT,
@@ -45,7 +45,7 @@ internal class GlassesSessionGuard(
             "GlassesSession",
             "Cannot start ${session.label}; ${activeSession.label} still owns BLE/P2P",
         )
-        com.fersaiyan.cyanbridge.simple.QuietToast.makeText(
+        Toast.makeText(
             context,
             "Stop ${activeSession.label} before starting ${session.label}.",
             Toast.LENGTH_LONG,

@@ -67,8 +67,6 @@ class AppNavigator(
     private val stores: NavViewModelStores,
     private val root: NavRoot,
     private val onTopChanged: (NavEntry?) -> Unit,
-    /** Routes not opened over the glasses screen right now (Joaninha's locked simple home). */
-    private val holdsBack: () -> Boolean = { false },
 ) {
     val entries = mutableStateListOf<NavEntry>()
 
@@ -111,13 +109,6 @@ class AppNavigator(
     /** Applies an intent for this Activity. Returns false when it has no route (the caller shows the root). */
     fun open(intent: Intent): Boolean {
         val route = AppRoute.from(intent)
-        // Joaninha: while her simple home is locked, no screen of the full app opens over it (setup
-        // prompts, notifications, deep links). The family opens them after the PIN. Onboarding
-        // (no root yet) runs as usual: the family does it at install.
-        if (route != null && hasRoot && holdsBack()) {
-            android.util.Log.i("AppNavigator", "Route ${route.name} held back: simple mode is locked")
-            return false
-        }
         val flags = intent.flags
         mutate {
             if (flags and Intent.FLAG_ACTIVITY_CLEAR_TASK != 0 || route == null) {

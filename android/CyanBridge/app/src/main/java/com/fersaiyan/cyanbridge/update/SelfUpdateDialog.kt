@@ -54,8 +54,6 @@ object SelfUpdateController {
 
     fun checkOnLaunch(activity: ComponentActivity, force: Boolean = false) {
         if (!UpdateChecker.isSupported() || dialogShowing) return
-        // Never over her simple home: the family updates from the Família area (checkFromFamily).
-        if (!force && com.fersaiyan.cyanbridge.simple.SimpleModeGate.hidesFamilyScreens(activity)) return
         activity.lifecycleScope.launch {
             when (val result = UpdateChecker.check(activity, force)) {
                 is UpdateCheckResult.UpdateAvailable -> {
@@ -65,28 +63,6 @@ object SelfUpdateController {
                 else -> Unit
             }
         }
-    }
-
-    /** "Atualizar a Joaninha" in the Família area: always checks now and always answers. */
-    fun checkFromFamily(activity: ComponentActivity, answer: (String) -> Unit) {
-        if (!UpdateChecker.isSupported()) return answer(FamilyTexts.NOT_UPDATABLE)
-        activity.lifecycleScope.launch {
-            when (val result = UpdateChecker.check(activity, force = true)) {
-                is UpdateCheckResult.UpdateAvailable -> show(activity, result.info)
-                UpdateCheckResult.UpToDate -> answer(FamilyTexts.UP_TO_DATE)
-                UpdateCheckResult.Skipped -> answer(FamilyTexts.NOT_UPDATABLE)
-                is UpdateCheckResult.Failed -> {
-                    Log.w(TAG, "Update check failed: ${result.reason}")
-                    answer(FamilyTexts.CHECK_FAILED)
-                }
-            }
-        }
-    }
-
-    private object FamilyTexts {
-        const val UP_TO_DATE = "A Joaninha já está na versão mais nova."
-        const val CHECK_FAILED = "Não consegui procurar agora. Confira a internet e tente de novo."
-        const val NOT_UPDATABLE = "Esta versão não se atualiza sozinha."
     }
 
     fun show(activity: Activity, info: UpdateInfo) {

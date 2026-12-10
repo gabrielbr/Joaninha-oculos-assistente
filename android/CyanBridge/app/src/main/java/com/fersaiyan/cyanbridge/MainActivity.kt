@@ -189,7 +189,7 @@ class MainActivity : AppCompatActivity() {
             }
 
             if (isTerminal && !userMessage.isNullOrBlank()) {
-                com.fersaiyan.cyanbridge.simple.QuietToast.makeText(this@MainActivity, userMessage, Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@MainActivity, userMessage, Toast.LENGTH_SHORT).show()
             }
 
             refreshAgentStatusUi()
@@ -802,7 +802,7 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         // Registered before any screen, so a screen's own back handling always comes first.
         onBackPressedDispatcher.addCallback(navigationBack)
-        navigator = AppNavigator(this, ViewModelProvider(this)[NavViewModelStores::class.java], glassesRoot, ::onTopScreenChanged) { com.fersaiyan.cyanbridge.simple.SimpleModeGate.hidesFamilyScreens(this) }
+        navigator = AppNavigator(this, ViewModelProvider(this)[NavViewModelStores::class.java], glassesRoot, ::onTopScreenChanged)
         if (!navigator.restore(savedInstanceState)) openStartScreen(intent)
         // Creates the top screen, or the glasses screen when nothing covers it.
         navigator.onHostCreated()
@@ -815,7 +815,7 @@ class MainActivity : AppCompatActivity() {
                 if (!navigator.isRootVisible) {
                     NavScreenHost(navigator)
                 } else if (glassesHostCreated) {
-                    glassesState.SaveableStateProvider("glasses") { com.fersaiyan.cyanbridge.simple.SimpleModeRoot(dashboardState) { GlassesRoot(appearance) } }
+                    glassesState.SaveableStateProvider("glasses") { GlassesRoot(appearance) }
                 }
             }
         }
@@ -865,7 +865,7 @@ class MainActivity : AppCompatActivity() {
                     showOfficialHeyCyanWarningDialog = false
                     runCatching { startActivity(OfficialHeyCyanApp.appInfoIntent()) }
                         .onFailure {
-                            com.fersaiyan.cyanbridge.simple.QuietToast.makeText(
+                            Toast.makeText(
                                 this@MainActivity,
                                 "Could not open HeyCyan App info.",
                                 Toast.LENGTH_LONG,
@@ -1055,14 +1055,14 @@ class MainActivity : AppCompatActivity() {
         }
 
         // Check for Overlay permission needed for background launch
-        if (isAiHijackEnabled && !Settings.canDrawOverlays(this) && !overlayPermissionPromptShown && !com.fersaiyan.cyanbridge.simple.SimpleModeGate.hidesFamilyScreens(this)) {
+        if (isAiHijackEnabled && !Settings.canDrawOverlays(this) && !overlayPermissionPromptShown) {
             overlayPermissionPromptShown = true
             val intent = Intent(
                 Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
                 Uri.parse("package:$packageName")
             )
             startActivityForResult(intent, 1234)
-            com.fersaiyan.cyanbridge.simple.QuietToast.makeText(this, "Please enable Overlay permission for background AI", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, "Please enable Overlay permission for background AI", Toast.LENGTH_LONG).show()
         }
 
         refreshAiQueryButtonsState()
@@ -1191,7 +1191,7 @@ class MainActivity : AppCompatActivity() {
      */
     private fun openStartScreen(startIntent: Intent) {
         if (startIntent.component?.className == LAUNCHER_ALIAS && WelcomeDestination.isNeeded(this)) {
-            navigator.startWithoutRoot(WelcomeDestination.firstRoute(this).intent(this))
+            navigator.startWithoutRoot(AppRoute.WELCOME.intent(this))
         } else {
             navigator.open(startIntent)
         }
@@ -1286,7 +1286,7 @@ class MainActivity : AppCompatActivity() {
 
         override fun onDenied(permissions: MutableList<String>, never: Boolean) {
             super.onDenied(permissions, never)
-            com.fersaiyan.cyanbridge.simple.QuietToast.makeText(
+            Toast.makeText(
                 this@MainActivity,
                 "Bluetooth permission is required to reconnect to glasses",
                 Toast.LENGTH_LONG,
@@ -1733,7 +1733,7 @@ class MainActivity : AppCompatActivity() {
                         } else {
                             //The glasses activate the microphone to start speaking
                             runOnUiThread {
-                                com.fersaiyan.cyanbridge.simple.QuietToast.makeText(
+                                Toast.makeText(
                                     this@MainActivity,
                                     "Glasses microphone activated (Original Path)",
                                     Toast.LENGTH_SHORT
@@ -1805,7 +1805,7 @@ class MainActivity : AppCompatActivity() {
                     val mode = response.loadData[19].toInt()
 
                     runOnUiThread {
-                        com.fersaiyan.cyanbridge.simple.QuietToast.makeText(
+                        Toast.makeText(
                             this@MainActivity,
                             "Volume changed (mode=$mode)",
                             Toast.LENGTH_SHORT

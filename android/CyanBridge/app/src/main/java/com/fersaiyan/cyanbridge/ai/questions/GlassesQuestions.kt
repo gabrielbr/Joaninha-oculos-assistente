@@ -279,9 +279,6 @@ internal class GlassesQuestions private constructor(context: Context) : Question
     }
 
     /** The dashboard's Test image button. */
-    /** A glasses photo for Joaninha's own flows (Meus remédios); null when the capture fails. */
-    fun takePhotoForSimpleMode(): kotlinx.coroutines.CompletableDeferred<String?> = voice.requestDecisionPhoto()
-
     fun startImageQuestionFromUi() {
         if (host?.showAssistantSetupIfNeeded(AssistantTestKind.IMAGE) == true) {
             announceSetupIssue(AssistantTestKind.IMAGE, offerPro = false)
@@ -330,7 +327,7 @@ internal class GlassesQuestions private constructor(context: Context) : Question
             return true
         }
         val message = assistantSetupBlockingMessage(appContext, currentRoute(), kind) ?: return false
-        com.fersaiyan.cyanbridge.simple.QuietToast.makeText(appContext, message, Toast.LENGTH_LONG).show()
+        Toast.makeText(appContext, message, Toast.LENGTH_LONG).show()
         announceSetupIssue(kind, offerPro = true)
         return true
     }
@@ -568,9 +565,6 @@ internal class GlassesQuestions private constructor(context: Context) : Question
             when {
                 local.willUseParakeet(language) -> local.transcribe(audio, "audio/wav", language)
                 currentRoute() == GlassesAssistantRoute.PRO -> relay.transcribe(audio, "audio/wav", language)
-                // Joaninha: the family's Gemini key hears the answer.
-                com.fersaiyan.cyanbridge.simple.GeminiSetup.isConfigured(appContext) ->
-                    com.fersaiyan.cyanbridge.simple.medicines.MedicineGemini.transcribe(appContext, audio.path)
                 else -> null
             }
         }.onFailure { Log.w("ImageQuestionAudio", "Short answer fallback transcription failed: ${it.message}") }

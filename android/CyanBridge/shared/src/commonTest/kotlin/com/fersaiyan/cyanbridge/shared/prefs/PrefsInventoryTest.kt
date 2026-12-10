@@ -110,9 +110,6 @@ class PrefsInventoryTest {
         mentra_sdk_device/name STRING null
         mentra_sdk_device/address STRING null
         mentra_sdk_device/project_name STRING null
-        joaninha_simple/enabled BOOLEAN true
-        joaninha_simple/caregiver_pin STRING ""
-        joaninha_simple/speech_rate FLOAT 0.85
         ai_provider_prefs/provider STRING "cli_relay"
         ai_provider_prefs/relay_base_url STRING "https://cyanbridgelabs.com"
         ai_provider_prefs/relay_backend STRING "gemini"

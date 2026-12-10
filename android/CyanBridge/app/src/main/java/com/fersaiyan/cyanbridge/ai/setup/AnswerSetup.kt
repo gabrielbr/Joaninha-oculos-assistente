@@ -1,4 +1,4 @@
-package com.fersaiyan.cyanbridge.simple
+package com.fersaiyan.cyanbridge.ai.setup
 
 import android.content.Context
 import com.fersaiyan.cyanbridge.agent.LocalAgentPrefs
@@ -14,13 +14,13 @@ import kotlinx.coroutines.withContext
 import org.json.JSONObject
 
 /**
- * Joaninha: every question goes to one OpenAI-compatible server through the app's existing
+ * Joaninha "Quem responde": every question goes to one OpenAI-compatible server through the app's existing
  * "remote model server" path. Usually that is Google Gemini with the family's own API key; for
  * testing without paying, the family can point it at any other OpenAI-compatible server (a
  * computer at home running Ollama, LM Studio, vLLM…) and pick one of the models it lists.
  * No CyanBridge account, relay or on-device model is involved.
  */
-internal object GeminiSetup {
+object AnswerSetup {
     const val BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai/"
     const val FALLBACK_MODEL = "gemini-flash-latest"
 
@@ -191,5 +191,43 @@ internal object GeminiSetup {
         } finally {
             connection.disconnect()
         }
+    }
+
+    /** Back to the models on this phone: the remote server stops answering. */
+    fun usePhoneModels(context: Context) {
+        RemoteOpenAiPrefs.setEnabled(context, false)
+        LocalAgentPrefs.setProviderType(context, AgentProviderType.LOCAL_AGENT)
+        AiProviderPrefs.setProvider(context, AiProviderType.LOCAL_MODELS)
+    }
+
+    /** What answers now, for the Settings card. */
+    enum class Source { GEMINI, SERVER, PHONE, NOT_READY }
+
+    fun source(context: Context): Source = when {
+        isConfigured(context) && usesGemini(context) -> Source.GEMINI
+        isConfigured(context) -> Source.SERVER
+        RemoteOpenAiPrefs.isEnabled(context) -> Source.NOT_READY
+        else -> Source.PHONE
+    }
+
+    sealed interface Test {
+        data class Answered(val text: String) : Test
+        data class Problem(val detail: String) : Test
+    }
+
+    /** Asks the server in use for a one-word reply, so the family sees the real answer or the real error. */
+    suspend fun testAnswer(context: Context): Test = withContext(Dispatchers.IO) {
+        if (!isConfigured(context)) return@withContext Test.Problem("Nenhum servidor escolhido")
+        runCatching {
+            com.fersaiyan.cyanbridge.localmodels.remote.RemoteOpenAiClient.chatCompletion(
+                context,
+                messages = listOf(mapOf("role" to "user", "content" to "Responda apenas: Tudo certo.")),
+                maxTokens = 32,
+                temperature = 0.0,
+            ).trim()
+        }.fold(
+            onSuccess = { if (it.isBlank()) Test.Problem("Resposta vazia") else Test.Answered(it) },
+            onFailure = { Test.Problem(it.message ?: it.javaClass.simpleName) },
+        )
     }
 }

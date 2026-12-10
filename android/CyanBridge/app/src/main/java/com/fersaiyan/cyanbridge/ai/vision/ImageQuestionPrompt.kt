@@ -45,7 +45,7 @@ object ImageQuestionDefaults {
     fun initializingLiveCueForLanguage(languageTag: String): String = when (
         Locale.forLanguageTag(languageTag).language.lowercase(Locale.ROOT)
     ) {
-        "pt" -> "Um momento, já vou te ouvir."
+        "pt" -> "Inicializando o Live."
         "es" -> "Inicializando Live."
         "de" -> "Live wird initialisiert."
         "fr" -> "Initialisation de Live."
@@ -59,7 +59,7 @@ object ImageQuestionDefaults {
     fun initializingLocalModelCueForLanguage(languageTag: String): String = when (
         Locale.forLanguageTag(languageTag).language.lowercase(Locale.ROOT)
     ) {
-        "pt" -> "Um momento, estou me preparando."
+        "pt" -> "Inicializando o modelo local."
         "es" -> "Inicializando el modelo local."
         "de" -> "Lokales Modell wird initialisiert."
         "fr" -> "Initialisation du modèle local."
@@ -102,7 +102,7 @@ object ImageQuestionDefaults {
     fun questionCueForLanguage(languageTag: String): String = when (
         Locale.forLanguageTag(languageTag).language.lowercase(Locale.ROOT)
     ) {
-        "pt" -> "Pode perguntar."
+        "pt" -> "Pergunte."
         "es" -> "Pregunta."
         "de" -> "Frag."
         "fr" -> "Demandez."
@@ -116,7 +116,7 @@ object ImageQuestionDefaults {
     fun questionForLanguage(languageTag: String): String = when (
         Locale.forLanguageTag(languageTag).language.lowercase(Locale.ROOT)
     ) {
-        "pt" -> "Diga o que está na minha frente, começando pelo mais importante. Se houver texto, leia o que importa."
+        "pt" -> "Dê-me uma descrição concisa da imagem"
         "es" -> "Dame una descripción concisa de la imagen"
         "de" -> "Gib mir eine kurze Beschreibung des Bildes"
         "fr" -> "Donnez-moi une description concise de l'image"
@@ -126,25 +126,6 @@ object ImageQuestionDefaults {
         "ru" -> "Дайте мне краткое описание изображения"
         else -> "Give me a concise description of the image"
     }
-
-    /**
-     * Joaninha: who the answers are for. Sent with every image prompt and spoken question, in English
-     * (models follow English instructions best); the language line still sets the reply language.
-     */
-    const val LOW_VISION_GUIDANCE =
-        "The user is an elderly woman in Brazil with low vision: she can't read small print or see details. " +
-            "Your reply is read aloud to her, so speak simply and warmly, like a kind relative, in short sentences " +
-            "(usually one to three), with no lists, markdown, emoji or exclamation marks. Say the answer first, then " +
-            "the detail. Call her \"você\"; never use her name, pet names or diminutives (querida, meu bem, " +
-            "remedinho). Use everyday words only: never app, Bluetooth, IA, modelo, erro, conexão or English words. " +
-            "Read short printed text word for word; for long text say only the important parts. Say amounts as " +
-            "spoken (oitenta e cinco reais e quarenta centavos) and dates as day and month name. For a medicine, say " +
-            "its name, strength and the dose exactly as printed (\"Na caixa está escrito: ...\"); never invent a dose " +
-            "and never advise taking, stopping or mixing anything; for those questions say it is better to ask the " +
-            "doctor or the pharmacist. Never say a payment is safe or approve it. Don't use alarm words (urgente, " +
-            "perigo, cuidado) unless the text itself states a real risk, such as an expired date; then read it calmly. " +
-            "If the photo is blurry, dark or cut off, or you are not sure about a name, amount or date, say you " +
-            "couldn't read it well and give one simple fix (aproxime um pouco, mais luz, vire a caixa); never guess."
 
     fun responseLanguageInstruction(languageTag: String): String =
         "Answer only in ${languageLabel(languageTag)} ($languageTag)."
@@ -162,8 +143,7 @@ object ImageQuestionDefaults {
         append("sometimes with a photo from the glasses camera. Reply to what they said, in the language they spoke (if ")
         append("unsure, in ${languageLabel(languageTag)}). ")
         if (!allowQuestionEcho) append("Never repeat their words. ")
-        append("Use the photo only when they refer to something they see. ")
-        append(LOW_VISION_GUIDANCE)
+        append("Use the photo only when they refer to something they see.")
     }
 
     /**
@@ -249,7 +229,7 @@ object ImageQuestionDefaults {
     fun checkingWebCueForLanguage(languageTag: String): String = when (
         Locale.forLanguageTag(languageTag).language.lowercase(Locale.ROOT)
     ) {
-        "pt" -> "Vou procurar, um momento."
+        "pt" -> "Vou pesquisar."
         "es" -> "Voy a buscarlo."
         "de" -> "Ich schaue nach."
         "fr" -> "Je vérifie."
@@ -309,7 +289,7 @@ object ImageQuestionDefaults {
     fun questionFailedCueForLanguage(languageTag: String): String = when (
         Locale.forLanguageTag(languageTag).language.lowercase(Locale.ROOT)
     ) {
-        "pt" -> "Não entendi. Tente de novo, por favor."
+        "pt" -> "Não consegui processar essa pergunta. Tente de novo."
         "es" -> "No pude procesar esa pregunta. Inténtalo de nuevo."
         "de" -> "Ich konnte diese Frage nicht verarbeiten. Bitte versuch es noch einmal."
         "fr" -> "Je n'ai pas pu traiter cette question. Veuillez réessayer."
@@ -353,8 +333,7 @@ object ImageQuestionPromptResolver {
         val languageTag = settings.appLanguageTag.ifBlank { "en" }
         val question = baseQuestion(settings, userQuestion)
         return ResolvedImageQuestionPrompt(
-            text = "$question\n\n${ImageQuestionDefaults.LOW_VISION_GUIDANCE}\n\n" +
-                ImageQuestionDefaults.responseLanguageInstruction(languageTag),
+            text = "$question\n\n${ImageQuestionDefaults.responseLanguageInstruction(languageTag)}",
         )
     }
 

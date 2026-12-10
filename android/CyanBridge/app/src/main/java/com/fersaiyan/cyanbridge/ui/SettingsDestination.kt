@@ -1,5 +1,6 @@
 package com.fersaiyan.cyanbridge.ui
 
+import com.fersaiyan.cyanbridge.shared.ui.theme.LargeTextMode
 import com.fersaiyan.cyanbridge.ui.nav.NavScreen
 import com.fersaiyan.cyanbridge.ui.nav.AppRoute
 import android.content.BroadcastReceiver
@@ -253,6 +254,11 @@ class SettingsDestination : NavScreen(), SettingsScreenActions {
                     !SpeakerModelStore.isInstalled(this, it) && !SpeakerModelDownloads.isRunning
             }?.let { android.text.format.Formatter.formatShortFileSize(this, it.totalBytes) },
             visionAssistanceEnabled = VisionAssistancePreferences.isEnabled(visionAssistancePreferences()),
+            answerSourceTitle = answerSourceTitle(),
+            answerSourceDetail = answerSourceDetail(),
+            // Phone models count as not ready: the app cannot tell here whether one was downloaded.
+            answerReady = com.fersaiyan.cyanbridge.ai.setup.AnswerSetup.isConfigured(this),
+            answerUsesServer = com.fersaiyan.cyanbridge.ai.setup.AnswerSetup.isConfigured(this),
             mediaSyncFlowAvailable = true,
             mediaSyncFlow = AppPrefs.Main.mediaSyncFlow[this],
         )
@@ -263,8 +269,26 @@ class SettingsDestination : NavScreen(), SettingsScreenActions {
         settingsUiState = settingsUiState.copy(mediaSyncFlow = flow)
     }
 
+    private fun answerSourceTitle(): String = when (com.fersaiyan.cyanbridge.ai.setup.AnswerSetup.source(this)) {
+        com.fersaiyan.cyanbridge.ai.setup.AnswerSetup.Source.GEMINI -> "Gemini, com a sua chave"
+        com.fersaiyan.cyanbridge.ai.setup.AnswerSetup.Source.SERVER -> "Outro servidor"
+        com.fersaiyan.cyanbridge.ai.setup.AnswerSetup.Source.PHONE -> "Modelos neste celular"
+        com.fersaiyan.cyanbridge.ai.setup.AnswerSetup.Source.NOT_READY -> "Ninguém ainda"
+    }
+
+    private fun answerSourceDetail(): String = when (com.fersaiyan.cyanbridge.ai.setup.AnswerSetup.source(this)) {
+        com.fersaiyan.cyanbridge.ai.setup.AnswerSetup.Source.GEMINI,
+        com.fersaiyan.cyanbridge.ai.setup.AnswerSetup.Source.SERVER -> com.fersaiyan.cyanbridge.ai.setup.AnswerSetup.currentModel(this)
+        com.fersaiyan.cyanbridge.ai.setup.AnswerSetup.Source.PHONE -> "Precisa de um modelo baixado em Modelos locais. Sem ele, as perguntas ficam sem resposta."
+        com.fersaiyan.cyanbridge.ai.setup.AnswerSetup.Source.NOT_READY -> "Escolha o Gemini, outro servidor ou os modelos do celular."
+    }
+
+    override fun openAnswerSetup() = com.fersaiyan.cyanbridge.ai.setup.AnswerSetupDialogs.open(activity) { refreshSettingsUi() }
+    override fun chooseAnswerModel() = com.fersaiyan.cyanbridge.ai.setup.AnswerSetupDialogs.chooseModel(activity) { refreshSettingsUi() }
+    override fun testAnswer() = com.fersaiyan.cyanbridge.ai.setup.AnswerSetupDialogs.test(activity)
+
     override fun setVisionAssistanceEnabled(enabled: Boolean) {
-        VisionAssistancePreferences.setEnabled(visionAssistancePreferences(), enabled)
+        LargeTextMode.set(enabled)
         settingsUiState = settingsUiState.copy(visionAssistanceEnabled = enabled)
     }
 

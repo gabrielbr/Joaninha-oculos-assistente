@@ -1,5 +1,6 @@
 package com.fersaiyan.cyanbridge.shared.ui.glasses
 
+import com.fersaiyan.cyanbridge.shared.ui.theme.LargeTextMode
 import com.fersaiyan.cyanbridge.shared.ui.ascii.DangerScene
 import com.fersaiyan.cyanbridge.shared.ui.ascii.TransferScene
 import com.fersaiyan.cyanbridge.shared.ui.ascii.SyncTrayScene
@@ -80,8 +81,6 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
-import androidx.compose.material.icons.outlined.Check
-import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -303,26 +302,26 @@ fun GlassesDashboardScreen(
                         verticalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
                         SectionTitle(stringResource(Res.string.dashboard_connection))
-                        ActionRow(
-                            primaryLabel = stringResource(Res.string.dashboard_scan),
-                            onPrimary = { onAction(GlassesDashboardAction.Scan) },
-                            // The one red action, only while there is nothing connected.
-                            primaryStyle = if (state.connectionLabel.startsWith("Connected")) {
-                                ActionButtonStyle.Neutral
-                            } else {
-                                ActionButtonStyle.Primary
-                            },
-                            primaryIcon = Icons.Outlined.Search,
-                            secondaryLabel = stringResource(Res.string.dashboard_reconnect),
-                            onSecondary = { onAction(GlassesDashboardAction.Reconnect) },
-                            secondaryIcon = Icons.Outlined.Autorenew,
-                        )
-                        ActionButton(
-                            label = stringResource(Res.string.dashboard_disconnect),
-                            onClick = { onAction(GlassesDashboardAction.Disconnect) },
-                            style = ActionButtonStyle.Destructive,
-                            modifier = Modifier.fillMaxWidth(),
-                        )
+                        // Only the actions that work in the current state: find or reconnect the
+                        // glasses while they are away, a quiet Disconnect once they are connected.
+                        if (state.connectionLabel.startsWith("Connected")) {
+                            ActionButton(
+                                label = stringResource(Res.string.dashboard_disconnect),
+                                onClick = { onAction(GlassesDashboardAction.Disconnect) },
+                                style = ActionButtonStyle.Neutral,
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                        } else {
+                            ActionRow(
+                                primaryLabel = stringResource(Res.string.dashboard_scan),
+                                onPrimary = { onAction(GlassesDashboardAction.Scan) },
+                                primaryStyle = ActionButtonStyle.Primary,
+                                primaryIcon = Icons.Outlined.Search,
+                                secondaryLabel = stringResource(Res.string.dashboard_reconnect),
+                                onSecondary = { onAction(GlassesDashboardAction.Reconnect) },
+                                secondaryIcon = Icons.Outlined.Autorenew,
+                            )
+                        }
                     }
                 }
             }
@@ -361,7 +360,8 @@ fun GlassesDashboardScreen(
                     )
                 }
             }
-            if (state.showAdvancedControls) {
+            // Large type and simple screens: the advanced glasses controls stay out of the way.
+            if (state.showAdvancedControls && !LargeTextMode.enabled) {
                 item {
                     Card(
                         modifier = Modifier.fillMaxWidth(),
@@ -390,13 +390,20 @@ fun GlassesDashboardScreen(
                                         stringResource(Res.string.dashboard_show_advanced)
                                     },
                                     modifier = Modifier.weight(1f),
-                                    color = MaterialTheme.colorScheme.onSurface,
                                 )
                                 Spacer(Modifier.width(8.dp))
                                 Surface(
                                     modifier = Modifier.size(40.dp),
-                                    color = MaterialTheme.colorScheme.secondaryContainer,
-                                    contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                                    color = if (state.advancedExpanded) {
+                                        MaterialTheme.colorScheme.primary
+                                    } else {
+                                        MaterialTheme.colorScheme.secondaryContainer
+                                    },
+                                    contentColor = if (state.advancedExpanded) {
+                                        MaterialTheme.colorScheme.onPrimary
+                                    } else {
+                                        MaterialTheme.colorScheme.onSecondaryContainer
+                                    },
                                     shape = MaterialTheme.shapes.large,
                                 ) {
                                     Icon(
@@ -486,7 +493,7 @@ private fun WifiAdbDebugSection(
                 primaryLabel = stringResource(Res.string.dashboard_start_adb_relay),
                 onPrimary = onRequestStart,
                 primaryEnabled = state.canStart,
-                primaryStyle = ActionButtonStyle.Neutral,
+                primaryStyle = ActionButtonStyle.Primary,
                 secondaryLabel = stringResource(Res.string.dashboard_stop),
                 onSecondary = onStop,
                 secondaryEnabled = state.canStop,
@@ -667,7 +674,8 @@ private fun StatusIdentity(
             style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.Bold,
         )
-        Surface(
+        // The class chip only when the glasses report a class; "Unknown" says nothing useful.
+        if (state.deviceClassLabel.isNotBlank() && !state.deviceClassLabel.equals("Unknown", ignoreCase = true)) Surface(
             color = MaterialTheme.colorScheme.secondary,
             contentColor = MaterialTheme.colorScheme.onSecondary,
             shape = MaterialTheme.shapes.large,
@@ -859,7 +867,7 @@ private fun CoreGlassesControls(
             ActionButton(
                 label = stringResource(Res.string.dashboard_sync_wifi),
                 onClick = { onAction(GlassesDashboardAction.StartSync) },
-                style = ActionButtonStyle.Neutral,
+                style = ActionButtonStyle.Primary,
                 modifier = Modifier.fillMaxWidth(),
             )
         }
@@ -904,7 +912,7 @@ private fun CoreGlassesControls(
                 },
                 onPrimary = { onAction(GlassesDashboardAction.StartLivePreview) },
                 primaryEnabled = state.livePreview.canStart && !state.livePreview.isScanning,
-                primaryStyle = ActionButtonStyle.Neutral,
+                primaryStyle = ActionButtonStyle.Primary,
                 secondaryLabel = stringResource(Res.string.dashboard_stop),
                 onSecondary = { onAction(GlassesDashboardAction.StopLivePreview) },
                 secondaryEnabled = state.livePreview.canStop,
@@ -974,37 +982,7 @@ private fun GlassesAssistantControls(
         modifier = Modifier.testTag("glasses_assistant_controls"),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        // Folded by default: the family rarely changes the assistant, and her questions go to
-        // Gemini either way. One tap opens the mode, the tests and the wake-word routes.
-        var open by rememberSaveable { mutableStateOf(false) }
-        TextButton(
-            onClick = { open = !open },
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(min = 56.dp)
-                .testTag("assistant_controls_toggle"),
-            shapes = ButtonDefaults.shapes(),
-        ) {
-            Text(
-                stringResource(Res.string.dashboard_ai_assistant),
-                modifier = Modifier.weight(1f),
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.onSurface,
-            )
-            Surface(
-                modifier = Modifier.size(40.dp),
-                color = MaterialTheme.colorScheme.secondaryContainer,
-                contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
-                shape = MaterialTheme.shapes.large,
-            ) {
-                Icon(
-                    imageVector = if (open) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore,
-                    contentDescription = null,
-                    modifier = Modifier.padding(8.dp),
-                )
-            }
-        }
-        if (!open) return@Column
+        SectionTitle(stringResource(Res.string.dashboard_ai_assistant), accented = true)
         ConnectedChoiceRow {
             AssistantModeChip(
                 label = stringResource(Res.string.dashboard_phone_assistant),
@@ -1627,18 +1605,6 @@ private fun AdvancedControls(
                                             }
                                         },
                                         label = { Text(label) },
-                                        // Selected: the dark pill and a check, so it stands out from
-                                        // the sand card without relying on colour alone.
-                                        leadingIcon = if (state.imageThumbnailQualitySdkValue == sdkValue) {
-                                            { Icon(Icons.Outlined.Check, contentDescription = null, modifier = Modifier.size(18.dp)) }
-                                        } else {
-                                            null
-                                        },
-                                        colors = FilterChipDefaults.filterChipColors(
-                                            selectedContainerColor = MaterialTheme.colorScheme.inverseSurface,
-                                            selectedLabelColor = MaterialTheme.colorScheme.inverseOnSurface,
-                                            selectedLeadingIconColor = MaterialTheme.colorScheme.inverseOnSurface,
-                                        ),
                                         modifier = Modifier
                                             .weight(1f)
                                             .heightIn(min = 48.dp)
@@ -1764,7 +1730,7 @@ private fun AdvancedControls(
                 ActionRow(
                     primaryLabel = stringResource(Res.string.dashboard_choose_ota_files),
                     onPrimary = onRequestOtaFirmware,
-                    primaryStyle = ActionButtonStyle.Neutral,
+                    primaryStyle = ActionButtonStyle.Primary,
                     secondaryLabel = stringResource(Res.string.action_cancel),
                     onSecondary = { onAction(GlassesDashboardAction.CancelOta) },
                     secondaryStyle = ActionButtonStyle.Destructive,
@@ -2055,7 +2021,8 @@ internal fun SectionTitle(text: String, accented: Boolean = false) {
         text = text,
         style = MaterialTheme.typography.labelLarge,
         fontWeight = FontWeight.Bold,
-        color = if (accented) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+        // Section titles stay quiet: red is kept for the one main action on the screen.
+        color = if (accented) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
     )
 }
 

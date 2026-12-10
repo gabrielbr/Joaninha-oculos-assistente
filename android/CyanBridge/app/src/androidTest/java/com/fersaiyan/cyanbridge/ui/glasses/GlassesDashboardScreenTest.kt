@@ -54,9 +54,6 @@ class GlassesDashboardScreenTest {
 
         composeRule.onNodeWithTag("glasses_dashboard").assertIsDisplayed()
         composeRule.onNodeWithText("Connected - Cyan").assertIsDisplayed()
-        // The assistant block is folded until the family opens it.
-        composeRule.onAllNodesWithText("Test voice").assertCountEquals(0)
-        composeRule.onNodeWithTag("assistant_controls_toggle").performClick()
         composeRule.onNodeWithText("Test voice").performClick()
 
         composeRule.runOnIdle {
@@ -85,7 +82,6 @@ class GlassesDashboardScreenTest {
             }
         }
 
-        composeRule.onNodeWithTag("assistant_controls_toggle").performClick()
         composeRule.onNodeWithTag("ai_wake_word_route_image_question").performClick()
         composeRule.onNodeWithTag("ai_wake_word_image_warning").assertIsDisplayed()
         composeRule.runOnIdle { assertEquals(null, action) }
@@ -115,7 +111,6 @@ class GlassesDashboardScreenTest {
             }
         }
 
-        composeRule.onNodeWithTag("assistant_controls_toggle").performClick()
         composeRule.onNodeWithTag("ai_wake_word_route_image_question").performClick()
         composeRule.onAllNodesWithText("Use image questions for HeyCyan?").assertCountEquals(0)
         composeRule.runOnIdle {
@@ -145,7 +140,6 @@ class GlassesDashboardScreenTest {
         composeRule.onNodeWithText("Audio").assertExists()
         composeRule.onNodeWithText("Count").assertExists()
         composeRule.onNodeWithText("Sync data over Wi-Fi").assertExists()
-        composeRule.onNodeWithTag("assistant_controls_toggle").performClick()
         composeRule.onNodeWithText("Test voice").assertExists()
         composeRule.onNodeWithText("Test image AI description").assertExists()
         composeRule.onNodeWithText("Show advanced controls").assertExists()
@@ -238,7 +232,6 @@ class GlassesDashboardScreenTest {
         }
 
         composeRule.onNodeWithTag("glasses_assistant_controls").assertExists()
-        composeRule.onNodeWithTag("assistant_controls_toggle").performClick()
         composeRule.onNodeWithText("Test voice").assertExists()
         // Pairing is via Scan → Pair Meta Glasses; dashboard is read-only status only
         composeRule.onAllNodesWithText("Register").assertCountEquals(0)

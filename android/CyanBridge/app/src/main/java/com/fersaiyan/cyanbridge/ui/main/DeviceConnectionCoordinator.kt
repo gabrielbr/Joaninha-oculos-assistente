@@ -237,7 +237,7 @@ internal class DeviceConnectionCoordinator(
     /** Refuses a HeyCyan SDK-only [feature] when the selected family cannot serve it. */
     fun rejectHeyCyanOnlyFeature(feature: String): Boolean {
         val rejection = glasses.selectedProfile().heyCyanSdkControlsRejection ?: return false
-        com.fersaiyan.cyanbridge.simple.QuietToast.makeText(
+        Toast.makeText(
             activity,
             rejection.message(feature),
             Toast.LENGTH_LONG,
@@ -316,7 +316,7 @@ internal class DeviceConnectionCoordinator(
         if (sessionGuard.isGlassesCommandBlocked("battery status request")) return
         if (showToast) {
             pendingBatteryToast = true
-            com.fersaiyan.cyanbridge.simple.QuietToast.makeText(activity, "Requesting battery level…", Toast.LENGTH_SHORT).show()
+            Toast.makeText(activity, "Requesting battery level…", Toast.LENGTH_SHORT).show()
         }
         ensureBatteryCallback()
         // Trigger battery sync
@@ -336,7 +336,7 @@ internal class DeviceConnectionCoordinator(
             activity.runOnUiThread {
                 updateBatteryText(result.battery)
                 if (pendingBatteryToast) {
-                    com.fersaiyan.cyanbridge.simple.QuietToast.makeText(
+                    Toast.makeText(
                         activity,
                         result.message,
                         Toast.LENGTH_LONG
@@ -372,7 +372,7 @@ internal class DeviceConnectionCoordinator(
         activity.runOnUiThread {
             updateBatteryText(battery)
             if (pendingBatteryToast) {
-                com.fersaiyan.cyanbridge.simple.QuietToast.makeText(activity, message, Toast.LENGTH_LONG).show()
+                Toast.makeText(activity, message, Toast.LENGTH_LONG).show()
                 pendingBatteryToast = false
             }
         }
