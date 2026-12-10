@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- App v0.1.18: **Modelos locais in Portuguese.**
+  - The Modelos locais screen (reached from Quem responde) is translated: Modelo em uso, Desempenho, Como o assistente responde, Modelos recomendados, Opções avançadas, and its buttons and dialogs.
+  - Its "Remote model server" form is gone: it was a second way to set what Quem responde → Outro servidor sets, and it showed a saved Gemini key in plain view.
 - App v0.1.17: **Portuguese everywhere you look or listen, and no more Pro.**
   - Tapping **Por voz** or **Com foto** before anyone answers now says "Ninguém responde às perguntas ainda" with **Escolher quem responde**, which opens the same choice as Ajustes. Before, an English box sent you to Local Models or to "View Pro plans". Every message in that box is now in Portuguese.
   - The phone's status bar during a question says "Joaninha: respondendo" and what is happening ("Ouvindo a sua pergunta", "Tirando a foto pelos óculos") instead of "CyanBridge AI question".

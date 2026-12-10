@@ -93,10 +93,10 @@ fun LocalModelsConfigureScreen(
         contentWindowInsets = WindowInsets.safeDrawing,
         topBar = {
             TopAppBar(
-                title = { Text("Local models") },
+                title = { Text("Modelos locais") },
                 navigationIcon = {
                     IconButton(onClick = requestBack) {
-                        Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Back")
+                        Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Voltar")
                     }
                 },
             )
@@ -125,13 +125,13 @@ fun LocalModelsConfigureScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             item {
-                ScreenCard("Current model", hero = true) {
+                ScreenCard("Modelo em uso", hero = true) {
                     Text(state.engineStatus, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                     if (state.deviceSummary.isNotBlank()) SupportingText(state.deviceSummary)
                     SupportingText(state.selectedModelStatus)
                     if (state.installedModels.isNotEmpty()) {
                         ChoiceField(
-                            label = "Selected model",
+                            label = "Modelo escolhido",
                             value = state.installedModels.firstOrNull { it.id == state.selectedInstalledModelId }?.label.orEmpty(),
                             options = state.installedModels.map { it.label },
                             onSelected = { index ->
@@ -142,22 +142,22 @@ fun LocalModelsConfigureScreen(
                         )
                     } else {
                         Text(
-                            state.emptyStateMessage.ifBlank { "No local model installed." },
+                            state.emptyStateMessage.ifBlank { "Nenhum modelo instalado neste celular." },
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
                     ActionRow(
-                        primaryLabel = "Import model",
+                        primaryLabel = "Importar modelo",
                         onPrimary = { onAction(LocalModelsAction.ImportModel) },
-                        secondaryLabel = "Refresh",
+                        secondaryLabel = "Atualizar",
                         onSecondary = { onAction(LocalModelsAction.Refresh) },
                     )
                     if (state.selectedInstalledModelId != null) {
                         ActionRow(
-                            primaryLabel = "Model info",
+                            primaryLabel = "Sobre o modelo",
                             onPrimary = { onAction(LocalModelsAction.ShowSelectedModelInfo) },
-                            secondaryLabel = "Unload",
+                            secondaryLabel = "Liberar memória",
                             onSecondary = { onAction(LocalModelsAction.UnloadSelectedModel) },
                         )
                     }
@@ -165,10 +165,10 @@ fun LocalModelsConfigureScreen(
             }
 
             item {
-                ScreenCard("Performance") {
+                ScreenCard("Desempenho") {
                     val generation = state.generation
                     ChoiceField(
-                        label = "Compute backend",
+                        label = "Processamento",
                         value = generation.computeBackendOptions.getOrNull(generation.computeBackendIndex).orEmpty(),
                         options = generation.computeBackendOptions,
                         onSelected = {
@@ -178,7 +178,7 @@ fun LocalModelsConfigureScreen(
                     SupportingText(generation.computeBackendNote)
                     if (features.mtp) {
                         ChoiceField(
-                            label = "MTP acceleration",
+                            label = "Aceleração MTP",
                             value = generation.mtpOptions.getOrNull(generation.mtpIndex).orEmpty(),
                             options = generation.mtpOptions,
                             enabled = state.selectedInstalledModelId != null,
@@ -193,20 +193,20 @@ fun LocalModelsConfigureScreen(
                         enabled = state.selectedInstalledModelId != null,
                         modifier = Modifier.fillMaxWidth().testTag("test_model_now"),
                         shapes = ButtonDefaults.shapes(),
-                    ) { Text("Test model now") }
+                    ) { Text("Testar o modelo") }
                     if (state.warmupResult.isNotBlank()) SupportingText(state.warmupResult)
                 }
             }
 
             item {
-                ScreenCard("Assistant behavior") {
+                ScreenCard("Como o assistente responde") {
                     Text(
-                        "This prompt is sent to the selected local model. Keep the short-first instruction for faster spoken responses, or customize it for your use case.",
+                        "Estas instruções vão para o modelo do celular. Respostas curtas primeiro deixam a fala mais rápida.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     ModelTextField(
-                        label = "System prompt",
+                        label = "Instruções do sistema",
                         value = state.generation.systemPrompt,
                         minLines = 4,
                         onValueChange = {
@@ -218,13 +218,13 @@ fun LocalModelsConfigureScreen(
                         enabled = state.selectedInstalledModelId != null,
                         modifier = Modifier.fillMaxWidth(),
                         shapes = ButtonDefaults.shapes(),
-                    ) { Text("Save local model settings") }
+                    ) { Text("Salvar") }
                 }
             }
 
             item {
                 ExpandableCard(
-                    title = "Curated models",
+                    title = "Modelos recomendados",
                     expanded = state.catalogExpanded,
                     onToggle = { onAction(LocalModelsAction.ToggleSection(LocalModelsSection.CATALOG)) },
                 ) {
@@ -238,7 +238,7 @@ fun LocalModelsConfigureScreen(
                         OutlinedTextField(
                             value = search.query,
                             onValueChange = onCatalogSearchQueryChange,
-                            label = { Text("Search models by name") },
+                            label = { Text("Procurar modelo pelo nome") },
                             leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
                             singleLine = true,
                             modifier = Modifier.fillMaxWidth().testTag("local_models_search"),
@@ -249,9 +249,9 @@ fun LocalModelsConfigureScreen(
                         CatalogModelRow(model, onAction)
                     }
                     if (search != null && search.query.isNotBlank()) {
-                        if (state.catalog.isEmpty()) SupportingText("No curated model matches \"${search.query.trim()}\".")
+                        if (state.catalog.isEmpty()) SupportingText("Nenhum modelo recomendado com \"${search.query.trim()}\".")
                         HorizontalDivider()
-                        Text("More on Hugging Face", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                        Text("Mais no Hugging Face", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
                         if (search.isSearching) LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
                         if (search.status.isNotBlank()) SupportingText(search.status)
                         search.results.forEachIndexed { index, model ->
@@ -260,7 +260,7 @@ fun LocalModelsConfigureScreen(
                         }
                     }
                     ModelTextField(
-                        label = "Hugging Face token (only for gated downloads)",
+                        label = "Token do Hugging Face (só para downloads restritos)",
                         value = state.generation.huggingFaceToken,
                         password = true,
                         onValueChange = {
@@ -270,70 +270,25 @@ fun LocalModelsConfigureScreen(
                 }
             }
 
-            item {
-                ExpandableCard(
-                    title = "Remote model server",
-                    subtitle = "Run a model on another computer or device",
-                    expanded = state.remoteServerExpanded,
-                    onToggle = { onAction(LocalModelsAction.ToggleSection(LocalModelsSection.REMOTE_SERVER)) },
-                ) {
-                    val remote = state.remoteServer
-                    ToggleRow(
-                        label = "Use remote OpenAI-compatible server",
-                        checked = remote.enabled,
-                        onCheckedChange = {
-                            onAction(LocalModelsAction.SetToggle(LocalModelToggleField.REMOTE_SERVER_ENABLED, it))
-                        },
-                    )
-                    ModelTextField(
-                        label = "Base URL",
-                        value = remote.baseUrl,
-                        onValueChange = {
-                            onAction(LocalModelsAction.UpdateText(LocalModelTextField.REMOTE_BASE_URL, it))
-                        },
-                    )
-                    ModelTextField(
-                        label = "Model name",
-                        value = remote.modelName,
-                        onValueChange = {
-                            onAction(LocalModelsAction.UpdateText(LocalModelTextField.REMOTE_MODEL_NAME, it))
-                        },
-                    )
-                    ModelTextField(
-                        label = "API key (optional)",
-                        value = remote.apiKey,
-                        password = true,
-                        onValueChange = {
-                            onAction(LocalModelsAction.UpdateText(LocalModelTextField.REMOTE_API_KEY, it))
-                        },
-                    )
-                    ActionRow(
-                        primaryLabel = "Test connection",
-                        onPrimary = { onAction(LocalModelsAction.TestRemoteServer) },
-                        secondaryLabel = "Save",
-                        onSecondary = { onAction(LocalModelsAction.SaveRemoteServer) },
-                    )
-                    if (remote.status.isNotBlank()) SupportingText(remote.status)
-                }
-            }
+            // Gemini or another server is chosen in Ajustes, Quem responde (same setting); no second form here.
 
             if (features.studioBridge) item {
                 ExpandableCard(
-                    title = "CyanBridge Model Studio",
-                    subtitle = "Connect to a model running on your other device",
+                    title = "Model Studio",
+                    subtitle = "Usar um modelo rodando em outro aparelho seu",
                     expanded = state.studioBridgeExpanded,
                     onToggle = { onAction(LocalModelsAction.ToggleSection(LocalModelsSection.STUDIO_BRIDGE)) },
                 ) {
                     val studio = state.studioBridge
                     ToggleRow(
-                        label = "Enable Studio Bridge",
+                        label = "Ligar o Studio Bridge",
                         checked = studio.enabled,
                         onCheckedChange = {
                             onAction(LocalModelsAction.SetToggle(LocalModelToggleField.STUDIO_BRIDGE_ENABLED, it))
                         },
                     )
                     ModelTextField(
-                        label = "Studio API key",
+                        label = "Chave do Studio",
                         value = studio.apiKey,
                         password = true,
                         onValueChange = {
@@ -341,9 +296,9 @@ fun LocalModelsConfigureScreen(
                         },
                     )
                     ActionRow(
-                        primaryLabel = "Save & connect",
+                        primaryLabel = "Salvar e conectar",
                         onPrimary = { onAction(LocalModelsAction.SaveStudioBridge) },
-                        secondaryLabel = "API key help",
+                        secondaryLabel = "Ajuda com a chave",
                         onSecondary = { onAction(LocalModelsAction.ShowStudioBridgeApiKeyHelp) },
                     )
                     if (studio.status.isNotBlank()) SupportingText(studio.status)
@@ -352,15 +307,15 @@ fun LocalModelsConfigureScreen(
 
             if (features.advancedOptions) item {
                 ExpandableCard(
-                    title = "Advanced options",
-                    subtitle = "Runtime, context and sampling controls",
+                    title = "Opções avançadas",
+                    subtitle = "Motor, contexto e amostragem",
                     expanded = state.generationSettingsExpanded,
                     onToggle = { onAction(LocalModelsAction.ToggleSection(LocalModelsSection.GENERATION_SETTINGS)) },
                 ) {
                     val generation = state.generation
                     if (features.runtimeTuning) {
                         ChoiceField(
-                            label = "Runtime",
+                            label = "Motor",
                             value = generation.runtimeOptions.getOrNull(generation.runtimeIndex).orEmpty(),
                             options = generation.runtimeOptions,
                             onSelected = {
@@ -369,14 +324,14 @@ fun LocalModelsConfigureScreen(
                         )
                         SupportingText(generation.runtimeNote)
                         ModelTextField(
-                            label = "CPU threads",
+                            label = "Núcleos da CPU",
                             value = generation.cpuThreads,
                             onValueChange = {
                                 onAction(LocalModelsAction.UpdateText(LocalModelTextField.CPU_THREADS, it))
                             },
                         )
                         ModelTextField(
-                            label = "GPU layers (-1 = auto)",
+                            label = "Camadas na GPU (-1 = automático)",
                             value = generation.gpuLayers,
                             enabled = generation.gpuLayersEnabled,
                             onValueChange = {
@@ -384,7 +339,7 @@ fun LocalModelsConfigureScreen(
                             },
                         )
                     }
-                    ModelTextField(label = "Temperature", value = generation.temperature, onValueChange = {
+                    ModelTextField(label = "Temperatura", value = generation.temperature, onValueChange = {
                         onAction(LocalModelsAction.UpdateText(LocalModelTextField.TEMPERATURE, it))
                     })
                     ModelTextField(label = "Top P", value = generation.topP, onValueChange = {
@@ -393,21 +348,21 @@ fun LocalModelsConfigureScreen(
                     ModelTextField(label = "Top K", value = generation.topK, onValueChange = {
                         onAction(LocalModelsAction.UpdateText(LocalModelTextField.TOP_K, it))
                     })
-                    ModelTextField(label = "Max output tokens", value = generation.maxTokens, onValueChange = {
+                    ModelTextField(label = "Máximo de tokens na resposta", value = generation.maxTokens, onValueChange = {
                         onAction(LocalModelsAction.UpdateText(LocalModelTextField.MAX_TOKENS, it))
                     })
-                    ModelTextField(label = "Repetition penalty", value = generation.repetitionPenalty, onValueChange = {
+                    ModelTextField(label = "Penalidade de repetição", value = generation.repetitionPenalty, onValueChange = {
                         onAction(LocalModelsAction.UpdateText(LocalModelTextField.REPETITION_PENALTY, it))
                     })
-                    ModelTextField(label = "Context size", value = generation.contextSize, onValueChange = {
+                    ModelTextField(label = "Tamanho do contexto", value = generation.contextSize, onValueChange = {
                         onAction(LocalModelsAction.UpdateText(LocalModelTextField.CONTEXT_SIZE, it))
                     })
-                    ModelTextField(label = "Seed (-1 = random)", value = generation.seed, onValueChange = {
+                    ModelTextField(label = "Semente (-1 = aleatória)", value = generation.seed, onValueChange = {
                         onAction(LocalModelsAction.UpdateText(LocalModelTextField.SEED, it))
                     })
                     if (features.runtimeTuning) {
                         ChoiceField(
-                            label = "Prompt template",
+                            label = "Modelo de prompt",
                             value = generation.templateOptions.getOrNull(generation.templateIndex).orEmpty(),
                             options = generation.templateOptions,
                             onSelected = {
@@ -415,7 +370,7 @@ fun LocalModelsConfigureScreen(
                             },
                         )
                         ToggleRow(
-                            label = "Experimental structured JSON",
+                            label = "JSON estruturado (experimental)",
                             checked = generation.experimentalStructuredJson,
                             onCheckedChange = {
                                 onAction(LocalModelsAction.SetToggle(LocalModelToggleField.EXPERIMENTAL_STRUCTURED_JSON, it))
@@ -428,7 +383,7 @@ fun LocalModelsConfigureScreen(
                         modifier = Modifier.fillMaxWidth(),
                         colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
                         shapes = ButtonDefaults.shapes(),
-                    ) { Text("Remove selected model") }
+                    ) { Text("Apagar o modelo escolhido") }
                 }
             }
             item { Spacer(Modifier.height(8.dp)) }
@@ -443,17 +398,17 @@ fun LocalModelsConfigureScreen(
                     Icon(Icons.Outlined.WarningAmber, contentDescription = null)
                 }
             },
-            title = { Text("Unsaved changes") },
-            text = { Text("Leave without saving your local-model changes?") },
+            title = { Text("Alterações não salvas") },
+            text = { Text("Sair sem salvar as alterações?") },
             dismissButton = {
-                TextButton(onClick = { showUnsavedChangesDialog = false }, shapes = ButtonDefaults.shapes()) { Text("Keep editing") }
+                TextButton(onClick = { showUnsavedChangesDialog = false }, shapes = ButtonDefaults.shapes()) { Text("Continuar editando") }
             },
             confirmButton = {
                 TextButton(
                     onClick = { onAction(LocalModelsAction.DiscardChangesAndBack) },
                     colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
                     shapes = ButtonDefaults.shapes(),
-                ) { Text("Discard") }
+                ) { Text("Descartar") }
             },
         )
     }
@@ -523,7 +478,7 @@ private fun ExpandableCard(
                 }
                 Icon(
                     if (expanded) Icons.Outlined.ExpandMore else Icons.Outlined.ChevronRight,
-                    contentDescription = if (expanded) "Collapse" else "Expand",
+                    contentDescription = if (expanded) "Recolher" else "Expandir",
                 )
             }
             AnimatedVisibility(
@@ -654,7 +609,7 @@ private fun CatalogModelRow(model: LocalModelCatalogUiItem, onAction: (LocalMode
         ActionRow(
             primaryLabel = model.downloadLabel,
             onPrimary = { onAction(LocalModelsAction.DownloadCatalogModel(model.id)) },
-            secondaryLabel = "Info",
+            secondaryLabel = "Detalhes",
             onSecondary = { onAction(LocalModelsAction.ShowCatalogModelInfo(model.id)) },
             enabled = model.canDownload,
             secondaryEnabled = true,
@@ -665,7 +620,7 @@ private fun CatalogModelRow(model: LocalModelCatalogUiItem, onAction: (LocalMode
 @Composable
 private fun DownloadProgressCard(state: LocalModelDownloadUiState, onAction: (LocalModelsAction) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-        Text(state.message.ifBlank { "Model download" }, style = MaterialTheme.typography.bodyMedium)
+        Text(state.message.ifBlank { "Download do modelo" }, style = MaterialTheme.typography.bodyMedium)
         if (state.isInFlight) {
             val progress = state.progressPercent
             CyanBridgeTransferProgress(progress = progress?.let { it / 100f })
@@ -673,7 +628,7 @@ private fun DownloadProgressCard(state: LocalModelDownloadUiState, onAction: (Lo
                 onClick = { onAction(LocalModelsAction.CancelDownload) },
                 colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
                 shapes = ButtonDefaults.shapes(),
-            ) { Text("Cancel download") }
+            ) { Text("Cancelar download") }
         }
     }
 }

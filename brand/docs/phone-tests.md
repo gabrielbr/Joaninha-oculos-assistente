@@ -1,5 +1,8 @@
 # What still needs testing on the phone
 
+## v0.1.18
+- [ ] Ajustes → Quem responde → Modelos neste celular, then open Modelos locais: everything in Portuguese, no "Remote model server".
+
 ## v0.1.17
 - [ ] With nobody chosen, tap **Por voz**: the box is in Portuguese and **Escolher quem responde** opens the choice.
 - [ ] During a question, pull down the status bar: "Joaninha: respondendo".

@@ -40,10 +40,10 @@ fun LocalModelTestScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Model performance test") },
+                title = { Text("Teste de desempenho") },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Back")
+                        Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Voltar")
                     }
                 },
             )
@@ -88,7 +88,7 @@ fun LocalModelTestScreen(
             if (state.baselineDone) {
                 Card(modifier = Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text("Baseline", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                        Text("Sem MTP", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                         val prefill = state.baselinePrefillTokensPerSecond
                         val decode = state.baselineDecodeTokensPerSecond
                         if (prefill == null && decode == null) {
@@ -106,7 +106,7 @@ fun LocalModelTestScreen(
             if (state.recommendation.isNotBlank()) {
                 Card(modifier = Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text("Automatic MTP", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                        Text("Com MTP automático", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                         Text(state.recommendation)
                         state.speedDeltaPercent?.let {
                             Text(
